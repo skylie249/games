@@ -353,19 +353,23 @@
             </g>
           </g>
 
-          <!-- 김 나는 커피잔 -->
-          <g transform="translate(170 120)">
-            <g class="steam" fill="none" stroke="#fff4d6" stroke-width="4" stroke-linecap="round">
-              <path d="M14 10 q-6 -8 0 -16 q6 -8 0 -16"/>
-              <path d="M30 10 q-6 -8 0 -16 q6 -8 0 -16"/>
-              <path d="M46 10 q-6 -8 0 -16 q6 -8 0 -16"/>
-            </g>
-            <path d="M66 32 h10 a14 14 0 0 1 0 28 h-10" fill="none" stroke="#241a3a" stroke-width="8"/>
-            <path d="M66 32 h10 a14 14 0 0 1 0 28 h-10" fill="none" stroke="#fffaf0" stroke-width="3"/>
-            <path d="M0 20 h66 v34 a20 20 0 0 1 -20 20 h-26 a20 20 0 0 1 -20 -20 z" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>
-            <rect x="0" y="20" width="66" height="10" fill="#8a5632" stroke="#241a3a" stroke-width="3"/>
-            <path d="M26 46 a7 7 0 0 1 7 -6 a7 7 0 0 1 7 6 q0 6 -7 12 q-7 -6 -7 -12 z" fill="#ff4f8b"/>
-            <ellipse cx="33" cy="76" rx="46" ry="6" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>
+          <!-- 사육장 속 게코 -->
+          <g transform="translate(166 104)">
+            <rect x="0" y="0" width="96" height="78" rx="8" fill="#e9f7ff" fill-opacity=".9" stroke="#241a3a" stroke-width="3"/>
+            <rect x="0" y="60" width="96" height="18" fill="#e8c48f"/>
+            <path d="M10 10 h28" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <path d="M12 60 q12 -14 26 0 z" fill="#9a8a7a" stroke="#241a3a" stroke-width="2.5"/>
+            <g class="float"><g transform="translate(58 48) scale(0.85)">
+          <path d="M-30 8 q-18 4 -26 -6" stroke="#241a3a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M-30 8 q-18 4 -26 -6" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="-8" cy="6" rx="26" ry="12" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>
+          <g fill="#8a5632"><circle cx="-18" cy="2" r="2.6"/><circle cx="-6" cy="8" r="2.4"/><circle cx="4" cy="0" r="2.2"/></g>
+          <ellipse cx="22" cy="-2" rx="15" ry="12" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>
+          <circle cx="26" cy="-6" r="3.2" fill="#241a3a"/><circle cx="27" cy="-7" r="1" fill="#fff"/>
+          <path d="M28 2 q4 3 8 0" stroke="#241a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <g stroke="#241a3a" stroke-width="3" stroke-linecap="round"><path d="M-22 16 l-4 6"/><path d="M8 16 l4 6"/></g>
+        </g></g>
+            <ellipse cx="48" cy="82" rx="58" ry="6" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>
           </g>
 
           <!-- 꼬마 유령 -->
@@ -410,12 +414,13 @@
     },
     {
       id: 'cafe',
-      updated: '2026-12-11',
-      title: '펫 카페',
+      updated: '2026-12-12',
+      news: '펫 카페가 파충류샵으로 새 단장했어요!',
+      title: '나만의 파충류샵',
       genre: '경영',
       url: 'https://petcafe.nexalab.app',
-      desc: '귀여운 동물 손님들이 찾아오는 카페를 운영해요. 주문을 받고 음료를 만들어 카페를 키워 봐요.',
-      tags: ['차근차근', '꾸미기']
+      desc: '귀여운 파충류 친구들을 돌보고 번식시켜 분양해요. 코인을 모으고 별점을 올려 최고의 파충류샵을 만들어 봐요!',
+      tags: ['쉬움·보통', '돌보기·번식', '이어하기']
     },
     {
       id: 'horror',
@@ -529,39 +534,64 @@
       </g>
     </svg>`,
     cafe: `<svg viewBox="0 0 320 200" aria-hidden="true">
-      <rect width="320" height="200" fill="#ffe6ef"/>
-      <g fill="#ffc6d9">
-        <rect x="0" y="0" width="20" height="120"/><rect x="40" y="0" width="20" height="120"/>
-        <rect x="80" y="0" width="20" height="120"/><rect x="120" y="0" width="20" height="120"/>
-        <rect x="160" y="0" width="20" height="120"/><rect x="200" y="0" width="20" height="120"/>
-        <rect x="240" y="0" width="20" height="120"/><rect x="280" y="0" width="20" height="120"/>
+      <rect width="320" height="200" fill="#d9f2c4"/>
+      <g fill="#c4e8a8"><rect x="0" y="0" width="320" height="18"/></g>
+      <!-- 간판 -->
+      <rect x="96" y="10" width="128" height="30" rx="10" fill="#3a8c5a" stroke="#241a3a" stroke-width="3"/>
+      <g fill="#ffd23f"><circle cx="118" cy="25" r="5"/><circle cx="202" cy="25" r="5"/></g>
+      <path d="M134 25 q13 -10 26 0 q13 10 26 0" stroke="#fffaf0" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- 선반 -->
+      <rect x="0" y="146" width="320" height="54" fill="#a86a3c" stroke="#241a3a" stroke-width="3"/>
+      <rect x="0" y="146" width="320" height="10" fill="#c98b4f"/>
+      <!-- 사육장 1: 레오파드 게코 -->
+      <g>
+        <rect x="14" y="56" width="134" height="90" rx="8" fill="#e9f7ff" fill-opacity=".85" stroke="#241a3a" stroke-width="3"/>
+        <rect x="14" y="126" width="134" height="20" fill="#e8c48f"/>
+        <path d="M30 126 q14 -16 30 0 z" fill="#9a8a7a" stroke="#241a3a" stroke-width="2.5"/>
+        <path d="M24 66 h40" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+        <g class="float"><g transform="translate(92 112) scale(1)">
+          <path d="M-30 8 q-18 4 -26 -6" stroke="#241a3a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M-30 8 q-18 4 -26 -6" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="-8" cy="6" rx="26" ry="12" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>
+          <g fill="#8a5632"><circle cx="-18" cy="2" r="2.6"/><circle cx="-6" cy="8" r="2.4"/><circle cx="4" cy="0" r="2.2"/></g>
+          <ellipse cx="22" cy="-2" rx="15" ry="12" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>
+          <circle cx="26" cy="-6" r="3.2" fill="#241a3a"/><circle cx="27" cy="-7" r="1" fill="#fff"/>
+          <path d="M28 2 q4 3 8 0" stroke="#241a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <g stroke="#241a3a" stroke-width="3" stroke-linecap="round"><path d="M-22 16 l-4 6"/><path d="M8 16 l4 6"/></g>
+        </g></g>
       </g>
-      <path d="M0 0 h320 v26 q-20 14 -40 0 q-20 14 -40 0 q-20 14 -40 0 q-20 14 -40 0 q-20 14 -40 0 q-20 14 -40 0 q-20 14 -40 0 q-20 14 -40 0 z" fill="#3fb5ff" stroke="#241a3a" stroke-width="3"/>
-      <rect y="120" width="320" height="80" fill="#c98a5a" stroke="#241a3a" stroke-width="3"/>
-      <rect y="120" width="320" height="12" fill="#a86a3e"/>
-      <!-- 고양이 손님 -->
-      <g transform="translate(40 56)">
-        <path d="M6 20 l6 -20 l12 14 z M54 20 l-6 -20 l-12 14 z" fill="#9a9aa8" stroke="#241a3a" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="30" cy="34" r="26" fill="#b8b8c6" stroke="#241a3a" stroke-width="3"/>
-        <circle cx="21" cy="32" r="3.5" fill="#241a3a"/><circle cx="39" cy="32" r="3.5" fill="#241a3a"/>
-        <path d="M26 42 q4 4 8 0" stroke="#241a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <circle cx="13" cy="42" r="4" fill="#ffb3cb"/><circle cx="47" cy="42" r="4" fill="#ffb3cb"/>
-      </g>
-      <!-- 커피잔 -->
-      <g transform="translate(140 74)">
-        <g class="steam" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round">
-          <path d="M12 8 q-5 -6 0 -12 q5 -6 0 -12" stroke="#d9a7bb"/>
-          <path d="M26 8 q-5 -6 0 -12 q5 -6 0 -12" stroke="#d9a7bb"/>
+      <!-- 사육장 2: 크레스티드 게코 -->
+      <g>
+        <rect x="160" y="56" width="92" height="90" rx="8" fill="#e9f7ff" fill-opacity=".85" stroke="#241a3a" stroke-width="3"/>
+        <path d="M176 146 v-60 M176 104 q14 -6 20 -20" stroke="#6aa84f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="200" cy="84" rx="10" ry="5" fill="#7ccf6a" stroke="#241a3a" stroke-width="2"/>
+        <g transform="translate(216 122) scale(0.8)">
+          <path d="M-30 8 q-18 4 -26 -6" stroke="#241a3a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M-30 8 q-18 4 -26 -6" stroke="#f29a4a" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="-8" cy="6" rx="26" ry="12" fill="#f29a4a" stroke="#241a3a" stroke-width="3"/>
+          <g fill="#c45f2a"><circle cx="-18" cy="2" r="2.6"/><circle cx="-6" cy="8" r="2.4"/><circle cx="4" cy="0" r="2.2"/></g>
+          <ellipse cx="22" cy="-2" rx="15" ry="12" fill="#f29a4a" stroke="#241a3a" stroke-width="3"/>
+          <circle cx="26" cy="-6" r="3.2" fill="#241a3a"/><circle cx="27" cy="-7" r="1" fill="#fff"/>
+          <path d="M28 2 q4 3 8 0" stroke="#241a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <g stroke="#241a3a" stroke-width="3" stroke-linecap="round"><path d="M-22 16 l-4 6"/><path d="M8 16 l4 6"/></g>
         </g>
-        <path d="M52 22 h6 a10 10 0 0 1 0 20 h-6" fill="none" stroke="#241a3a" stroke-width="4"/>
-        <path d="M0 14 h52 v26 a16 16 0 0 1 -16 16 h-20 a16 16 0 0 1 -16 -16 z" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>
-        <path d="M20 34 a5 5 0 0 1 6 -4 a5 5 0 0 1 6 4 q0 5 -6 9 q-6 -4 -6 -9 z" fill="#ff4f8b"/>
+        <path d="M218 106 l3 -6 l3 6 l3 -6 l3 6" stroke="#c45f2a" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
       </g>
-      <!-- 케이크 -->
-      <g transform="translate(228 76)">
-        <rect x="0" y="20" width="56" height="34" rx="6" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>
-        <path d="M0 30 q7 8 14 0 q7 8 14 0 q7 8 14 0 q7 8 14 0" fill="none" stroke="#ff4f8b" stroke-width="4"/>
-        <circle cx="28" cy="12" r="8" fill="#ff4f8b" stroke="#241a3a" stroke-width="3"/>
+      <!-- 알과 하트(번식) -->
+      <g transform="translate(276 118)">
+        <rect x="-18" y="6" width="36" height="22" rx="6" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>
+        <ellipse cx="-6" cy="6" rx="7" ry="9" fill="#fff4d6" stroke="#241a3a" stroke-width="2.5"/>
+        <ellipse cx="7" cy="6" rx="7" ry="9" fill="#fff4d6" stroke="#241a3a" stroke-width="2.5"/>
+        <path d="M0 -30 c-5 -7 -15 -2 -10 7 l10 9 l10 -9 c5 -9 -5 -14 -10 -7 z" fill="#ff4f8b" stroke="#241a3a" stroke-width="2"/>
+      </g>
+      <!-- 코인·별점 -->
+      <g transform="translate(276 60)">
+        <circle r="13" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/><circle r="7" fill="none" stroke="#a87a1a" stroke-width="2.5"/><path d="M-3 -2 q3 -3 6 0" stroke="#fffaf0" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+      <g fill="#ffd23f" stroke="#241a3a" stroke-width="2" stroke-linejoin="round">
+        <path d="M30 170 l4 8 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1 z"/>
+        <path d="M58 170 l4 8 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1 z"/>
+        <path d="M86 170 l4 8 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1 z" fill="#fff4d6"/>
       </g>
     </svg>`,
     horror: `<svg viewBox="0 0 320 200" aria-hidden="true">
