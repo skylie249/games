@@ -23,6 +23,7 @@
 | `match` | 콩콩펫 퍼즐 | 퍼즐 | 콩콩펫 | https://match.nexalab.app | 연결됨 |
 | `spot` | 콩콩펫 틀린그림찾기 | 찾기 | 콩콩펫 | https://spot.nexalab.app | 연결됨 |
 | `rhythm` | 콩콩펫 리듬 | 리듬 | 콩콩펫 | https://rhythm.nexalab.app | 연결됨 |
+| `combo` | 콤비 펫 런 | 협동 | 콩콩펫 | https://combo.nexalab.app | 연결됨 |
 
 - 콩콩펫런 캐릭터가 나오는 게임은 `series: '콩콩펫'`으로 묶는다
 - 모든 게임은 nexalab.app의 서브도메인(`<게임>.nexalab.app`)으로 배포한다. 새 게임도 같은 규칙을 따른다
