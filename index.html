@@ -586,6 +586,15 @@
       url: 'https://block.nexalab.app',
       desc: '떨어지는 친구 블록을 쌓아 한 줄을 꽉 채우면, 친구가 하트를 남기고 집에 가요. 느긋하게도, 점점 빠르게도!',
       tags: ['느긋하게 놀기', '도전하기', '이어서 하기']
+    },
+    {
+      id: 'factory',
+      updated: '2026-12-12',
+      title: '말랑 젤리 공장',
+      genre: '경영',
+      url: 'https://factory.nexalab.app',
+      desc: '하늘을 톡톡 누르면 과일이 쏟아지고, 벨트를 지나 말랑한 젤리가 돼요. 트럭이 팔아 온 골드로 공장을 키워 봐요!',
+      tags: ['톡톡 터치', '업그레이드', '새 공장 짓기']
     }
   ];
 
@@ -924,6 +933,36 @@
         <path d="M66 154 c-6 -8 -18 -2 -12 8 l12 10 l12 -10 c6 -10 -6 -16 -12 -8 z"/>
         <path d="M34 160 c-4 -5 -12 -1 -8 5 l8 7 l8 -7 c4 -6 -4 -10 -8 -5 z"/>
       </g>
+    </svg>`,
+    factory: `<svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#bfe8ff"/>
+      <g fill="#fffaf0" opacity=".95"><ellipse cx="70" cy="26" rx="34" ry="11"/><ellipse cx="236" cy="20" rx="26" ry="9"/></g>
+      <!-- 떨어지는 과일 -->
+      <g class="float">
+        <g transform="translate(62 60)"><circle r="10" fill="#ff5b5b" stroke="#241a3a" stroke-width="2.5"/><path d="M0 -10 q2 -6 6 -7" stroke="#241a3a" stroke-width="2.5" fill="none"/><ellipse cx="5" cy="-14" rx="4" ry="2" fill="#7ccf6a"/></g>
+        <g transform="translate(96 76)"><circle r="9" fill="#ff9f3f" stroke="#241a3a" stroke-width="2.5"/><circle cx="3" cy="-3" r="2" fill="#fff" opacity=".6"/></g>
+        <g transform="translate(130 52)"><path d="M0 -10 c-8 0 -12 10 -6 18 c3 4 9 4 12 0 c6 -8 2 -18 -6 -18 z" fill="#b8a1ff" stroke="#241a3a" stroke-width="2.5"/><circle cx="-2" cy="-1" r="2" fill="#fff" opacity=".5"/></g>
+      </g>
+      <!-- 공장 -->
+      <path d="M184 150 v-62 l26 -16 v16 l26 -16 v16 l26 -16 v78 z" fill="#ff8fb3" stroke="#241a3a" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="270" y="46" width="16" height="48" fill="#a99bc4" stroke="#241a3a" stroke-width="3"/>
+      <g fill="#fffaf0" opacity=".9"><circle cx="280" cy="38" r="7"/><circle cx="290" cy="26" r="9"/></g>
+      <rect x="200" y="102" width="22" height="18" rx="4" fill="#fff4d6" stroke="#241a3a" stroke-width="2.5"/>
+      <rect x="232" y="102" width="22" height="18" rx="4" fill="#fff4d6" stroke="#241a3a" stroke-width="2.5"/>
+      <!-- 벨트 -->
+      <rect x="10" y="150" width="270" height="14" rx="7" fill="#6b5a8e" stroke="#241a3a" stroke-width="3"/>
+      <g fill="#a99bc4"><circle cx="24" cy="157" r="3"/><circle cx="46" cy="157" r="3"/><circle cx="68" cy="157" r="3"/><circle cx="90" cy="157" r="3"/><circle cx="112" cy="157" r="3"/><circle cx="134" cy="157" r="3"/><circle cx="156" cy="157" r="3"/><circle cx="178" cy="157" r="3"/><circle cx="200" cy="157" r="3"/><circle cx="222" cy="157" r="3"/><circle cx="244" cy="157" r="3"/><circle cx="266" cy="157" r="3"/></g>
+      <g transform="translate(60 136)"><circle cx="-7" cy="-12" r="5" fill="#ff5b5b" stroke="#241a3a" stroke-width="2"/><circle cx="7" cy="-12" r="5" fill="#ff5b5b" stroke="#241a3a" stroke-width="2"/><rect x="-11" y="-12" width="22" height="24" rx="10" fill="#ff5b5b" stroke="#241a3a" stroke-width="2.5"/><circle cx="-4" cy="-4" r="1.6" fill="#241a3a"/><circle cx="4" cy="-4" r="1.6" fill="#241a3a"/><path d="M-6 -7 q2 -2 4 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/></g><g transform="translate(100 136)"><circle cx="-7" cy="-12" r="5" fill="#ff9f3f" stroke="#241a3a" stroke-width="2"/><circle cx="7" cy="-12" r="5" fill="#ff9f3f" stroke="#241a3a" stroke-width="2"/><rect x="-11" y="-12" width="22" height="24" rx="10" fill="#ff9f3f" stroke="#241a3a" stroke-width="2.5"/><circle cx="-4" cy="-4" r="1.6" fill="#241a3a"/><circle cx="4" cy="-4" r="1.6" fill="#241a3a"/><path d="M-6 -7 q2 -2 4 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/></g><g transform="translate(140 136)"><circle cx="-7" cy="-12" r="5" fill="#b8a1ff" stroke="#241a3a" stroke-width="2"/><circle cx="7" cy="-12" r="5" fill="#b8a1ff" stroke="#241a3a" stroke-width="2"/><rect x="-11" y="-12" width="22" height="24" rx="10" fill="#b8a1ff" stroke="#241a3a" stroke-width="2.5"/><circle cx="-4" cy="-4" r="1.6" fill="#241a3a"/><circle cx="4" cy="-4" r="1.6" fill="#241a3a"/><path d="M-6 -7 q2 -2 4 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/></g>
+      <!-- 트럭 -->
+      <g transform="translate(266 150)">
+        <rect x="0" y="-26" width="34" height="24" rx="4" fill="#3fb5ff" stroke="#241a3a" stroke-width="3"/>
+        <path d="M34 -18 h10 l8 10 v8 h-18 z" fill="#ffd23f" stroke="#241a3a" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="10" cy="2" r="6" fill="#241a3a"/><circle cx="42" cy="2" r="6" fill="#241a3a"/>
+      </g>
+      <rect y="164" width="320" height="36" fill="#7ccf6a" stroke="#241a3a" stroke-width="3"/>
+      <!-- 골드 -->
+      <g transform="translate(30 182)"><circle r="9" fill="#ffd23f" stroke="#241a3a" stroke-width="2.5"/><circle r="4.5" fill="none" stroke="#a87a1a" stroke-width="2"/></g>
+      <g transform="translate(52 186)"><circle r="7" fill="#ffd23f" stroke="#241a3a" stroke-width="2.5"/></g>
     </svg>`
   };
 
