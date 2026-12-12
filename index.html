@@ -233,7 +233,21 @@
     box-shadow: 0 6px 0 var(--shadow);
     transition: transform .08s, box-shadow .08s;
   }
-  .card-foot { margin-top: auto; padding-top: 16px; }
+  .card-foot { margin-top: auto; padding-top: 16px; display: flex; gap: 10px; }
+  .card-foot > .btn:first-child { flex: 1; }
+  .share {
+    flex: none; width: 56px; padding: 0;
+    background: var(--card); cursor: pointer;
+    font: inherit;
+  }
+  .share svg { width: 26px; height: 26px; }
+  .card.flash { animation: flash 1.2s ease-in-out 3; }
+  @keyframes flash { 50% { box-shadow: 0 8px 0 var(--shadow), 0 0 0 8px var(--pink); } }
+  .share-img { display: block; width: 100%; height: auto; border-radius: 14px; border: 3px solid var(--line); margin-bottom: 14px; }
+  .sheet .row { display: flex; gap: 10px; margin-top: 18px; }
+  .sheet .row .btn { margin-top: 0; flex: 1; font-size: 18px; text-decoration: none; }
+  .sheet .ghost { background: transparent; box-shadow: none; }
+  .copied { margin: 10px 0 0; font-size: 15px; min-height: 1.4em; }
   .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--shadow); }
   .btn[aria-disabled="true"] {
     background: transparent; color: var(--soft);
@@ -282,6 +296,17 @@
     </ol>
     <p>한 번 설치하면 모든 게임을 오락실 아이콘 하나로 열 수 있어요. 새 게임도 자동으로 들어와요.</p>
     <button type="button" class="btn" id="iosClose">알겠어요</button>
+  </dialog>
+  <dialog class="sheet" id="shareSheet" aria-labelledby="shareTitle">
+    <h2 id="shareTitle">친구에게 자랑하기</h2>
+    <img class="share-img" id="shareImg" alt="">
+    <p id="shareText"></p>
+    <div class="row">
+      <button type="button" class="btn" id="shareCopy">링크 복사</button>
+      <a class="btn" id="shareSave" download>이미지 저장</a>
+    </div>
+    <p class="copied" id="shareMsg" role="status"></p>
+    <button type="button" class="btn ghost" id="shareClose">닫기</button>
   </dialog>
   <div class="wrap">
     <header class="sign">
@@ -843,14 +868,14 @@
       : `<span class="btn" role="link" aria-disabled="true">곧 열려요</span>`;
     const tags = (g.tags || []).map(t => `<li>${esc(t)}</li>`).join('');
     const series = g.series ? `<span class="series-tag">${esc(g.series)} 시리즈</span>` : '';
-    return `<article class="card" data-group="${esc(groupKey(g))}" aria-labelledby="t-${esc(g.id)}">
+    return `<article class="card" data-id="${esc(g.id)}" data-group="${esc(groupKey(g))}" aria-labelledby="t-${esc(g.id)}">
       <div class="screen">${ART[g.id] || ''}<span class="badge">${esc(g.genre)}</span>${series}</div>
       <h3 id="t-${esc(g.id)}">${esc(g.title)}${isNew(g, plays) ? '<span class="new">NEW</span>' : ''}</h3>
       ${g.news && isNew(g, plays) ? `<p class="news">${esc(g.news)}</p>` : ''}
       <p class="desc">${esc(g.desc)}</p>
       ${tags ? `<ul class="tags" aria-label="특징">${tags}</ul>` : ''}
       <p class="last" data-last="${esc(g.id)}">${esc(lastText(plays[g.id]))}</p>
-      <div class="card-foot">${btn}</div>
+      <div class="card-foot">${btn}<button type="button" class="btn share" data-share="${esc(g.id)}" aria-label="${esc(g.title)} 공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></button></div>
     </article>`;
   }
 
@@ -919,6 +944,130 @@
   });
 
   render();
+
+  // ---------- 카드 공유 ----------
+  // 카드 그림을 PNG로 만들어 링크와 함께 공유 창으로 보낸다. 받은 사람은 링크를 누르면 오락실의 그 게임 카드로 온다
+  const SITE = 'https://games.nexalab.app/';
+  const shareSheet = document.getElementById('shareSheet');
+  const shareImg = document.getElementById('shareImg');
+  const shareText = document.getElementById('shareText');
+  const shareSave = document.getElementById('shareSave');
+  const shareMsg = document.getElementById('shareMsg');
+  let shareLink = '';
+  let lastObjUrl = '';
+
+  const linkFor = id => SITE + '#' + encodeURIComponent(id);
+  const messageFor = g => `${g.title} — 나 요즘 이거 해! 같이 하자 🎮`;
+
+  function loadImage(src) {
+    return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  // 1080×1080 정사각 이미지: 위쪽 카드 그림, 아래쪽 제목·소개·주소
+  async function makeShareImage(g) {
+    const W = 1080, H = 1080, P = 60;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    try { await document.fonts.ready; } catch (e) {}
+    ctx.fillStyle = '#ffd23f'; ctx.fillRect(0, 0, W, H);
+    // 카드 틀
+    ctx.fillStyle = '#241a3a'; roundRect(ctx, P, P + 14, W - P * 2, H - P * 2 - 14, 44); ctx.fill();
+    ctx.fillStyle = '#fffaf0'; roundRect(ctx, P, P, W - P * 2, H - P * 2 - 14, 44); ctx.fill();
+    ctx.lineWidth = 8; ctx.strokeStyle = '#241a3a'; ctx.stroke();
+    // 그림
+    const svg = (ART[g.id] || '').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="563" ');
+    const ix = P + 30, iy = P + 30, iw = W - P * 2 - 60, ih = Math.round(iw * 200 / 320);
+    if (svg) {
+      try {
+        const im = await loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+        ctx.save(); roundRect(ctx, ix, iy, iw, ih, 28); ctx.clip();
+        ctx.drawImage(im, ix, iy, iw, ih); ctx.restore();
+      } catch (e) {}
+    }
+    ctx.lineWidth = 6; roundRect(ctx, ix, iy, iw, ih, 28); ctx.stroke();
+    // 글
+    const tx = ix, ty = iy + ih + 86;
+    ctx.fillStyle = '#241a3a';
+    ctx.font = '72px Jua, sans-serif'; ctx.fillText(g.title, tx, ty);
+    ctx.font = '36px "Gowun Dodum", sans-serif'; ctx.fillStyle = '#4a3d63';
+    const words = (g.desc || '').split(' '); let line = '', y = ty + 64, lines = 0;
+    for (const w of words) {
+      const t = line ? line + ' ' + w : w;
+      if (ctx.measureText(t).width > iw && line) {
+        ctx.fillText(line, tx, y); line = w; y += 50;
+        if (++lines === 2) { line = ''; break; }
+      } else line = t;
+    }
+    if (line && lines < 2) ctx.fillText(line, tx, y);
+    // 아래 띠: 오락실 이름과 주소
+    const by = H - P - 14 - 96;
+    ctx.save(); roundRect(ctx, P, P, W - P * 2, H - P * 2 - 14, 44); ctx.clip();
+    ctx.fillStyle = '#241a3a'; ctx.fillRect(P, by, W - P * 2, H - P - 14 - by);
+    ctx.restore();
+    ctx.fillStyle = '#ffd23f'; ctx.font = '40px Jua, sans-serif'; ctx.fillText('모모 오락실', tx, by + 58);
+    ctx.fillStyle = '#fffaf0'; ctx.font = '32px "Gowun Dodum", sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText('games.nexalab.app', W - P - 30, by + 56); ctx.textAlign = 'left';
+    return new Promise(ok => cv.toBlob(b => ok(b), 'image/png'));
+  }
+
+  async function shareGame(id, button) {
+    const g = GAMES.find(x => x.id === id);
+    if (!g) return;
+    button.disabled = true;
+    shareLink = linkFor(id);
+    const text = messageFor(g);
+    let blob = null;
+    try { blob = await makeShareImage(g); } catch (e) {}
+    button.disabled = false;
+    const file = blob ? new File([blob], `momo-${id}.png`, { type: 'image/png' }) : null;
+    // 1) 폰 공유 창: 이미지 + 글 + 링크
+    try {
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: g.title, text: `${text}\n${shareLink}` });
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share({ title: g.title, text, url: shareLink });
+        return;
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;   // 사용자가 공유 창을 닫음
+    }
+    // 2) 공유 창이 없으면(PC 등) 미리보기 + 링크 복사 + 이미지 저장
+    if (lastObjUrl) URL.revokeObjectURL(lastObjUrl);
+    lastObjUrl = blob ? URL.createObjectURL(blob) : '';
+    shareImg.hidden = !lastObjUrl; shareImg.src = lastObjUrl; shareImg.alt = `${g.title} 카드 그림`;
+    shareSave.hidden = !lastObjUrl; shareSave.href = lastObjUrl; shareSave.download = `momo-${id}.png`;
+    shareText.textContent = `${text} ${shareLink}`;
+    shareMsg.textContent = '';
+    if (shareSheet.showModal) shareSheet.showModal();
+  }
+
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('button[data-share]');
+    if (b) shareGame(b.dataset.share, b);
+  });
+  document.getElementById('shareCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(`${shareText.textContent}`); shareMsg.textContent = '복사했어요! 카톡이나 문자에 붙여 넣어 보내요.'; }
+    catch (e) { shareMsg.textContent = '복사가 안 돼요. 위 글을 길게 눌러 복사해 주세요.'; }
+  });
+  document.getElementById('shareClose').addEventListener('click', () => shareSheet.close());
+
+  // ---------- 공유 링크로 들어왔을 때: 그 게임 카드로 이동해 반짝 ----------
+  function focusFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const card = id && grid.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+    if (!card) return;
+    current = '전체'; applyFilter();
+    card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+  }
+  window.addEventListener('hashchange', focusFromHash);
+  focusFromHash();
 
   // ---------- 오락실 설치(PWA) ----------
   const installBtn = document.getElementById('installBtn');
