@@ -19,17 +19,20 @@
 | `run` | 콩콩펫런 | 런 | 콩콩펫 | https://run.nexalab.app | 연결됨 |
 | `cafe` | 펫 카페 | 경영 | - | https://petcafe.nexalab.app | 연결됨 |
 | `horror` | 한밤의 학교 | 공포 | - | https://night.nexalab.app | 연결됨 |
-| `exorcist` | 꼬마 퇴마사 키우기 | 육성 | - | https://exorcist.nexalab.app | 연결됨 |
+| `exorcist` | 꼬마 퇴마사 키우기 | 육성 | 꼬마 퇴마사 | https://exorcist.nexalab.app | 연결됨 |
 | `match` | 콩콩펫 퍼즐 | 퍼즐 | 콩콩펫 | https://match.nexalab.app | 연결됨 |
 | `spot` | 콩콩펫 틀린그림찾기 | 찾기 | 콩콩펫 | https://spot.nexalab.app | 연결됨 |
 | `rhythm` | 콩콩펫 리듬 | 리듬 | 콩콩펫 | https://rhythm.nexalab.app | 연결됨 |
 | `combo` | 콤비 펫 런 | 협동 | 콩콩펫 | https://combo.nexalab.app | 연결됨 |
+| `duel` | 꼬마 퇴마사 대결 | 대전 | 꼬마 퇴마사 | https://duel.nexalab.app | 연결됨 |
 
 - 콩콩펫런 캐릭터가 나오는 게임은 `series: '콩콩펫'`으로 묶는다
+- 꼬마 퇴마사 키우기의 퇴마사가 나오는 게임은 `series: '꼬마 퇴마사'`로 묶는다
 - 모든 게임은 nexalab.app의 서브도메인(`<게임>.nexalab.app`)으로 배포한다. 새 게임도 같은 규칙을 따른다
 - 펫 카페의 소개 문구는 실제 게임 내용에 맞춰 다듬는다
 - 공포 게임은 초등학생용 순한 공포다. 피나 잔인한 표현은 쓰지 않는다
 - 꼬마 퇴마사 키우기는 요괴를 무찌르는 게 아니라 부적으로 정화해 친구로 만드는 게임이다. 카드 그림과 문구도 귀여운 요괴로 표현한다
+- 꼬마 퇴마사 대결은 "싸움"이 아니라 "정화 대결"로 표현한다. 상처·쓰러짐 같은 그림은 쓰지 않는다
 
 ## 3. 파일 구성
 
