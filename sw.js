@@ -1,9 +1,9 @@
-// 모모 오락실 서비스 워커
+// 방과후 오락실 서비스 워커
 // - index.html(페이지 이동): 네트워크 우선 → 새 게임·NEW 표시가 바로 반영된다. 오프라인이면 캐시로 연다
 // - 아이콘·manifest 등 같은 출처 파일: 캐시 우선
 // - Google Fonts: 캐시를 먼저 쓰고 뒤에서 새로 받아 둔다
 // 파일 구성이 바뀌면 VERSION을 올린다
-const VERSION = 'momo-v1';
+const VERSION = 'momo-v2';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
