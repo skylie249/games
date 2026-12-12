@@ -133,6 +133,23 @@
   }
 
   /* ---------- 게임 고르기 ---------- */
+  /* ---------- 오늘 남은 놀이 시간 ---------- */
+  .timebar {
+    margin-top: 28px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+    padding: 14px 18px;
+    background: var(--card); border: 3px solid var(--line); border-radius: 20px;
+    box-shadow: 0 6px 0 var(--shadow);
+  }
+  .timebar[hidden] { display: none; }
+  .timebar svg { width: 34px; height: 34px; flex: none; }
+  .timebar .tb-text { flex: 1 1 200px; min-width: 0; }
+  .timebar .tb-title { font-family: "Jua", system-ui, sans-serif; font-size: 20px; line-height: 1.3; }
+  .timebar .tb-note { font-size: 14px; color: var(--soft); }
+  .timebar .meter { flex: 1 1 180px; height: 16px; border: 3px solid var(--line); border-radius: 999px; overflow: hidden; background: light-dark(#fff4d6, #1a1230); }
+  .timebar .meter i { display: block; height: 100%; background: var(--sky); transition: width .4s; }
+  .timebar.low .meter i { background: var(--pink); }
+  .timebar.over { background: light-dark(#ffe0ea, #3a2246); }
   .pick { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
   .pick h2 { margin: 0; font-size: clamp(32px, 5vw, 40px); line-height: 1.2; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -474,6 +491,14 @@
     </header>
 
     <main>
+      <section class="timebar" id="timebar" aria-live="polite" hidden>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="15" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/><path d="M20 13v9l6 4" stroke="#241a3a" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M8 8l5 3M32 8l-5 3" stroke="#ff4f8b" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <div class="tb-text">
+          <div class="tb-title" id="tbTitle"></div>
+          <div class="tb-note" id="tbNote"></div>
+        </div>
+        <div class="meter" aria-hidden="true"><i id="tbFill"></i></div>
+      </section>
       <section class="pick" aria-labelledby="pick-title">
         <h2 id="pick-title">게임 고르기</h2>
         <div class="chips" id="chips" role="group" aria-label="장르로 거르기"></div>
@@ -485,6 +510,7 @@
     <footer>방과후 오락실 · 폰, 태블릿, 컴퓨터 어디서든 바로 즐겨요</footer>
   </div>
 
+<script src="playtime.js" data-count="off"></script>
 <script>
   // ---------- 게임 데이터: 새 게임은 여기에 한 줄 추가 ----------
   const GAMES = [
@@ -590,6 +616,7 @@
     {
       id: 'factory',
       updated: '2026-12-12',
+      timeLimit: false,     // 방치형: 하루 놀이 시간 제한에서 뺀다
       title: '말랑 젤리 공장',
       genre: '경영',
       url: 'https://factory.nexalab.app',
@@ -1016,11 +1043,42 @@
     return last < d.getTime();
   }
 
+  // ---------- 하루 놀이 시간(playtime.js와 같은 쿠키를 읽는다) ----------
+  const PT = window.NexaPlaytime || null;
+  const limited = g => g.timeLimit !== false;
+  const timeOver = () => !!(PT && PT.isOver());
+  let lastOver = timeOver();
+  function renderTimebar() {
+    const bar = document.getElementById('timebar');
+    if (!PT) { bar.hidden = true; return; }
+    const left = PT.remainingMs(), total = PT.limitMs;
+    const free = GAMES.filter(g => !limited(g)).map(g => g.title).join(', ');
+    bar.hidden = false;
+    bar.classList.toggle('over', left <= 0);
+    bar.classList.toggle('low', left > 0 && left <= 10 * 60000);
+    document.getElementById('tbFill').style.width = `${Math.round(left / total * 100)}%`;
+    if (left <= 0) {
+      document.getElementById('tbTitle').textContent = '오늘 놀이 시간을 다 썼어요. 내일 또 만나요!';
+      document.getElementById('tbNote').textContent = free ? `방치형 게임(${free})은 계속 할 수 있어요.` : '';
+    } else {
+      document.getElementById('tbTitle').textContent = `오늘 남은 놀이 시간 ${PT.format(left)}`;
+      document.getElementById('tbNote').textContent = `모든 게임을 합쳐 하루 ${PT.format(total)}${free ? ` · 시간 제한 없음: ${free}` : ''}`;
+    }
+  }
+  function refreshTime() {
+    renderTimebar();
+    const now = timeOver();
+    if (now !== lastOver) { lastOver = now; render(); }   // 시간이 끝나거나 날짜가 바뀌면 버튼을 다시 그린다
+  }
+
   function cardHTML(g, plays) {
     const playable = isPlayable(g.url);
-    const btn = playable
-      ? `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener" data-id="${esc(g.id)}">▶ 게임 시작</a>`
-      : `<span class="btn" role="link" aria-disabled="true">곧 열려요</span>`;
+    const tired = playable && limited(g) && timeOver();
+    const btn = !playable
+      ? `<span class="btn" role="link" aria-disabled="true">곧 열려요</span>`
+      : tired
+        ? `<span class="btn" role="link" aria-disabled="true">내일 또 만나요</span>`
+        : `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener" data-id="${esc(g.id)}">▶ 게임 시작</a>`;
     const tags = (g.tags || []).map(t => `<li>${esc(t)}</li>`).join('');
     const series = g.series ? `<span class="series-tag">${esc(g.series)} 시리즈</span>` : '';
     return `<article class="card" data-id="${esc(g.id)}" data-group="${esc(groupKey(g))}" aria-labelledby="t-${esc(g.id)}">
@@ -1099,6 +1157,9 @@
   });
 
   render();
+  renderTimebar();
+  setInterval(refreshTime, 30000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshTime(); });
 
   // ---------- 카드 공유 ----------
   // 카드 그림을 PNG로 만들어 링크와 함께 공유 창으로 보낸다. 받은 사람은 링크를 누르면 오락실의 그 게임 카드로 온다

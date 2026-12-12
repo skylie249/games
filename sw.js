@@ -3,7 +3,7 @@
 // - 아이콘·manifest 등 같은 출처 파일: 캐시 우선
 // - Google Fonts: 캐시를 먼저 쓰고 뒤에서 새로 받아 둔다
 // 파일 구성이 바뀌면 VERSION을 올린다
-const VERSION = 'momo-v2';
+const VERSION = 'momo-v3';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -42,6 +42,12 @@ self.addEventListener('fetch', e => {
         return hit || net;
       })
     );
+    return;
+  }
+
+  // 놀이 시간 스크립트는 항상 새로 받는다(제한 시간 등 설정이 바로 반영되도록)
+  if (url.origin === self.location.origin && url.pathname.endsWith('/playtime.js')) {
+    e.respondWith(fetch(req).catch(() => caches.match(req)));
     return;
   }
 
