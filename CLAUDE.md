@@ -25,6 +25,7 @@
 | `rhythm` | 콩콩펫 리듬 | 리듬 | 콩콩펫 | https://rhythm.nexalab.app | 연결됨 |
 | `combo` | 콤비 펫 런 | 협동 | 콩콩펫 | https://combo.nexalab.app | 연결됨 |
 | `duel` | 꼬마 퇴마사 대결 | 대전 | 꼬마 퇴마사 | https://duel.nexalab.app | 연결됨 |
+| `block` | 콩콩펫 블록 | 블록 | 콩콩펫 | https://block.nexalab.app | 연결됨 |
 
 - 콩콩펫런 캐릭터가 나오는 게임은 `series: '콩콩펫'`으로 묶는다
 - 꼬마 퇴마사 키우기의 퇴마사가 나오는 게임은 `series: '꼬마 퇴마사'`로 묶는다
