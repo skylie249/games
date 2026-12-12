@@ -367,15 +367,11 @@
 </style>
 </head>
 <body>
-  <dialog class="sheet" id="iosSheet" aria-labelledby="iosTitle">
-    <h2 id="iosTitle">홈 화면에 설치하기</h2>
-    <ol>
-      <li>사파리 아래쪽의 <b>공유</b> 버튼(네모에 위쪽 화살표)을 눌러요.</li>
-      <li><b>홈 화면에 추가</b>를 골라요.</li>
-      <li>오른쪽 위 <b>추가</b>를 누르면 끝!</li>
-    </ol>
-    <p>한 번 설치하면 모든 게임을 오락실 아이콘 하나로 열 수 있어요. 새 게임도 자동으로 들어와요.</p>
-    <button type="button" class="btn" id="iosClose">알겠어요</button>
+  <dialog class="sheet" id="installSheet" aria-labelledby="installTitle">
+    <h2 id="installTitle">오락실 설치하기</h2>
+    <ol id="installSteps"></ol>
+    <p id="installNote"></p>
+    <button type="button" class="btn" id="installClose">알겠어요</button>
   </dialog>
   <dialog class="sheet" id="shareSheet" aria-labelledby="shareTitle">
     <h2 id="shareTitle">친구에게 자랑하기</h2>
@@ -421,7 +417,7 @@
         </div>
         <button type="button" class="install" id="installBtn" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          홈 화면에 오락실 설치
+          <span id="installLabel">홈 화면에 오락실 설치</span>
         </button>
       </div>
       <div class="sign-art">
@@ -1347,34 +1343,82 @@
   focusFromHash();
 
   // ---------- 오락실 설치(PWA) ----------
+  // 버튼은 앱으로 열린 상태가 아니면 항상 보인다.
+  // 브라우저가 설치 창을 띄워 줄 수 있으면(beforeinstallprompt) 바로 띄우고, 아니면 브라우저별 설치 방법을 안내한다.
   const installBtn = document.getElementById('installBtn');
-  const iosSheet = document.getElementById('iosSheet');
-  const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const installSheet = document.getElementById('installSheet');
+  const standalone = () => matchMedia('(display-mode: standalone)').matches ||
+    matchMedia('(display-mode: window-controls-overlay)').matches || navigator.standalone === true;
+  const ua = navigator.userAgent;
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /android/i.test(ua);
   let deferred = null;
 
+  function installGuide() {
+    if (isIOS) return {
+      steps: ['사파리 아래쪽(아이패드는 위쪽)의 <b>공유</b> 버튼(네모에 위쪽 화살표)을 눌러요.', '<b>홈 화면에 추가</b>를 골라요.', '오른쪽 위 <b>추가</b>를 누르면 끝!'],
+      note: '꼭 <b>사파리</b>에서 열어야 해요. 카톡 안에서 열었다면 오른쪽 아래 메뉴에서 "다른 브라우저로 열기"를 눌러 주세요.'
+    };
+    if (/SamsungBrowser/i.test(ua)) return {
+      steps: ['아래쪽 <b>≡ 메뉴</b>를 눌러요.', '<b>현재 페이지 추가 → 홈 화면</b>을 골라요.'],
+      note: ''
+    };
+    if (isAndroid) return {
+      steps: ['오른쪽 위 <b>⋮ 메뉴</b>를 눌러요.', '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 골라요.'],
+      note: '카톡 안에서 열었다면 오른쪽 위 메뉴에서 "다른 브라우저로 열기"를 먼저 눌러 주세요.'
+    };
+    if (/Edg\//.test(ua)) return {
+      steps: ['주소창 오른쪽의 <b>앱 설치 아이콘</b>(네모 세 개와 +)을 눌러요.', '안 보이면 오른쪽 위 <b>… 메뉴 → 앱 → 이 사이트를 앱으로 설치</b>를 골라요.'],
+      note: ''
+    };
+    if (/Whale\//.test(ua)) return {
+      steps: ['오른쪽 위 <b>⋮ 메뉴</b>를 눌러요.', '<b>앱으로 설치</b>(또는 <b>바로가기 만들기</b>)를 골라요.'],
+      note: ''
+    };
+    if (/Firefox\//.test(ua)) return {
+      steps: ['파이어폭스는 아직 웹앱 설치를 지원하지 않아요.', '<b>크롬</b>이나 <b>엣지</b>로 games.nexalab.app을 열면 설치할 수 있어요.'],
+      note: ''
+    };
+    if (/Chrome\//.test(ua)) return {
+      steps: ['주소창 오른쪽 끝의 <b>설치 아이콘</b>(모니터에 아래 화살표)을 눌러요.', '안 보이면 오른쪽 위 <b>⋮ 메뉴</b>에서 <b>방과후 오락실 설치</b>, 또는 <b>전송, 저장, 공유 → 페이지를 앱으로 설치</b>를 골라요.'],
+      note: ''
+    };
+    if (/Safari\//.test(ua) && /Macintosh/.test(ua)) return {
+      steps: ['위쪽 메뉴 막대에서 <b>파일 → Dock에 추가</b>를 골라요.', '<b>추가</b>를 누르면 Dock에 오락실 아이콘이 생겨요.'],
+      note: 'macOS Sonoma(14) 이상의 사파리에서 할 수 있어요.'
+    };
+    return {
+      steps: ['브라우저 메뉴에서 <b>앱 설치</b>, <b>홈 화면에 추가</b>, 또는 <b>바로가기 만들기</b>를 찾아 눌러요.'],
+      note: '크롬이나 엣지에서 가장 잘 돼요.'
+    };
+  }
+
+  function openInstallGuide() {
+    const g = installGuide();
+    document.getElementById('installSteps').innerHTML = g.steps.map(t => `<li>${t}</li>`).join('');   // 고정 문구만 들어간다
+    document.getElementById('installNote').innerHTML =
+      (g.note ? g.note + '<br>' : '') + '이미 설치했다면 바탕화면·시작 메뉴·홈 화면에서 <b>방과후 오락실</b> 아이콘을 찾아 열어요. 한 번 설치하면 모든 게임을 아이콘 하나로 열 수 있어요.';
+    if (installSheet.showModal) installSheet.showModal();
+  }
+
+  if (!isIOS && !isAndroid) document.getElementById('installLabel').textContent = '오락실 앱으로 설치';   // PC는 '홈 화면'이 없다
   if (!standalone()) {
-    // 안드로이드·PC 크롬: 브라우저가 설치 가능하다고 알려 줄 때 버튼을 보인다
-    window.addEventListener('beforeinstallprompt', e => {
-      e.preventDefault();
-      deferred = e;
-      installBtn.hidden = false;
-    });
-    // 아이폰·아이패드 사파리: 설치 안내를 보여 준다
-    if (isIOS) installBtn.hidden = false;
+    installBtn.hidden = false;
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
   }
   installBtn.addEventListener('click', async () => {
     if (deferred) {
-      deferred.prompt();
-      try { await deferred.userChoice; } catch (e) {}
-      deferred = null;
-      installBtn.hidden = true;
-    } else if (isIOS && iosSheet.showModal) {
-      iosSheet.showModal();
+      const ev = deferred; deferred = null;
+      try {
+        ev.prompt();
+        const choice = await ev.userChoice;
+        if (choice && choice.outcome === 'accepted') installBtn.hidden = true;
+      } catch (e) { openInstallGuide(); }
+      return;
     }
+    openInstallGuide();
   });
-  document.getElementById('iosClose').addEventListener('click', () => iosSheet.close());
+  document.getElementById('installClose').addEventListener('click', () => installSheet.close());
   window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
 
   if ('serviceWorker' in navigator) {
