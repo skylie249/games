@@ -331,16 +331,16 @@
   .lockbox h1 { margin: 0; font-family: "Jua", system-ui, sans-serif; font-weight: 400; font-size: clamp(32px, 8vw, 40px); line-height: 1.15; color: #ffd23f; }
   .lockbox .sub { margin: 6px 0 18px; font-size: 16px; opacity: .9; }
   .eq {
-    margin: 0 auto 18px; padding: 16px 12px;
+    margin: 0 auto 10px; padding: 10px 8px;
     background: var(--cream); color: #241a3a;
     border: 3px solid var(--line); border-radius: 18px;
-    font-family: "Jua", system-ui, sans-serif; font-size: clamp(28px, 9vw, 46px); line-height: 1.1;
-    white-space: nowrap; overflow-x: auto;
   }
-  .eq b { color: var(--pink); font-weight: 400; }
+  .eq svg { display: block; width: 100%; height: auto; }
+  .ask { margin: 0 0 16px; font-size: 17px; }
+  .answer .xeq svg { width: 40px; height: 40px; display: block; }
   .answer { display: flex; gap: 10px; align-items: stretch; }
   .answer label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .answer .xeq { font-family: "Jua", system-ui, sans-serif; font-size: 30px; align-self: center; color: #ffd23f; }
+  .answer .xeq { font-family: "Jua", system-ui, sans-serif; font-size: 30px; align-self: center; color: #ffd23f; display: flex; align-items: center; gap: 6px; }
   .answer input {
     flex: 1; min-width: 0; min-height: 56px;
     font: 28px "Jua", system-ui, sans-serif; text-align: center;
@@ -393,12 +393,13 @@
         <circle cx="70" cy="92" r="9" fill="#241a3a"/>
         <path d="M66 96 h8 l3 18 h-14 z" fill="#241a3a"/>
       </svg>
-      <h1 id="gateTitle">오늘의 열쇠 문제</h1>
+      <h1 id="gateTitle">오늘의 도형 열쇠</h1>
       <p class="sub">문제를 풀면 방과후 오락실 문이 열려요!</p>
-      <p class="eq" id="gateEq" aria-live="polite"></p>
+      <div class="eq" id="gateEq" role="img" aria-live="polite"></div>
+      <p class="ask" id="gateAsk"></p>
       <div class="answer">
-        <label for="gateInput">x의 값</label>
-        <span class="xeq" aria-hidden="true">x =</span>
+        <label for="gateInput" id="gateLabel">답</label>
+        <span class="xeq" id="gateX" aria-hidden="true"></span>
         <input id="gateInput" type="text" inputmode="numeric" pattern="-?[0-9]*" autocomplete="off" enterkeyhint="go" placeholder="?">
         <button type="submit">열기</button>
       </div>
@@ -1294,14 +1295,104 @@
   const isRieul = n => [1, 7, 8].includes(Math.abs(n) % 10);
   const eul = n => `${n}${hasBatchim(n) ? '을' : '를'}`;
   const euro = n => `${n}${hasBatchim(n) && !isRieul(n) ? '으로' : '로'}`;
+  // 낱말 뒤 은/는: 마지막 글자에 받침이 있으면 '은'
+  const topic = w => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c < 11172 && c % 28 ? '은' : '는'); };
+  const ieyo = n => `${n}${hasBatchim(n) ? '이에요' : '예요'}`;
+  // ---- 도형 그리기: 모두 고정 값만 들어간다 ----
+  const SH = {
+    star:   { name: '별',     fill: '#ffd23f' },
+    tri:    { name: '세모',   fill: '#ff8fb3' },
+    circle: { name: '동그라미', fill: '#3fb5ff' },
+    heart:  { name: '하트',   fill: '#ff5b6e' },
+    square: { name: '네모',   fill: '#7ad6a0' }
+  };
+  function shape(kind, cx, cy, r) {
+    const st = 'stroke="#241a3a" stroke-width="3" stroke-linejoin="round"';
+    const f = SH[kind].fill;
+    if (kind === 'circle') return `<circle cx="${cx}" cy="${cy}" r="${r * .9}" fill="${f}" ${st}/>`;
+    if (kind === 'square') return `<rect x="${cx - r * .8}" y="${cy - r * .8}" width="${r * 1.6}" height="${r * 1.6}" rx="5" fill="${f}" ${st}/>`;
+    if (kind === 'tri') return `<polygon points="${cx},${cy - r} ${cx + r * .95},${cy + r * .75} ${cx - r * .95},${cy + r * .75}" fill="${f}" ${st}/>`;
+    if (kind === 'heart') return `<path d="M${cx} ${cy + r * .85} C${cx - r * 1.3} ${cy - r * .1} ${cx - r * .6} ${cy - r * 1.2} ${cx} ${cy - r * .45} C${cx + r * .6} ${cy - r * 1.2} ${cx + r * 1.3} ${cy - r * .1} ${cx} ${cy + r * .85}Z" fill="${f}" ${st}/>`;
+    const pts = [];
+    for (let i = 0; i < 10; i++) { const ang = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; pts.push(`${(cx + rr * Math.cos(ang)).toFixed(1)},${(cy + rr * Math.sin(ang)).toFixed(1)}`); }
+    return `<polygon points="${pts.join(' ')}" fill="${f}" ${st}/>`;
+  }
+  const T = (x, y, t, size = 30, anchor = 'middle', fill = '#241a3a') =>
+    `<text x="${x}" y="${y}" font-family="Jua, sans-serif" font-size="${size}" text-anchor="${anchor}" dominant-baseline="central" fill="${fill}">${t}</text>`;
+  const icon = k => `<svg viewBox="0 0 40 40">${shape(k, 20, 21, 16)}</svg>`;
+  const wrapSvg = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${inner}</svg>`;
+  // 도형 여러 개 + 기호/숫자를 한 줄로 늘어놓는다. items: ['tri','tri','+',5,'=',17]
+  function row(items, y, size = 36) {
+    let x = 0; const parts = [];
+    for (const it of items) {
+      if (SH[it]) { parts.push(shape(it, x + size / 2, y, size / 2)); x += size + 6; }
+      else { const t = String(it); const w = t.length * size * .5 + 12; parts.push(T(x + w / 2, y, t, size * .9)); x += w; }
+    }
+    return { w: x, svg: parts.join('') };
+  }
+  function centered(rows, h) {
+    const W = Math.max(...rows.map(r => r.w)) + 20;
+    return wrapSvg(W, h, rows.map(r => `<g transform="translate(${(W - r.w) / 2} 0)">${r.svg}</g>`).join(''));
+  }
+
   function dailyQuiz(day) {
-    const r = seeded('momo-gate-' + day);
+    const r = seeded('momo-gate-shape-' + day);
     const pick = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
-    const x = pick(1, 12), a = pick(2, 9), b = pick(1, 20);
-    const type = pick(0, 2);
-    if (type === 0) return { x, html: `${a}<b>x</b> + ${b} = ${a * x + b}`, hint: `양쪽에서 ${eul(b)} 빼고, ${euro(a)} 나눠 봐요.` };
-    if (type === 1 && a * x - b > 0) return { x, html: `${a}<b>x</b> − ${b} = ${a * x - b}`, hint: `양쪽에 ${eul(b)} 더하고, ${euro(a)} 나눠 봐요.` };
-    return { x, html: `<b>x</b> + ${b} = ${x + b}`, hint: `양쪽에서 ${eul(b)} 빼 봐요.` };
+    const kinds = Object.keys(SH);
+    const k1 = kinds[pick(0, kinds.length - 1)];
+    let k2 = kinds[pick(0, kinds.length - 1)]; if (k2 === k1) k2 = kinds[(kinds.indexOf(k1) + 1) % kinds.length];
+    const N1 = SH[k1].name, N2 = SH[k2].name;
+    const type = pick(0, 3);
+
+    if (type === 0) {               // 같은 도형 여러 개 + 수 = 수
+      const v = pick(2, 9), n = pick(2, 3), b = pick(1, 15), c = n * v + b;
+      const items = [...Array(n)].flatMap((_, i) => i ? ['+', k1] : [k1]).concat(['+', b, '=', c]);
+      return { answer: v, kind: k1, svg: centered([row(items, 44, 42)], 88),
+        ask: `${N1} 하나는 얼마일까요?`,
+        hint: `양쪽에서 ${eul(b)} 빼면 ${N1} ${n}개가 ${ieyo(c - b)}. ${euro(n)} 나눠 봐요.` };
+    }
+    if (type === 1) {               // 양팔 저울
+      const v = pick(1, 9), n = pick(2, 4), b = pick(1, 9), c = n * v + b;
+      const box = (x, w, t) => `<rect x="${x}" y="62" width="${w}" height="38" rx="7" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>` + T(x + w / 2, 81, t, 26);
+      const itemsW = n * 40 + 46, lx = 85 - itemsW / 2;
+      const left = [...Array(n)].map((_, i) => shape(k1, lx + 20 + i * 40, 80, 18)).join('') + box(lx + n * 40 + 4, 42, b);
+      const svg = wrapSvg(320, 176,
+        T(160, 20, '양쪽 무게가 같아요', 20) +
+        `<path d="M160 112 v48" stroke="#241a3a" stroke-width="7"/><path d="M122 166 h76" stroke="#241a3a" stroke-width="9" stroke-linecap="round"/>` +
+        `<path d="M14 108 q71 16 142 0 z" fill="#d8cdee" stroke="#241a3a" stroke-width="3"/><path d="M164 108 q71 16 142 0 z" fill="#d8cdee" stroke="#241a3a" stroke-width="3"/>` +
+        `<path d="M20 108 h280" stroke="#241a3a" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="108" r="8" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>` +
+        left + box(205, 60, c));
+      return { answer: v, kind: k1, svg,
+        ask: `${N1} 하나의 무게는 얼마일까요?`,
+        hint: `양쪽에서 ${eul(b)} 덜어 내면 ${N1} ${n}개가 ${ieyo(c - b)}. ${euro(n)} 나눠 봐요.` };
+    }
+    if (type === 2) {               // 도형 이어 풀기
+      const t = pick(1, 9), v = pick(1, 9);
+      const svg = centered([row([k2, '+', k2, '=', 2 * t], 36, 34), row([k2, '+', k1, '=', t + v], 96, 34)], 132);
+      return { answer: v, kind: k1, svg,
+        ask: `${topic(N1)} 얼마일까요?`,
+        hint: `먼저 첫 줄에서 ${N2} 하나가 얼마인지 구해요. 그다음 둘째 줄에 넣어 봐요.` };
+    }
+    // 둘레(정사각형 / 직사각형)
+    if (pick(0, 1) === 0) {
+      const v = pick(2, 12), P = 4 * v;
+      const svg = wrapSvg(360, 170,
+        `<rect x="110" y="30" width="110" height="110" rx="4" fill="#fff4d6" stroke="#241a3a" stroke-width="4"/>` +
+        shape(k1, 165, 18, 13) + shape(k1, 165, 152, 13) + shape(k1, 96, 85, 13) + shape(k1, 234, 85, 13) +
+        T(300, 70, '둘레', 22) + T(300, 104, P, 34));
+      return { answer: v, kind: k1, svg,
+        ask: `${topic(N1)} 얼마일까요? (정사각형 한 변의 길이)`,
+        hint: `정사각형은 네 변이 모두 같아요. 둘레 ${eul(P)} 4로 나눠 봐요.` };
+    }
+    const v = pick(2, 9), d = pick(1, 5), P = 4 * v + 2 * d;
+    const svg = wrapSvg(360, 170,
+      `<rect x="70" y="40" width="170" height="90" rx="4" fill="#fff4d6" stroke="#241a3a" stroke-width="4"/>` +
+      shape(k1, 132, 24, 13) + T(150, 24, '+ ' + d, 24, 'start') + shape(k1, 132, 148, 13) + T(150, 148, '+ ' + d, 24, 'start') +
+      shape(k1, 52, 85, 13) + shape(k1, 258, 85, 13) +
+      T(318, 70, '둘레', 22) + T(318, 104, P, 34));
+    return { answer: v, kind: k1, svg,
+      ask: `${topic(N1)} 얼마일까요? (직사각형 짧은 변의 길이)`,
+      hint: `둘레는 ${N1} 4개와 ${d} 2개를 더한 거예요. ${eul(2 * d)} 빼고 4로 나눠 봐요.` };
   }
   function setupGate() {
     if (!document.documentElement.classList.contains('locked')) return;
@@ -1311,13 +1402,17 @@
     const input = document.getElementById('gateInput');
     const msg = document.getElementById('gateMsg');
     const hint = document.getElementById('gateHint');
-    document.getElementById('gateEq').innerHTML = q.html;   // 숫자와 고정 기호만 들어간다
+    document.getElementById('gateEq').innerHTML = q.svg;   // 숫자와 고정 도형만 들어간다
+    document.getElementById('gateEq').setAttribute('aria-label', q.ask);
+    document.getElementById('gateAsk').textContent = q.ask;
+    document.getElementById('gateX').innerHTML = icon(q.kind) + '<span>=</span>';
+    document.getElementById('gateLabel').textContent = `${SH[q.kind].name}의 값`;
     let tries = 0;
     form.addEventListener('submit', e => {
       e.preventDefault();
       const v = input.value.trim().replace(/[^0-9-]/g, '');
       if (v === '') { msg.className = 'gate-msg no'; msg.textContent = '숫자를 넣어 주세요.'; input.focus(); return; }
-      if (Number(v) === q.x) {
+      if (Number(v) === q.answer) {
         try { localStorage.setItem(GATE_KEY, day); } catch (err) {}
         msg.className = 'gate-msg ok'; msg.textContent = '딩동댕! 문이 열려요.';
         gateEl.classList.add('open');
