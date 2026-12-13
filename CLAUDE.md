@@ -6,7 +6,7 @@
 ## 1. 목표
 
 - 설치 없이 폰·태블릿·PC 브라우저에서 바로 열리는 **게임 소개 + 실행 허브**
-- 원하면 **오락실 하나만 홈 화면에 설치(PWA)**해서 아이콘 하나로 모든 게임을 연다. 게임별 설치는 하지 않는다
+- 원하면 **오락실을 홈 화면에 설치(PWA)**해서 아이콘 하나로 모든 게임을 연다. 오락실에서 **"게임 시작"을 누르면 그 게임도 따로 설치하도록 권한다**(7-5)
 - 배포 주소: **https://games.nexalab.app** (PWA는 실제 도메인의 HTTPS에서만 동작한다)
 - 게임마다 카드 한 장을 두고, "▶ 게임 시작" 버튼으로 각 게임 주소에 연결한다
 - 새 게임이 생기면 **데이터 배열에 한 줄만 추가**해서 카드가 늘어나게 한다
@@ -14,19 +14,19 @@
 
 ## 2. 현재 등록된 게임
 
-| id | 제목 | 장르 | 시리즈 | 주소 | 상태 |
+| id | 제목 | 장르 | 시리즈 | 주소 | 저장소 |
 |---|---|---|---|---|---|
-| `run` | 콩콩펫런 | 런 | 콩콩펫 | https://run.nexalab.app | 연결됨 |
-| `cafe` | 나만의 파충류샵 | 경영 | - | https://petcafe.nexalab.app | 연결됨 |
-| `horror` | 한밤의 학교 | 공포 | - | https://night.nexalab.app | 연결됨 |
-| `exorcist` | 꼬마 퇴마사 키우기 | 육성 | 꼬마 퇴마사 | https://exorcist.nexalab.app | 연결됨 |
-| `match` | 콩콩펫 퍼즐 | 퍼즐 | 콩콩펫 | https://match.nexalab.app | 연결됨 |
-| `spot` | 콩콩펫 틀린그림찾기 | 찾기 | 콩콩펫 | https://spot.nexalab.app | 연결됨 |
-| `rhythm` | 콩콩펫 리듬 | 리듬 | 콩콩펫 | https://rhythm.nexalab.app | 연결됨 |
-| `combo` | 콤비 펫 런 | 협동 | 콩콩펫 | https://combo.nexalab.app | 연결됨 |
-| `duel` | 꼬마 퇴마사 대결 | 대전 | 꼬마 퇴마사 | https://duel.nexalab.app | 연결됨 |
-| `block` | 콩콩펫 블록 | 블록 | 콩콩펫 | https://block.nexalab.app | 연결됨 |
-| `factory` | 말랑 젤리 공장 | 경영 | - | https://factory.nexalab.app | 연결됨 |
+| `run` | 콩콩펫런 | 런 | 콩콩펫 | https://run.nexalab.app | skylie249/gecko-run |
+| `cafe` | 나만의 파충류샵 | 경영 | - | https://petcafe.nexalab.app | skylie249/pet-cafe |
+| `horror` | 한밤의 학교 | 공포 | - | https://night.nexalab.app | skylie249/night-school |
+| `exorcist` | 꼬마 퇴마사 키우기 | 육성 | 꼬마 퇴마사 | https://exorcist.nexalab.app | skylie249/exorcist-grow |
+| `match` | 콩콩펫 퍼즐 | 퍼즐 | 콩콩펫 | https://match.nexalab.app | skylie249/kongkong-match |
+| `spot` | 콩콩펫 틀린그림찾기 | 찾기 | 콩콩펫 | https://spot.nexalab.app | skylie249/kongkong-spot |
+| `rhythm` | 콩콩펫 리듬 | 리듬 | 콩콩펫 | https://rhythm.nexalab.app | skylie249/kongkong-rhythm |
+| `combo` | 콤비 펫 런 | 협동 | 콩콩펫 | https://combo.nexalab.app | skylie249/kongkong-combo |
+| `duel` | 꼬마 퇴마사 대결 | 대전 | 꼬마 퇴마사 | https://duel.nexalab.app | skylie249/exorcist-duel |
+| `block` | 콩콩펫 블록 | 블록 | 콩콩펫 | https://block.nexalab.app | skylie249/kongkong-block |
+| `factory` | 말랑 젤리 공장 | 경영 | - | https://factory.nexalab.app | skylie249/jelly-factory |
 
 - 콩콩펫런 캐릭터가 나오는 게임은 `series: '콩콩펫'`으로 묶는다
 - 꼬마 퇴마사 키우기의 퇴마사가 나오는 게임은 `series: '꼬마 퇴마사'`로 묶는다
@@ -135,19 +135,37 @@ const GAMES = [
 - 저장 키 이름(`momo-arcade`)과 게임 id는 바꾸지 않는다. 바꾸면 기존 기록이 사라진다(이름이 "방과후 오락실"로 바뀌었어도 키는 예전 이름 그대로 둔다)
 - 데이터에서 오는 문자열은 모두 `esc()`로 이스케이프한 뒤 HTML에 넣는다
 
+## 7-5. 게임별 설치 권유 규칙
+
+- 브라우저는 **열려 있는 페이지 자신만** 설치할 수 있다. 그래서 오락실이 게임을 직접 설치하지 않고, **게임 페이지가 열리자마자 설치를 권한다**
+- 오락실의 "▶ 게임 시작" 링크는 `https://<게임>.nexalab.app/?from=arcade`로 연다(`launchUrl()`)
+- 게임 쪽 공통 스크립트(`playtime.js`의 `setupInstall()`)가 `?from=arcade`를 보면
+  - 주소에서 `from`을 지운다(설치한 앱 시작 주소에 꼬리표가 남지 않게)
+  - 이미 앱으로 열었거나(standalone), 이 게임에서 최근 3일 안에 "그냥 할래요"를 눌렀으면 아무것도 안 한다(`localStorage['nx_install_skip']`, 게임 주소마다 따로)
+  - 크롬 설치 신호(`beforeinstallprompt`)를 최대 2.5초 기다린 뒤 아래쪽에 **"<게임 이름> 설치할까요?"** 창을 띄운다(게임 아이콘, "설치하기", "그냥 할래요")
+  - "설치하기": 설치 신호가 있으면 브라우저 설치 창을 띄우고, 없으면 **브라우저별 설치 방법**(아이폰 사파리, 안드로이드, 삼성 인터넷, PC 크롬·엣지·웨일, 맥 사파리, 파이어폭스, 카톡 등 앱 안 브라우저)을 보여 준다
+  - 놀이 시간이 끝나 "오늘은 여기까지!" 화면이 떠 있으면 설치 창을 띄우지 않는다
+- 설치 창 버튼 모양은 게임 CSS에 흔들리지 않게 인라인 `!important`로 고정한다. 인라인 `style="..."` 안에는 큰따옴표를 쓰지 않는다
+- **설치되려면 각 게임에 `manifest.webmanifest`, `icons/`, `sw.js`가 있어야 한다**(지금 11개 게임 모두 있음). 새 게임도 같은 구성을 갖춘다
+- 오락실 자체는 `data-install="off"`로 불러 설치 권유 창을 띄우지 않는다(오락실 설치는 7-1)
+
 ## 7-4. 하루 놀이 시간 제한 규칙
 
 - **방치형 게임을 뺀 모든 게임을 합쳐 하루 2시간**(`playtime.js`의 `LIMIT_MIN = 120`). 날짜(기기 현지 자정)가 바뀌면 다시 2시간
-- 제외 게임: `timeLimit: false` (지금은 `factory` 말랑 젤리 공장)
+- 제외 게임: `timeLimit: false` (지금은 `factory` 말랑 젤리 공장). 제외 게임도 설치 권유를 받으려고 공통 스크립트는 넣되 `data-count="off"`를 붙인다
 - 시간은 **게임 화면이 보이는 동안만** 센다(다른 탭·앱으로 가거나 화면이 꺼지면 멈춤). 5초마다 기록, 잠자기 뒤 큰 간격은 버린다
 - 기록은 쿠키 `nx_play = "YYYY-MM-DD:밀리초"`를 **`Domain=nexalab.app`**으로 저장해, 모든 `<게임>.nexalab.app`과 오락실이 같은 값을 본다
 - **게임 쪽**: 각 게임의 `</body>` 바로 앞에 한 줄을 넣어야 제한이 걸린다
   ```html
   <script src="https://games.nexalab.app/playtime.js" charset="utf-8" defer></script>
+  <!-- 방치형(시간 제한 제외) 게임 -->
+  <script src="https://games.nexalab.app/playtime.js" data-count="off" charset="utf-8" defer></script>
   ```
+  - 게임의 `sw.js`가 index.html을 캐시 우선으로 저장하므로, 이 줄을 넣거나 바꾸면 그 게임의 `sw.js` `VERSION`도 올린다
+  - 빌드 스크립트가 있는 게임은 원본(`build-src/page.html`, `tools/game.src.html` 등)에도 같이 넣는다
   - 10분 남으면 위쪽에 "놀이 시간이 N분 남았어요" 알림을 띄운다
   - 다 쓰면 화면 전체를 "오늘은 여기까지!" 안내로 덮고 키 입력을 막고, 소리·영상을 멈추고, "방과후 오락실로 가기" 버튼을 보여 준다
-- **오락실 쪽**: `<script src="playtime.js" data-count="off">`로 불러 시간을 세지 않고 남은 시간만 읽는다
+- **오락실 쪽**: `<script src="playtime.js" data-count="off" data-install="off">`로 불러 시간을 세지 않고 남은 시간만 읽는다
   - "게임 고르기" 위에 **오늘 남은 놀이 시간 막대**를 보여 준다(10분 이하면 핑크, 다 쓰면 분홍 바탕 + 제한 없는 게임 안내)
   - 다 쓰면 제한 대상 게임의 시작 버튼을 **"내일 또 만나요"**(비활성)로 바꾼다. 제외 게임은 그대로 열린다
   - 30초마다, 그리고 게임 탭에서 돌아왔을 때 다시 확인한다
@@ -229,5 +247,6 @@ const GAMES = [
 - [ ] 공유 버튼을 누르면 이미지가 깨지지 않고 만들어지는가, `#<id>` 링크로 열면 그 카드가 반짝이는가
 - [ ] 자물쇠: 틀린 답 → 흔들림, 두 번 틀리면 힌트, 맞히면 열리고 새로고침해도 오늘은 안 묻는가
 - [ ] 놀이 시간: 오락실 막대가 남은 시간을 맞게 보여 주는가, 다 쓰면 제한 게임만 "내일 또 만나요"로 바뀌는가
+- [ ] 게임 시작 → 게임 페이지에 "설치할까요?" 창이 뜨는가, "그냥 할래요" 뒤 3일간 다시 안 뜨는가
 - [ ] 콘솔 에러가 없는가
 - [ ] (PWA 파일을 바꿨다면) 크롬 개발자도구 Application 탭에서 manifest 오류가 없고, 서비스 워커가 새 VERSION으로 활성화되는가
