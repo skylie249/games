@@ -507,7 +507,7 @@
     <footer>방과후 오락실 · 폰, 태블릿, 컴퓨터 어디서든 바로 즐겨요</footer>
   </div>
 
-<script src="playtime.js" data-count="off"></script>
+<script src="playtime.js" data-count="off" data-install="off"></script>
 <script>
   // ---------- 게임 데이터: 새 게임은 여기에 한 줄 추가 ----------
   const GAMES = [
@@ -1068,6 +1068,11 @@
     if (now !== lastOver) { lastOver = now; render(); }   // 시간이 끝나거나 날짜가 바뀌면 버튼을 다시 그린다
   }
 
+  // 오락실에서 시작했다는 표시(?from=arcade). 게임 쪽 공통 스크립트가 보고 설치를 권한다
+  function launchUrl(u) {
+    try { const x = new URL(u); x.searchParams.set('from', 'arcade'); return x.href; } catch (e) { return u; }
+  }
+
   function cardHTML(g, plays) {
     const playable = isPlayable(g.url);
     const tired = playable && limited(g) && timeOver();
@@ -1075,7 +1080,7 @@
       ? `<span class="btn" role="link" aria-disabled="true">곧 열려요</span>`
       : tired
         ? `<span class="btn" role="link" aria-disabled="true">내일 또 만나요</span>`
-        : `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener" data-id="${esc(g.id)}">▶ 게임 시작</a>`;
+        : `<a class="btn" href="${esc(launchUrl(g.url))}" target="_blank" rel="noopener" data-id="${esc(g.id)}">▶ 게임 시작</a>`;
     const tags = (g.tags || []).map(t => `<li>${esc(t)}</li>`).join('');
     const series = g.series ? `<span class="series-tag">${esc(g.series)} 시리즈</span>` : '';
     return `<article class="card" data-id="${esc(g.id)}" data-group="${esc(groupKey(g))}" aria-labelledby="t-${esc(g.id)}">

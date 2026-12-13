@@ -6,10 +6,13 @@
  * - 화면이 보이는 동안만 센다(다른 탭·앱으로 가면 멈춤). 자정이 지나면 새로 시작한다.
  * - 다 쓰면 게임 화면을 가리고 "오늘은 여기까지" 안내를 띄운다. 10분 남으면 미리 알려 준다.
  *
+ * - 오락실의 "게임 시작"으로 들어오면(?from=arcade) 이 게임을 홈 화면·앱으로 설치하라고 권한다.
+ *
  * 게임에 넣는 법 (</body> 바로 앞에 한 줄):
  *   <script src="https://games.nexalab.app/playtime.js" charset="utf-8" defer></script>
- * 방치형 게임처럼 제한하지 않을 게임에는 넣지 않는다.
- * 오락실(허브)은 data-count="off"로 불러서 시간을 세지 않고 남은 시간만 읽는다.
+ * 방치형 게임처럼 시간 제한만 빼려면 data-count="off"를 붙인다(설치 권유는 그대로 나온다):
+ *   <script src="https://games.nexalab.app/playtime.js" data-count="off" charset="utf-8" defer></script>
+ * 오락실(허브)은 data-count="off" data-install="off"로 불러서 남은 시간만 읽는다.
  */
 (function () {
   'use strict';
@@ -22,6 +25,7 @@
 
   var me = document.currentScript;
   var counting = !(me && me.getAttribute('data-count') === 'off');
+  var installing = !(me && me.getAttribute('data-install') === 'off');
 
   function today() {
     var d = new Date();
@@ -57,6 +61,7 @@
     isOver: function () { return remaining() <= 0; },
     format: fmt
   };
+  if (installing) setupInstall();
   if (!counting) return;
 
   // ---------- 게임 쪽: 시간 세기 + 안내 ----------
@@ -125,4 +130,100 @@
   document.addEventListener('visibilitychange', function () { last = Date.now(); check(); });
   setInterval(tick, TICK_MS);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
+
+  // ---------- 게임 설치 권유 ----------
+  // 오락실 "게임 시작"으로 들어왔을 때(?from=arcade)만, 아직 앱으로 열지 않았고 최근에 "그냥 할래요"를 누르지 않았으면 띄운다.
+  function setupInstall() {
+    var SKIP_KEY = 'nx_install_skip', SKIP_DAYS = 3;
+    var deferred = null;
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+    window.addEventListener('appinstalled', function () { closeSheet(); });
+
+    var params; try { params = new URLSearchParams(location.search); } catch (e) { return; }
+    if (params.get('from') !== 'arcade') return;
+    // 주소를 깔끔하게(설치한 앱의 시작 주소에 꼬리표가 남지 않게)
+    try { params.delete('from'); var q = params.toString(); history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {}
+
+    var standalone = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches ||
+      matchMedia('(display-mode: window-controls-overlay)').matches)) || navigator.standalone === true;
+    if (standalone) return;
+    try { var sk = Number(localStorage.getItem(SKIP_KEY)) || 0; if (Date.now() - sk < SKIP_DAYS * 86400000) return; } catch (e) {}
+
+    var ua = navigator.userAgent;
+    var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isAndroid = /android/i.test(ua);
+    var inApp = /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    var title = (document.title || '이 게임').split(/[,|·\-–—]/)[0].trim();
+    var iconEl = document.querySelector('link[rel="apple-touch-icon"]') || document.querySelector('link[rel~="icon"]');
+    var iconHref = iconEl ? iconEl.href : '';
+
+    function guide() {
+      if (inApp) return ['지금은 카톡 같은 앱 안에서 열려 있어요.', '오른쪽 위(또는 아래) 메뉴에서 <b>다른 브라우저로 열기</b>를 누른 뒤 다시 설치해 주세요.'];
+      if (isIOS) return ['사파리 아래쪽(아이패드는 위쪽)의 <b>공유</b> 버튼을 눌러요.', '<b>홈 화면에 추가</b> → <b>추가</b>를 누르면 끝!'];
+      if (/SamsungBrowser/i.test(ua)) return ['아래쪽 <b>≡ 메뉴</b>를 눌러요.', '<b>현재 페이지 추가 → 홈 화면</b>을 골라요.'];
+      if (isAndroid) return ['오른쪽 위 <b>⋮ 메뉴</b>를 눌러요.', '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 골라요.'];
+      if (/Edg\//.test(ua)) return ['주소창 오른쪽의 <b>앱 설치 아이콘</b>을 눌러요.', '안 보이면 <b>… 메뉴 → 앱 → 이 사이트를 앱으로 설치</b>를 골라요.'];
+      if (/Whale\//.test(ua)) return ['오른쪽 위 <b>⋮ 메뉴</b>에서 <b>앱으로 설치</b>를 골라요.'];
+      if (/Firefox\//.test(ua)) return ['파이어폭스는 앱 설치를 지원하지 않아요.', '<b>크롬</b>이나 <b>엣지</b>에서 열면 설치할 수 있어요.'];
+      if (/Chrome\//.test(ua)) return ['주소창 오른쪽 끝의 <b>설치 아이콘</b>을 눌러요.', '안 보이면 <b>⋮ 메뉴 → 전송, 저장, 공유 → 페이지를 앱으로 설치</b>를 골라요.'];
+      if (/Safari\//.test(ua) && /Macintosh/.test(ua)) return ['위쪽 메뉴에서 <b>파일 → Dock에 추가</b>를 골라요.'];
+      return ['브라우저 메뉴에서 <b>앱 설치</b>나 <b>홈 화면에 추가</b>를 찾아 눌러요.'];
+    }
+
+    var sheet = null, prevFocus = null;
+    // 게임 쪽 CSS가 button 모양을 바꿔도 흔들리지 않게 !important로 고정
+    var BTN = 'display:block!important;width:100%!important;min-height:50px!important;margin:10px 0 0!important;padding:0 12px!important;border-radius:16px!important;' +
+      'font:19px Jua,system-ui,sans-serif!important;cursor:pointer;text-transform:none!important;letter-spacing:0!important;';   // style="..." 안이라 큰따옴표를 쓰지 않는다
+    function closeSheet() { if (sheet) { sheet.remove(); sheet = null; if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch (e) {} } }
+    function skip() { try { localStorage.setItem(SKIP_KEY, String(Date.now())); } catch (e) {} closeSheet(); }
+
+    function showGuide() {
+      var box = sheet && sheet.querySelector('[data-body]');
+      if (!box) return;
+      box.innerHTML = '<ol style="margin:4px 0 0;padding-left:22px;text-align:left;font:16px/1.6 \'Gowun Dodum\',system-ui,sans-serif">' +
+        guide().map(function (t) { return '<li style="margin:4px 0">' + t + '</li>'; }).join('') + '</ol>';
+      var ok = sheet.querySelector('[data-install]');
+      if (ok) { ok.textContent = '알겠어요'; ok.onclick = closeSheet; }
+    }
+
+    function open() {
+      if (sheet || (overlayShown())) return;
+      prevFocus = document.activeElement;
+      sheet = document.createElement('div');
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      sheet.setAttribute('aria-label', title + ' 설치하기');
+      sheet.style.cssText = 'position:fixed;inset:0;z-index:2147483645;display:flex;align-items:flex-end;justify-content:center;padding:16px;' +
+        'background:rgba(33,23,53,.55);font-family:Jua,"Gowun Dodum",system-ui,sans-serif';
+      sheet.innerHTML =
+        '<div style="width:100%;max-width:420px;background:#fffaf0;color:#241a3a;border:4px solid #241a3a;border-radius:26px;padding:22px 20px 18px;box-shadow:0 8px 0 #241a3a;text-align:center">' +
+        (iconHref ? '<img src="' + iconHref.replace(/"/g, '&quot;') + '" alt="" width="72" height="72" style="display:block;margin:0 auto 8px;border-radius:18px;border:3px solid #241a3a">' : '') +
+        '<p style="margin:0 0 4px;font-size:24px" data-title></p>' +
+        '<div data-body style="font:16px/1.6 \'Gowun Dodum\',system-ui,sans-serif">아이콘을 만들어 두면<br>다음부터 한 번에 바로 열 수 있어요.</div>' +
+        '<button type="button" data-install style="' + BTN + 'background:#3fb5ff!important;color:#241a3a!important;border:3px solid #241a3a!important;box-shadow:0 4px 0 #241a3a!important">설치하기</button>' +
+        '<button type="button" data-skip style="' + BTN + 'background:transparent!important;color:#4a3d63!important;border:0!important;box-shadow:none!important;min-height:44px!important">그냥 할래요</button></div>';
+      sheet.querySelector('[data-title]').textContent = title + ' 설치할까요?';
+      sheet.querySelector('[data-install]').onclick = function () {
+        if (deferred) {
+          var ev = deferred; deferred = null;
+          try {
+            ev.prompt();
+            ev.userChoice.then(function (c) { if (c && c.outcome === 'accepted') closeSheet(); else skip(); }, closeSheet);
+          } catch (e) { showGuide(); }
+        } else showGuide();
+      };
+      sheet.querySelector('[data-skip]').onclick = skip;
+      sheet.addEventListener('keydown', function (e) { if (e.key === 'Escape') skip(); });
+      (document.body || document.documentElement).appendChild(sheet);
+      try { sheet.querySelector('[data-install]').focus(); } catch (e) {}
+    }
+    function overlayShown() { return !!document.querySelector('[aria-label="오늘 놀이 시간 끝"]'); }
+
+    // 크롬이 설치 신호를 보낼 시간을 조금 기다렸다가 띄운다(신호가 없으면 설치 방법 안내로)
+    var waited = 0;
+    (function wait() {
+      if (deferred || waited >= 2500 || isIOS || inApp) { open(); return; }
+      waited += 250; setTimeout(wait, 250);
+    })();
+  }
 })();
