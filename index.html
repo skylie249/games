@@ -1069,8 +1069,18 @@
   }
 
   // 오락실에서 시작했다는 표시(?from=arcade). 게임 쪽 공통 스크립트가 보고 설치를 권한다
+  // 안드로이드에서 오락실을 앱으로 열었으면, 게임을 간이 창(맞춤 탭) 대신 폰의 기본 브라우저나
+  // 이미 설치된 게임 앱으로 연다(intent 주소). 간이 창에서는 '앱 설치' 메뉴가 없어서 게임을 설치할 수 없다
+  const IS_ANDROID = /android/i.test(navigator.userAgent);
+  const inAppMode = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
   function launchUrl(u) {
-    try { const x = new URL(u); x.searchParams.set('from', 'arcade'); return x.href; } catch (e) { return u; }
+    let href = u;
+    try { const x = new URL(u); x.searchParams.set('from', 'arcade'); href = x.href; } catch (e) { return u; }
+    if (IS_ANDROID && inAppMode()) {
+      const x = new URL(href);
+      return `intent://${x.host}${x.pathname}${x.search}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(href)};end`;
+    }
+    return href;
   }
 
   function cardHTML(g, plays) {

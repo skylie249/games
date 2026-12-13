@@ -159,9 +159,12 @@
 
     function guide() {
       if (inApp) return ['지금은 카톡 같은 앱 안에서 열려 있어요.', '오른쪽 위(또는 아래) 메뉴에서 <b>다른 브라우저로 열기</b>를 누른 뒤 다시 설치해 주세요.'];
-      if (isIOS) return ['사파리 아래쪽(아이패드는 위쪽)의 <b>공유</b> 버튼을 눌러요.', '<b>홈 화면에 추가</b> → <b>추가</b>를 누르면 끝!'];
-      if (/SamsungBrowser/i.test(ua)) return ['아래쪽 <b>≡ 메뉴</b>를 눌러요.', '<b>현재 페이지 추가 → 홈 화면</b>을 골라요.'];
-      if (isAndroid) return ['오른쪽 위 <b>⋮ 메뉴</b>를 눌러요.', '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 골라요.'];
+      if (isIOS) return ['사파리 아래쪽(아이패드는 위쪽)의 <b>공유</b> 버튼을 눌러요.', '<b>홈 화면에 추가</b> → <b>추가</b>를 누르면 끝!',
+        '공유 버튼이 안 보이면(오락실 앱에서 열린 창) 오른쪽 아래 <b>나침반(사파리로 열기)</b>을 먼저 눌러요.'];
+      if (/SamsungBrowser/i.test(ua)) return ['주소창 오른쪽의 <b>설치 아이콘(아래 화살표)</b>을 눌러요.',
+        '안 보이면 아래쪽 <b>≡ 메뉴 → 페이지 추가(또는 현재 페이지 추가) → 홈 화면</b>을 골라요.'];
+      if (isAndroid) return ['오른쪽 위 <b>⋮ 메뉴</b>에서 <b>앱 설치</b>(또는 <b>홈 화면에 추가 → 설치</b>)를 골라요.',
+        '메뉴에 설치가 없으면 지금 창이 간이 창이에요. 아래 <b>브라우저에서 열기</b>를 눌러 다시 시도해요.'];
       if (/Edg\//.test(ua)) return ['주소창 오른쪽의 <b>앱 설치 아이콘</b>을 눌러요.', '안 보이면 <b>… 메뉴 → 앱 → 이 사이트를 앱으로 설치</b>를 골라요.'];
       if (/Whale\//.test(ua)) return ['오른쪽 위 <b>⋮ 메뉴</b>에서 <b>앱으로 설치</b>를 골라요.'];
       if (/Firefox\//.test(ua)) return ['파이어폭스는 앱 설치를 지원하지 않아요.', '<b>크롬</b>이나 <b>엣지</b>에서 열면 설치할 수 있어요.'];
@@ -184,6 +187,19 @@
         guide().map(function (t) { return '<li style="margin:4px 0">' + t + '</li>'; }).join('') + '</ol>';
       var ok = sheet.querySelector('[data-install]');
       if (ok) { ok.textContent = '알겠어요'; ok.onclick = closeSheet; }
+      // 안드로이드: 간이 창(오락실 앱·카톡 등에서 열린 창)에는 설치 메뉴가 없으니 본 브라우저로 다시 연다
+      if (isAndroid && !sheet.querySelector('[data-reopen]')) {
+        var u = location.href.split('#')[0];
+        var sep = u.indexOf('?') < 0 ? '?' : '&';
+        var target = u + sep + 'from=arcade';
+        var a = document.createElement('a');
+        a.setAttribute('data-reopen', '');
+        a.href = 'intent://' + target.replace(/^https?:\/\//, '') + '#Intent;scheme=https;S.browser_fallback_url=' + encodeURIComponent(target) + ';end';
+        a.textContent = '브라우저에서 열기';
+        a.style.cssText = BTN + 'background:#ffd23f!important;color:#241a3a!important;border:3px solid #241a3a!important;box-shadow:0 4px 0 #241a3a!important;' +
+          'text-decoration:none!important;line-height:44px!important;text-align:center!important;box-sizing:border-box!important';
+        ok.parentNode.insertBefore(a, ok);
+      }
     }
 
     function open() {
