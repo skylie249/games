@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>방과후 오락실 · 게임 이용 통계</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: 오락실 사장님 장부 — 어떤 게임기가 인기 있고 어떤 게임기는 먼지가 쌓이는지 한눈에
+     IDEA: 오락실 간판색 장부. 위에 결론(인기·이용 적음), 아래에 게임별 장부 줄
+     PICTURE: 게임별 가로 막대(이용 기기 수)와 30일 작은 꺾은선
+     COLOUR and TYPE: 오락실과 같은 노랑·포도색·핑크·하늘 / Jua + Gowun Dodum
+     LAYOUT: 열쇠 → 기간 칩 → 요약 숫자 → 결론 → 장부 표 */
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#ffd23f, #211735);
+    --ink: light-dark(#241a3a, #fff4d6);
+    --card: light-dark(#fffaf0, #2f2249);
+    --soft: light-dark(#5a4d73, #c9bde3);
+    --line: light-dark(#241a3a, #fff4d6);
+    --shadow: light-dark(#241a3a, #0f0a1c);
+    --pink: #ff4f8b; --sky: #3fb5ff; --grape: #241a3a; --green: #2f9e57;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Gowun Dodum", system-ui, sans-serif; overflow-x: clip; }
+  h1, h2, .chip, .btn, .num { font-family: "Jua", system-ui, sans-serif; font-weight: 400; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: clamp(20px, 4vw, 48px) max(4vw, 14px) 60px; }
+  :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<style>
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+  .head h1 { margin: 0; font-size: clamp(30px, 6vw, 44px); line-height: 1.1; }
+  .head p { margin: 4px 0 0; color: var(--soft); }
+  .box { background: var(--card); border: 4px solid var(--line); border-radius: 24px; box-shadow: 0 8px 0 var(--shadow); padding: 20px; }
+  .keyrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .keyrow input[type=password] { flex: 1 1 220px; min-height: 48px; font-size: 16px; padding: 0 14px; border: 3px solid var(--line); border-radius: 14px; background: light-dark(#fff, #1a1230); color: var(--ink); }
+  .keyrow label.rem { display: flex; align-items: center; gap: 6px; font-size: 15px; }
+  .btn { min-height: 48px; padding: 0 20px; font-size: 19px; color: var(--grape); background: var(--sky); border: 3px solid var(--line); border-radius: 14px; box-shadow: 0 4px 0 var(--shadow); cursor: pointer; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--shadow); }
+  .msg { margin: 10px 0 0; min-height: 1.4em; font-size: 15px; }
+  .msg.err { color: light-dark(#c41d14, #ff9a92); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 16px; }
+  .chip { min-height: 44px; padding: 0 18px; font-size: 18px; border: 3px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--pink); color: #fff; }
+  [hidden] { display: none !important; }
+</style>
+<div class="wrap">
+  <header class="head">
+    <div>
+      <h1>게임 이용 통계</h1>
+      <p>방과후 오락실 사장님 장부 · 어떤 게임을 많이 하고, 어떤 게임은 쉬고 있는지</p>
+    </div>
+    <a href="./" style="color:inherit">오락실로 가기</a>
+  </header>
+
+  <form class="box" id="keyForm" autocomplete="off">
+    <div class="keyrow">
+      <input type="password" id="key" placeholder="통계 열쇠" aria-label="통계 열쇠">
+      <label class="rem"><input type="checkbox" id="remember"> 이 기기에서 기억</label>
+      <button class="btn" type="submit">통계 보기</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+
+  <div id="report" hidden>
+    <div class="chips" role="group" aria-label="기간">
+      <button type="button" class="chip" data-days="7" aria-pressed="false">최근 7일</button>
+      <button type="button" class="chip" data-days="30" aria-pressed="true">최근 30일</button>
+      <button type="button" class="chip" data-days="90" aria-pressed="false">최근 90일</button>
+    </div>
+
+<style>
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border: 3px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+  .kpi .num { font-size: clamp(24px, 5.5vw, 38px); line-height: 1.15; word-break: keep-all; overflow-wrap: anywhere; }
+  .kpi .lab { font-size: 14px; color: var(--soft); }
+  .verdict { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-bottom: 22px; }
+  .verdict .box { padding: 16px 18px; }
+  .verdict h2 { margin: 0 0 8px; font-size: 22px; }
+  .verdict ul { margin: 0; padding-left: 20px; }
+  .verdict li { margin: 3px 0; }
+  .verdict .hot h2 { color: light-dark(#c2185b, #ff8fb3); }
+  .verdict .cold h2 { color: light-dark(#3a6ea5, #8fc8ff); }
+  .note { font-size: 14px; color: var(--soft); margin: 8px 0 0; }
+</style>
+    <section class="kpis" id="kpis"></section>
+    <section class="verdict">
+      <div class="box hot"><h2>많이 하는 게임</h2><ul id="hotList"></ul><p class="note">계속 업데이트하고 새 단계를 넣어 주면 좋아요.</p></div>
+      <div class="box cold"><h2>이용이 적은 게임</h2><ul id="coldList"></ul><p class="note" id="coldNote">오락실에서 숨기거나 정리할지 검토해 보세요.</p></div>
+    </section>
+
+<style>
+  .ledger { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 10px 8px; border-bottom: 2px solid light-dark(#efe4c8, #3e2f5e); text-align: right; vertical-align: middle; }
+  th { font-family: "Jua", system-ui, sans-serif; font-weight: 400; font-size: 15px; white-space: nowrap; cursor: pointer; user-select: none; }
+  th[aria-sort="descending"]::after { content: " ▼"; font-size: 11px; }
+  th[aria-sort="ascending"]::after { content: " ▲"; font-size: 11px; }
+  th:first-child, td:first-child { text-align: left; }
+  td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .gname { font-family: "Jua", system-ui, sans-serif; font-size: 17px; }
+  .bar { height: 10px; border-radius: 99px; background: var(--sky); margin-top: 4px; min-width: 2px; }
+  .tag { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-family: "Jua", system-ui, sans-serif; vertical-align: middle; }
+  .tag.hot { background: #ff4f8b; color: #fff; }
+  .tag.cold { background: light-dark(#d9e8f7, #2a3b55); color: light-dark(#2a4f7a, #bcdcff); }
+  .tag.none { background: light-dark(#eee, #3a3150); color: var(--soft); }
+  .spark { width: 110px; height: 30px; display: block; margin-left: auto; }
+  .sortsel { display: none; font-size: 14px; }
+  .sortsel select { min-height: 44px; font-size: 16px; margin-left: 6px; border: 3px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); padding: 0 8px; }
+  @media (max-width: 760px) {
+    table.stack thead { display: none; }
+    table.stack tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 12px 0; border-bottom: 2px solid light-dark(#efe4c8, #3e2f5e); }
+    table.stack td { border: 0; padding: 2px 0; text-align: left; }
+    table.stack td:first-child, table.stack td.full { grid-column: 1 / -1; }
+    table.stack td[data-l]::before { content: attr(data-l) " "; color: var(--soft); font-size: 13px; }
+    .spark { margin-left: 0; width: 100%; }
+    .sortsel { display: block; }
+  }
+</style>
+    <section class="box ledger">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <h2 style="margin:0 0 6px;font-size:24px">게임별 장부</h2>
+        <label class="sortsel">정렬
+          <select id="sortSel">
+            <option value="devices">이용 기기 많은 순</option>
+            <option value="minutes">플레이 시간 많은 순</option>
+            <option value="installs">설치 많은 순</option>
+            <option value="opens">접속 많은 순</option>
+            <option value="title">이름 순</option>
+          </select>
+        </label>
+      </div>
+      <p class="note" style="margin:0 0 10px">이용 기기 = 그 기간에 한 번이라도 열어 본 기기 수 · 플레이 시간은 화면을 보고 있던 시간(5분 단위로 모음)</p>
+      <table class="stack" id="tbl">
+        <thead><tr>
+          <th data-k="title" scope="col">게임</th>
+          <th data-k="devices" scope="col" aria-sort="descending">이용 기기</th>
+          <th data-k="opens" scope="col">접속</th>
+          <th data-k="minutes" scope="col">플레이 시간</th>
+          <th data-k="perDev" scope="col">기기당</th>
+          <th data-k="installs" scope="col">설치</th>
+          <th data-k="arcadePct" scope="col">오락실 경유</th>
+          <th data-k="last" scope="col">마지막 이용</th>
+          <th scope="col">30일 추이</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="note">오락실(games) 줄은 오락실 페이지 자체의 접속이에요. 통계는 기록을 켠 날부터 쌓여요.</p>
+    </section>
+  </div>
+</div>
+
+<script src="playtime.js" data-count="off" data-install="off" data-stats="off"></script>
+<script>
+{
+  // 오락실 주소 첫 마디 → 이름. 새 게임을 오락실에 추가하면 여기에도 한 줄 넣는다
+  const NAMES = {
+    run: '콩콩펫런', petcafe: '나만의 파충류샵', night: '한밤의 학교', exorcist: '꼬마 퇴마사 키우기',
+    match: '콩콩펫 퍼즐', spot: '콩콩펫 틀린그림찾기', rhythm: '콩콩펫 리듬', combo: '콤비 펫 런',
+    duel: '꼬마 퇴마사 대결', block: '콩콩펫 블록', factory: '말랑 젤리 공장', car: '콩콩펫 붕붕카',
+    soccer: '콩콩펫 미니 축구', games: '오락실(첫 화면)'
+  };
+  const KEY_STORE = 'nx_stats_key';
+  const cfg = (window.NexaPlaytime && window.NexaPlaytime.stats) || {};
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let key = '', days = 30, rows = [], sortK = 'devices', sortDir = -1;
+
+  try { const k = localStorage.getItem(KEY_STORE); if (k) { $('key').value = k; $('remember').checked = true; } } catch (e) {}
+
+  async function rpc(fn, body) {
+    const r = await fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: cfg.key, Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!r.ok) {
+      const t = await r.text();
+      const err = new Error(/forbidden|42501/.test(t) ? 'forbidden' : 'http ' + r.status);
+      throw err;
+    }
+    return r.json();
+  }
+
+  const fmtMin = m => m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ' ' + (m % 60) + '분' : ''}` : `${m}분`;
+  const fmtDay = d => { if (!d) return '—'; const [, mo, da] = d.split('-'); return `${+mo}월 ${+da}일`; };
+
+  function spark(series) {
+    if (!series.length) return '';
+    const W = 110, H = 30, max = Math.max(1, ...series);
+    const pts = series.map((v, i) => `${(i / (series.length - 1 || 1) * (W - 4) + 2).toFixed(1)},${(H - 3 - v / max * (H - 8)).toFixed(1)}`).join(' ');
+    return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#ff4f8b" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+
+  async function load() {
+    $('msg').className = 'msg'; $('msg').textContent = '불러오는 중…';
+    try {
+      const [sum, daily] = await Promise.all([rpc('game_stats', { p_key: key, p_days: days }), rpc('game_daily', { p_key: key, p_days: 30 })]);
+      // 30일 날짜 축
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const axis = [...Array(30)].map((_, i) => { const d = new Date(today); d.setDate(d.getDate() - 29 + i); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
+      const byGame = {};
+      for (const r of daily) { (byGame[r.game] ||= {})[r.day] = Number(r.devices) || 0; }
+      const seen = new Set(sum.map(r => r.game));
+      rows = sum.map(r => ({
+        game: r.game, title: NAMES[r.game] || r.game,
+        devices: +r.devices, opens: +r.opens, minutes: +r.play_minutes, installs: +r.installs,
+        perDev: +r.devices ? Math.round(+r.play_minutes / +r.devices) : 0,
+        arcadePct: +r.opens ? Math.round(+r.arcade_opens / +r.opens * 100) : 0,
+        last: r.last_day, series: axis.map(d => (byGame[r.game] || {})[d] || 0)
+      }));
+      // 기록이 하나도 없는 게임도 줄에 넣는다(= 이 기간에 아무도 안 함)
+      for (const g of Object.keys(NAMES)) if (!seen.has(g)) rows.push({ game: g, title: NAMES[g], devices: 0, opens: 0, minutes: 0, installs: 0, perDev: 0, arcadePct: 0, last: null, series: axis.map(() => 0) });
+      $('report').hidden = false;
+      $('msg').textContent = '';
+      try { if ($('remember').checked) localStorage.setItem(KEY_STORE, key); else localStorage.removeItem(KEY_STORE); } catch (e) {}
+      render();
+    } catch (e) {
+      $('msg').className = 'msg err';
+      $('msg').textContent = e.message === 'forbidden' ? '열쇠가 맞지 않아요.' : '통계를 불러오지 못했어요. 인터넷 연결과 Supabase 설정을 확인해 주세요.';
+    }
+  }
+
+  function render() {
+    const games = rows.filter(r => r.game !== 'games');
+    const totalDev = Math.max(0, ...rows.filter(r => r.game === 'games').map(r => r.devices), ...games.map(r => r.devices));
+    const totalMin = games.reduce((a, r) => a + r.minutes, 0);
+    const totalInst = games.reduce((a, r) => a + r.installs, 0);
+    const active = games.filter(r => r.devices > 0).length;
+    $('kpis').innerHTML = [
+      [totalDev.toLocaleString(), '이용한 기기(최대)'],
+      [fmtMin(totalMin), '전체 플레이 시간'],
+      [totalInst.toLocaleString(), '게임 설치'],
+      [`${active} / ${games.length}`, '한 번이라도 한 게임']
+    ].map(([n, l]) => `<div class="kpi"><div class="num">${esc(n)}</div><div class="lab">${esc(l)}</div></div>`).join('');
+
+    // 판정: 인기 = 이용 기기 상위 3(1대 이상), 이용 적음 = 이용 기기가 최고의 15% 이하이거나 0
+    const ranked = [...games].sort((a, b) => b.devices - a.devices || b.minutes - a.minutes);
+    const top = ranked[0] ? ranked[0].devices : 0;
+    const hot = ranked.filter(r => r.devices > 0).slice(0, 3);
+    const cold = ranked.filter(r => !hot.includes(r) && (r.devices === 0 || (top >= 5 && r.devices <= top * 0.15)));
+    games.forEach(r => { r.flag = hot.includes(r) ? 'hot' : cold.includes(r) ? (r.devices ? 'cold' : 'none') : ''; });
+    $('hotList').innerHTML = hot.length ? hot.map(r => `<li><b>${esc(r.title)}</b> · 기기 ${r.devices}대 · ${esc(fmtMin(r.minutes))}</li>`).join('') : '<li>아직 기록이 없어요</li>';
+    $('coldList').innerHTML = cold.length ? cold.map(r => `<li><b>${esc(r.title)}</b> · ${r.devices ? `기기 ${r.devices}대` : '아무도 안 했어요'}</li>`).join('') : '<li>모든 게임이 고르게 쓰이고 있어요</li>';
+    $('coldNote').hidden = !cold.length;
+
+    const maxDev = Math.max(1, ...rows.map(r => r.devices));
+    const list = [...rows].sort((a, b) => {
+      const x = a[sortK], y = b[sortK];
+      if (sortK === 'title') return String(x).localeCompare(String(y), 'ko') * sortDir;
+      return ((x || 0) - (y || 0)) * sortDir || b.devices - a.devices;
+    });
+    $('rows').innerHTML = list.map(r => {
+      const tag = r.flag === 'hot' ? '<span class="tag hot">인기</span>' : r.flag === 'cold' ? '<span class="tag cold">이용 적음</span>' : r.flag === 'none' ? '<span class="tag none">기록 없음</span>' : '';
+      return `<tr>
+        <td><span class="gname">${esc(r.title)}</span>${tag}<div class="bar" style="width:${Math.round(r.devices / maxDev * 100)}%"></div></td>
+        <td class="n" data-l="이용 기기">${r.devices}</td>
+        <td class="n" data-l="접속">${r.opens}</td>
+        <td class="n" data-l="플레이">${esc(fmtMin(r.minutes))}</td>
+        <td class="n" data-l="기기당">${esc(fmtMin(r.perDev))}</td>
+        <td class="n" data-l="설치">${r.installs}</td>
+        <td class="n" data-l="오락실 경유">${r.opens ? r.arcadePct + '%' : '—'}</td>
+        <td class="n" data-l="마지막">${esc(fmtDay(r.last))}</td>
+        <td class="full">${spark(r.series)}</td>
+      </tr>`;
+    }).join('');
+    document.querySelectorAll('th[data-k]').forEach(th => {
+      th.setAttribute('aria-sort', th.dataset.k === sortK ? (sortDir < 0 ? 'descending' : 'ascending') : 'none');
+    });
+  }
+
+  $('keyForm').addEventListener('submit', e => {
+    e.preventDefault();
+    key = $('key').value.trim();
+    if (!cfg.url || !cfg.key) { $('msg').className = 'msg err'; $('msg').textContent = 'playtime.js에 Supabase 주소와 키(STATS_URL, STATS_KEY)가 아직 없어요.'; return; }
+    if (!key) { $('msg').className = 'msg err'; $('msg').textContent = '열쇠를 넣어 주세요.'; return; }
+    load();
+  });
+  document.querySelectorAll('.chip[data-days]').forEach(b => b.addEventListener('click', () => {
+    days = +b.dataset.days;
+    document.querySelectorAll('.chip[data-days]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    load();
+  }));
+  document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => {
+    const k = th.dataset.k;
+    sortDir = sortK === k ? -sortDir : (k === 'title' ? 1 : -1);
+    sortK = k; $('sortSel').value = [...$('sortSel').options].some(o => o.value === k) ? k : $('sortSel').value; render();
+  }));
+  $('sortSel').addEventListener('change', e => { sortK = e.target.value; sortDir = sortK === 'title' ? 1 : -1; render(); });
+  if ($('key').value) $('keyForm').requestSubmit();
+}
+</script>
+</body>
+</html>

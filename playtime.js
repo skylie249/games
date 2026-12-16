@@ -7,6 +7,7 @@
  * - 다 쓰면 게임 화면을 가리고 "오늘은 여기까지" 안내를 띄운다. 10분 남으면 미리 알려 준다.
  *
  * - 오락실의 "게임 시작"으로 들어오면(?from=arcade) 이 게임을 홈 화면·앱으로 설치하라고 권한다.
+ * - STATS_URL/STATS_KEY를 채우면 접속·설치·플레이 시간을 Supabase(game_events 표)로 보낸다(이용 통계).
  *
  * 게임에 넣는 법 (</body> 바로 앞에 한 줄):
  *   <script src="https://games.nexalab.app/playtime.js" charset="utf-8" defer></script>
@@ -23,9 +24,15 @@
   var HUB = 'https://games.nexalab.app/';
   var TICK_MS = 5000;
 
+  // ---- 이용 통계(Supabase) ----
+  // 둘 다 채우면 켜진다. 비워 두면 아무것도 보내지 않는다. anon 키는 공개해도 되는 키다(쓰기만 허용된 표).
+  var STATS_URL = '';   // 예: 'https://abcdefgh.supabase.co'
+  var STATS_KEY = '';   // Supabase → Project Settings → API → anon public key
+
   var me = document.currentScript;
   var counting = !(me && me.getAttribute('data-count') === 'off');
   var installing = !(me && me.getAttribute('data-install') === 'off');
+  var reporting = !(me && me.getAttribute('data-stats') === 'off');   // 관리자 화면 등은 기록하지 않음
 
   function today() {
     var d = new Date();
@@ -59,8 +66,10 @@
     usedMs: read,
     remainingMs: remaining,
     isOver: function () { return remaining() <= 0; },
-    format: fmt
+    format: fmt,
+    stats: { url: STATS_URL, key: STATS_KEY }   // 관리자 통계 화면이 같은 설정을 쓴다
   };
+  if (reporting) setupStats();        // 설치 권유가 주소의 ?from=arcade를 지우기 전에 먼저 읽는다
   if (installing) setupInstall();
   if (!counting) return;
 
@@ -130,6 +139,74 @@
   document.addEventListener('visibilitychange', function () { last = Date.now(); check(); });
   setInterval(tick, TICK_MS);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
+
+  // ---------- 이용 통계 ----------
+  // 보내는 것: game(주소 첫 마디: run, match, games=오락실 …), event(open|install|play), source(arcade|app|direct),
+  //            device(무작위 기기 번호, .nexalab.app 쿠키로 모든 게임이 같이 씀), minutes(play일 때 분)
+  // 개인정보(이름·계정)는 없다. nexalab.app 주소에서만 보낸다(미리보기·로컬 시험 기록이 섞이지 않게).
+  function setupStats() {
+    if (!STATS_URL || !STATS_KEY) return;
+    var host = location.hostname;
+    if (host.slice(-DOMAIN.length - 1) !== '.' + DOMAIN) return;
+    var game = host.split('.')[0].toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
+    if (!game) return;
+
+    function deviceId() {
+      try {
+        var m = document.cookie.match(/(?:^|;\s*)nx_dev=([a-z0-9]{8,40})/);
+        if (m) return m[1];
+        var id = '';
+        var a = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(a);
+        for (var i = 0; i < a.length; i++) id += ('0' + a[i].toString(16)).slice(-2);
+        document.cookie = 'nx_dev=' + id + '; Path=/; Max-Age=34560000; SameSite=Lax; Secure; Domain=' + DOMAIN;
+        return id;
+      } catch (e) { return null; }
+    }
+    var device = deviceId();
+    var standalone = window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches);
+    var source = standalone ? 'app' : (/[?&]from=arcade(&|$)/.test(location.search) ? 'arcade' : 'direct');
+
+    function send(event, minutes, keep) {
+      var body = { game: game, event: event, source: source };
+      if (device) body.device = device;
+      if (minutes) body.minutes = minutes;
+      try {
+        fetch(STATS_URL.replace(/\/$/, '') + '/rest/v1/game_events', {
+          method: 'POST', keepalive: !!keep, mode: 'cors',
+          headers: { 'apikey': STATS_KEY, 'Authorization': 'Bearer ' + STATS_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify(body)
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    send('open');
+    window.addEventListener('appinstalled', function () { send('install'); });
+
+    // 플레이 시간: 화면이 보이는 동안 모아서 5분마다 한 번, 화면을 떠날 때 남은 분을 보낸다
+    var acc = 0, last = Date.now(), CHUNK = 5;
+    function flush(keep, all) {
+      var mins = Math.floor(acc / 60000);
+      if (!all) mins = mins >= CHUNK ? CHUNK : 0;
+      if (mins <= 0) return;
+      mins = Math.min(mins, 30);
+      acc -= mins * 60000;
+      send('play', mins, keep);
+    }
+    setInterval(function () {
+      var now = Date.now();
+      if (document.visibilityState === 'visible') acc += Math.min(Math.max(0, now - last), 60000);
+      last = now;
+      flush(false, false);
+    }, 15000);
+    document.addEventListener('visibilitychange', function () {
+      var now = Date.now();
+      if (document.visibilityState === 'hidden') {
+        acc += Math.min(Math.max(0, now - last), 60000);
+        flush(true, true);
+      }
+      last = now;
+    });
+  }
 
   // ---------- 게임 설치 권유 ----------
   // 오락실 "게임 시작"으로 들어왔을 때(?from=arcade)만, 아직 앱으로 열지 않았고 최근에 "그냥 할래요"를 누르지 않았으면 띄운다.

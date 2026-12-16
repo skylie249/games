@@ -44,10 +44,12 @@
 index.html             페이지 전체(HTML·CSS·JS·카드 SVG)
 manifest.webmanifest   PWA 설정(이름, 색, 아이콘, standalone)
 sw.js                  서비스 워커(캐시 전략)
-playtime.js            하루 놀이 시간 제한(오락실과 모든 게임이 함께 쓰는 공통 스크립트)
+playtime.js            공통 스크립트: 하루 놀이 시간 제한 + 설치 권유 + 이용 통계 보내기(오락실과 모든 게임이 함께 씀)
+admin.html             관리자용 게임 이용 통계 화면(열쇠 필요, 검색 노출 안 함)
+stats/supabase.sql     통계 표·함수를 만드는 SQL(Supabase SQL Editor에서 실행)
 icons/                 icon.svg, icon-192.png, icon-512.png, maskable-512.png, apple-touch-icon.png
 ```
-- 페이지 내용은 계속 `index.html` 하나에 넣는다. PWA 파일과 `playtime.js` 외에 파일을 늘리지 않는다
+- 페이지 내용은 계속 `index.html` 하나에 넣는다. PWA 파일, `playtime.js`, 통계용 `admin.html`·`stats/` 외에 파일을 늘리지 않는다
 - 외부 리소스는 Google Fonts(Jua, Gowun Dodum)만 허용한다
 - 카드·간판 그림은 모두 인라인 SVG로 그린다. 이미지 파일은 `icons/`의 앱 아이콘만 쓴다
 - 아이콘을 바꾸면 `icons/icon.svg`를 고친 뒤 PNG 4종을 다시 만든다(maskable은 가운데 80% 안에 그림이 들어가게)
@@ -125,7 +127,7 @@ const GAMES = [
 - **게임을 업데이트하면 `updated`를 그날 날짜로 바꾸고, 필요하면 `news`에 한 줄 소식을 적는다**
 - `url`이 `http(s)://`로 시작할 때만 "▶ 게임 시작" 버튼을 켠다
 - 카드 그림은 `ART[id]`에 인라인 SVG 문자열로 넣는다. 없으면 빈 화면으로 둔다
-- **새 게임 추가 절차**: ⓪ 게임을 `<이름>.nexalab.app`에 배포(방치형이 아니면 게임에 playtime.js 한 줄을 넣는다, 7-4) → ① `GAMES`에 항목 추가 → ② `ART`에 같은 id로 SVG 추가 → ③ 간판 무대에 상징 캐릭터 추가(선택)
+- **새 게임 추가 절차**: ⓪ 게임을 `<이름>.nexalab.app`에 배포(게임에 playtime.js 한 줄을 넣는다, 7-4) → ① `GAMES`에 항목 추가 → ② `ART`에 같은 id로 SVG 추가 → ③ `admin.html`의 `NAMES`에 주소 첫 마디와 이름 추가(7-6) → ④ 간판 무대에 상징 캐릭터 추가(선택)
 
 ## 7. 동작 규칙
 
@@ -136,6 +138,25 @@ const GAMES = [
 - localStorage 접근은 항상 `try/catch`로 감싼다. 저장이 실패해도 페이지는 정상 동작해야 한다
 - 저장 키 이름(`momo-arcade`)과 게임 id는 바꾸지 않는다. 바꾸면 기존 기록이 사라진다(이름이 "방과후 오락실"로 바뀌었어도 키는 예전 이름 그대로 둔다)
 - 데이터에서 오는 문자열은 모두 `esc()`로 이스케이프한 뒤 HTML에 넣는다
+
+## 7-6. 게임 이용 통계 규칙
+
+- 목적: **어떤 게임을 많이 하고 어떤 게임이 안 쓰이는지** 보고, 이용이 적은 게임은 정리하고 많이 하는 게임은 계속 관리한다
+- 저장: Supabase 표 `game_events` 하나. 만드는 SQL은 `stats/supabase.sql`(여러 번 실행해도 됨)
+  - 칸: `day`(서울 날짜), `game`(주소 첫 마디: run, petcafe, night, … , 오락실은 games), `event`(open 접속 / install 설치 / play 플레이), `source`(arcade 오락실 경유 / app 설치 앱 / direct 직접), `device`(무작위 기기 번호), `minutes`(play일 때 분)
+  - **이름·계정·IP 같은 개인정보는 저장하지 않는다.** 기기 번호는 쿠키 `nx_dev`(Domain=nexalab.app, 무작위 24자)
+  - anon은 **쓰기만** 된다(RLS: 오늘 날짜·5분 안 기록만). 읽기는 비밀 열쇠(`stats_admin` 표)를 확인하는 함수 `game_stats(p_key, p_days)`, `game_daily(p_key, p_days)`로만 한다
+- 보내기: `playtime.js`의 `setupStats()`
+  - `STATS_URL`(Supabase 프로젝트 주소)과 `STATS_KEY`(anon public 키)를 **둘 다 채워야 켜진다**. 비어 있으면 아무것도 안 보낸다
+  - `*.nexalab.app` 주소에서만 보낸다(claude.ai 미리보기·로컬 시험 기록이 섞이지 않게)
+  - 페이지를 열면 `open` 1번, 설치되면(`appinstalled`) `install`, 화면이 보이는 동안 모은 시간을 **5분마다** `play 5`, 화면을 떠날 때 남은 분을 `play n`(keepalive)
+  - 설치 권유가 `?from=arcade`를 지우기 전에 경로를 먼저 읽는다
+  - 시간 제한이 꺼진 게임(`data-count="off"`)도 통계는 보낸다. 끄려면 `data-stats="off"`(관리자 화면이 이렇게 불러 자기 접속을 기록하지 않는다)
+- 보기: `https://games.nexalab.app/admin.html`
+  - 열쇠 입력("이 기기에서 기억" 선택 시 `localStorage['nx_stats_key']`) → 기간(7/30/90일) → 요약(이용 기기, 전체 플레이 시간, 설치, 한 번이라도 한 게임 수) → **많이 하는 게임 / 이용이 적은 게임** → 게임별 장부 표(이용 기기·접속·플레이 시간·기기당·설치·오락실 경유 %·마지막 이용·30일 추이)
+  - 판정: **인기** = 이용 기기 상위 3, **이용 적음** = 이용 기기가 1위의 15% 이하(1위가 5대 이상일 때), **기록 없음** = 그 기간에 0
+  - 기록이 하나도 없는 게임도 줄에 나오게 `admin.html`의 `NAMES`에 모든 게임 주소를 적어 둔다. **새 게임을 추가하면 `NAMES`에도 한 줄 넣는다**
+- 이용이 적은 게임을 정리할 때는 오락실 `GAMES`에서 빼거나(카드 숨김) 게임 저장소·도메인을 정리한다. 정리 전에 30일·90일 둘 다 확인한다
 
 ## 7-5. 게임별 설치 권유 규칙
 
@@ -239,7 +260,7 @@ const GAMES = [
 - 외부 이미지 URL 사용(CSP로 차단됨)
 - `alert`, `confirm`, `prompt` 사용
 - 게임 목록을 HTML에 직접 하드코딩하기. 반드시 `GAMES` 배열로 렌더링한다
-- 광고나 외부 추적 스크립트 추가(필요해지면 별도로 협의한다)
+- 광고나 외부 추적 스크립트 추가(이용 통계는 우리 Supabase로만 보낸다, 7-6)
 
 ## 10. 수정 후 점검 목록
 
@@ -253,5 +274,6 @@ const GAMES = [
 - [ ] 자물쇠: 틀린 답 → 흔들림, 두 번 틀리면 힌트, 맞히면 열리고 새로고침해도 오늘은 안 묻는가
 - [ ] 놀이 시간: 오락실 막대가 남은 시간을 맞게 보여 주는가, 다 쓰면 제한 게임만 "내일 또 만나요"로 바뀌는가
 - [ ] 게임 시작 → 게임 페이지에 "설치할까요?" 창이 뜨는가, "그냥 할래요" 뒤 3일간 다시 안 뜨는가
+- [ ] 통계: 새 게임을 `admin.html`의 `NAMES`에 넣었는가
 - [ ] 콘솔 에러가 없는가
 - [ ] (PWA 파일을 바꿨다면) 크롬 개발자도구 Application 탭에서 manifest 오류가 없고, 서비스 워커가 새 VERSION으로 활성화되는가
