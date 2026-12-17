@@ -27,7 +27,7 @@
   // ---- 이용 통계(Supabase) ----
   // 둘 다 채우면 켜진다. 비워 두면 아무것도 보내지 않는다. anon 키는 공개해도 되는 키다(쓰기만 허용된 표).
   var STATS_URL = '';   // 예: 'https://abcdefgh.supabase.co'
-  var STATS_KEY = '';   // Supabase → Project Settings → API → anon public key
+  var STATS_KEY = '';   // Supabase → Project Settings → API Keys → Publishable key(sb_publishable_…) 또는 예전 anon public 키
 
   var me = document.currentScript;
   var counting = !(me && me.getAttribute('data-count') === 'off');
@@ -166,6 +166,12 @@
     var standalone = window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches);
     var source = standalone ? 'app' : (/[?&]from=arcade(&|$)/.test(location.search) ? 'arcade' : 'direct');
 
+    // 새 키(sb_publishable_…)는 JWT가 아니라서 apikey 헤더에만 넣는다. 예전 anon 키(eyJ…)는 Authorization에도 넣는다
+    function statsHeaders(h) {
+      h.apikey = STATS_KEY;
+      if (!/^sb_/.test(STATS_KEY)) h.Authorization = 'Bearer ' + STATS_KEY;
+      return h;
+    }
     function send(event, minutes, keep) {
       var body = { game: game, event: event, source: source };
       if (device) body.device = device;
@@ -173,7 +179,7 @@
       try {
         fetch(STATS_URL.replace(/\/$/, '') + '/rest/v1/game_events', {
           method: 'POST', keepalive: !!keep, mode: 'cors',
-          headers: { 'apikey': STATS_KEY, 'Authorization': 'Bearer ' + STATS_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          headers: statsHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
           body: JSON.stringify(body)
         }).catch(function () {});
       } catch (e) {}

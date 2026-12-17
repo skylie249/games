@@ -180,7 +180,7 @@
   async function rpc(fn, body) {
     const r = await fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, {
       method: 'POST',
-      headers: { apikey: cfg.key, Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json' },
+      headers: Object.assign({ apikey: cfg.key, 'Content-Type': 'application/json' }, /^sb_/.test(cfg.key) ? {} : { Authorization: 'Bearer ' + cfg.key }),   // 새 키는 apikey 헤더만
       body: JSON.stringify(body)
     });
     if (!r.ok) {
