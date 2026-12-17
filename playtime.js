@@ -26,8 +26,8 @@
 
   // ---- 이용 통계(Supabase) ----
   // 둘 다 채우면 켜진다. 비워 두면 아무것도 보내지 않는다. anon 키는 공개해도 되는 키다(쓰기만 허용된 표).
-  var STATS_URL = '';   // 예: 'https://abcdefgh.supabase.co'
-  var STATS_KEY = '';   // Supabase → Project Settings → API Keys → Publishable key(sb_publishable_…) 또는 예전 anon public 키
+  var STATS_URL = 'https://gqghggwmanllfdsqzdap.supabase.co';
+  var STATS_KEY = 'sb_publishable_0W6QeUakAtNSzbRALY522Q_gNKqGE90';   // Publishable key(공개용, 쓰기만 허용된 표)
 
   var me = document.currentScript;
   var counting = !(me && me.getAttribute('data-count') === 'off');
