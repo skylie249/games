@@ -27,6 +27,7 @@
 | `factory` | 말랑 젤리 공장 | 경영 | - | https://factory.nexalab.app | skylie249/jelly-factory |
 | `car` | 콩콩펫 붕붕카 | 자동차 | 콩콩펫 | https://car.nexalab.app | skylie249/kongkong-car |
 | `soccer` | 콩콩펫 미니 축구 | 2인용 | 콩콩펫 | https://soccer.nexalab.app | skylie249/kongkong-soccer |
+| `tower` | 콩콩펫 구름탑 | 3D 점프 | 콩콩펫 | https://tower.nexalab.app | skylie249/kongkong-tower |
 
 - 콩콩펫런 캐릭터가 나오는 게임은 `series: '콩콩펫'`으로 묶는다
 - 꼬마 퇴마사 키우기의 퇴마사가 나오는 게임은 `series: '꼬마 퇴마사'`로 묶는다
@@ -170,7 +171,7 @@ const GAMES = [
   - 안내를 보여 줄 때 **안드로이드면 "브라우저에서 열기" 버튼**(같은 주소를 intent로 다시 열기)을 함께 둔다. 간이 창·카톡 등에서 열려 설치 메뉴가 없을 때 쓴다
   - 삼성 인터넷 안내: 주소창 설치 아이콘(아래 화살표) → 없으면 ≡ → 페이지 추가 → 홈 화면. 아이폰 안내: 공유 → 홈 화면에 추가, 공유 버튼이 없으면 나침반(사파리로 열기) 먼저
 - 설치 창 버튼 모양은 게임 CSS에 흔들리지 않게 인라인 `!important`로 고정한다. 인라인 `style="..."` 안에는 큰따옴표를 쓰지 않는다
-- **설치되려면 각 게임에 `manifest.webmanifest`, `icons/`, `sw.js`가 있어야 한다**(지금 11개 게임 모두 있음). 새 게임도 같은 구성을 갖춘다
+- **설치되려면 각 게임에 `manifest.webmanifest`, `icons/`, `sw.js`가 있어야 한다**(지금 12개 게임 모두 있음). 새 게임도 같은 구성을 갖춘다
 - 오락실 자체는 `data-install="off"`로 불러 설치 권유 창을 띄우지 않는다(오락실 설치는 7-1)
 
 ## 7-4. 하루 놀이 시간 제한 규칙
