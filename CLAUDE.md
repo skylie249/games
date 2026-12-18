@@ -23,7 +23,6 @@
 | `spot` | 콩콩펫 틀린그림찾기 | 찾기 | 콩콩펫 | https://spot.nexalab.app | skylie249/kongkong-spot |
 | `rhythm` | 콩콩펫 리듬 | 리듬 | 콩콩펫 | https://rhythm.nexalab.app | skylie249/kongkong-rhythm |
 | `combo` | 콤비 펫 런 | 협동 | 콩콩펫 | https://combo.nexalab.app | skylie249/kongkong-combo |
-| `duel` | 꼬마 퇴마사 대결 | 대전 | 꼬마 퇴마사 | https://duel.nexalab.app | skylie249/exorcist-duel |
 | `block` | 콩콩펫 블록 | 블록 | 콩콩펫 | https://block.nexalab.app | skylie249/kongkong-block |
 | `factory` | 말랑 젤리 공장 | 경영 | - | https://factory.nexalab.app | skylie249/jelly-factory |
 | `car` | 콩콩펫 붕붕카 | 자동차 | 콩콩펫 | https://car.nexalab.app | skylie249/kongkong-car |
@@ -31,11 +30,11 @@
 
 - 콩콩펫런 캐릭터가 나오는 게임은 `series: '콩콩펫'`으로 묶는다
 - 꼬마 퇴마사 키우기의 퇴마사가 나오는 게임은 `series: '꼬마 퇴마사'`로 묶는다
+- **시리즈는 오락실에 게임이 2개 이상일 때만 묶인다.** 1개뿐이면 시리즈 칩·배지·묶음 없이 장르 칩으로 보인다(지금 꼬마 퇴마사는 1개라 "육성" 칩)
 - 모든 게임은 nexalab.app의 서브도메인(`<게임>.nexalab.app`)으로 배포한다. 새 게임도 같은 규칙을 따른다
-- 오락실에서 뺀 게임: `cafe` 나만의 파충류샵(petcafe.nexalab.app, 2026-12-18 게임 삭제). 통계 화면 `admin.html`에는 예전 기록만 "(삭제됨)"으로 남긴다(`RETIRED`). 게임을 빼면 `GAMES`·`ART`에서 지우고 `RETIRED`에 주소 첫 마디를 넣는다
+- 오락실에서 뺀 게임: `cafe` 나만의 파충류샵(petcafe.nexalab.app, 2026-12-18 게임 삭제), `duel` 꼬마 퇴마사 대결(duel.nexalab.app, 2026-12-18 오락실에서만 뺌, 게임 저장소는 그대로). 통계 화면 `admin.html`에는 예전 기록만 "(삭제됨)"으로 남긴다(`RETIRED`). 게임을 빼면 `GAMES`·`ART`에서 지우고 `RETIRED`에 주소 첫 마디를 넣는다
 - 공포 게임은 초등학생용 순한 공포다. 피나 잔인한 표현은 쓰지 않는다
 - 꼬마 퇴마사 키우기는 요괴를 무찌르는 게 아니라 부적으로 정화해 친구로 만드는 게임이다. 카드 그림과 문구도 귀여운 요괴로 표현한다
-- 꼬마 퇴마사 대결은 "싸움"이 아니라 "정화 대결"로 표현한다. 상처·쓰러짐 같은 그림은 쓰지 않는다
 
 ## 3. 파일 구성
 
