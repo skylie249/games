@@ -245,6 +245,8 @@
     border-radius: 999px;
     padding: 1px 10px;
   }
+  .credit { margin: 10px 0 0; font-size: 13px; color: var(--soft); font-family: 'Jua', sans-serif; letter-spacing: .02em; }
+  .credit + .last { margin-top: 2px; }
   .last { margin: 12px 0 0; font-size: 14px; color: var(--soft); }
   .btn {
     margin-top: auto;
@@ -535,6 +537,7 @@
       id: 'run',
       updated: '2026-12-11',
       series: '콩콩펫',
+      credit: 'skylie',
       title: '콩콩펫런',
       genre: '런',
       url: 'https://run.nexalab.app',
@@ -544,6 +547,7 @@
     {
       id: 'horror',
       updated: '2026-12-11',
+      credit: 'skylie',
       title: '한밤의 학교',
       genre: '공포',
       url: 'https://night.nexalab.app',
@@ -554,6 +558,7 @@
       id: 'exorcist',
       updated: '2026-12-11',
       series: '꼬마 퇴마사',
+      credit: 'skylie',
       title: '꼬마 퇴마사 키우기',
       genre: '육성',
       url: 'https://exorcist.nexalab.app',
@@ -564,6 +569,7 @@
       id: 'match',
       updated: '2026-12-11',
       series: '콩콩펫',
+      credit: 'skylie',
       title: '콩콩펫 퍼즐',
       genre: '퍼즐',
       url: 'https://match.nexalab.app',
@@ -574,6 +580,7 @@
       id: 'spot',
       updated: '2026-12-11',
       series: '콩콩펫',
+      credit: 'skylie',
       title: '콩콩펫 틀린그림찾기',
       genre: '찾기',
       url: 'https://spot.nexalab.app',
@@ -584,6 +591,7 @@
       id: 'rhythm',
       updated: '2026-12-11',
       series: '콩콩펫',
+      credit: 'skylie',
       title: '콩콩펫 리듬',
       genre: '리듬',
       url: 'https://rhythm.nexalab.app',
@@ -594,6 +602,7 @@
       id: 'combo',
       updated: '2026-12-12',
       series: '콩콩펫',
+      credit: 'skylie',
       title: '콤비 펫 런',
       genre: '협동',
       url: 'https://combo.nexalab.app',
@@ -604,6 +613,7 @@
       id: 'block',
       updated: '2026-12-12',
       series: '콩콩펫',
+      credit: 'skylie',
       title: '콩콩펫 블록',
       genre: '블록',
       url: 'https://block.nexalab.app',
@@ -614,6 +624,7 @@
       id: 'factory',
       updated: '2026-12-12',
       timeLimit: false,     // 방치형: 하루 놀이 시간 제한에서 뺀다
+      credit: 'skylie',
       title: '말랑 젤리 공장',
       genre: '경영',
       url: 'https://factory.nexalab.app',
@@ -624,6 +635,7 @@
       id: 'car',
       updated: '2026-12-14',
       series: '콩콩펫',
+      credit: 'skylie',
       title: '콩콩펫 붕붕카',
       genre: '자동차',
       url: 'https://car.nexalab.app',
@@ -634,6 +646,7 @@
       id: 'soccer',
       updated: '2026-12-14',
       series: '콩콩펫',
+      credit: 'skylie',
       title: '콩콩펫 미니 축구',
       genre: '2인용',
       url: 'https://soccer.nexalab.app',
@@ -644,6 +657,7 @@
       id: 'tower',
       updated: '2026-12-18',
       series: '콩콩펫',
+      credit: 'skylie',
       title: '콩콩펫 구름탑',
       genre: '3D 점프',
       url: 'https://tower.nexalab.app',
@@ -655,6 +669,7 @@
       id: 'dungeon',
       updated: '2026-12-19',
       series: '콩콩펫',
+      credit: 'skylie',
       title: '콩콩펫 던전',
       genre: 'RPG',
       url: 'https://dungeon.nexalab.app',
@@ -1234,6 +1249,7 @@
       ${g.news && isNew(g, plays) ? `<p class="news">${esc(g.news)}</p>` : ''}
       <p class="desc">${esc(g.desc)}</p>
       ${tags ? `<ul class="tags" aria-label="특징">${tags}</ul>` : ''}
+      ${g.credit ? `<p class="credit">만든 사람 · ${esc(g.credit)}</p>` : ''}
       <p class="last" data-last="${esc(g.id)}">${esc(lastText(plays[g.id]))}</p>
       <div class="card-foot">${btn}<button type="button" class="btn share" data-share="${esc(g.id)}" aria-label="${esc(g.title)} 공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></button></div>
     </article>`;

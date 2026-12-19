@@ -8,6 +8,7 @@
  *
  * - 오락실의 "게임 시작"으로 들어오면(?from=arcade) 이 게임을 홈 화면·앱으로 설치하라고 권한다.
  * - STATS_URL/STATS_KEY를 채우면 접속·설치·플레이 시간을 Supabase(game_events 표)로 보낸다(이용 통계).
+ * - CREDITS에 적힌 게임은 열릴 때 왼쪽 위에 "만든 사람 · 이름"을 잠깐(4초) 보여 주고 <meta name="author">를 붙인다.
  *
  * 게임에 넣는 법 (</body> 바로 앞에 한 줄):
  *   <script src="https://games.nexalab.app/playtime.js" charset="utf-8" defer></script>
@@ -28,6 +29,18 @@
   // 둘 다 채우면 켜진다. 비워 두면 아무것도 보내지 않는다. anon 키는 공개해도 되는 키다(쓰기만 허용된 표).
   var STATS_URL = 'https://gqghggwmanllfdsqzdap.supabase.co';
   var STATS_KEY = 'sb_publishable_0W6QeUakAtNSzbRALY522Q_gNKqGE90';   // Publishable key(공개용, 쓰기만 허용된 표)
+
+  // ---- 크레딧: 주소 첫 마디 → 만든 사람. 여기 없는 게임(eqcrew 방정식 원정대 등)은 표시하지 않는다 ----
+  var CREDITS = {
+    run: 'skylie', night: 'skylie', exorcist: 'skylie', match: 'skylie', spot: 'skylie', rhythm: 'skylie',
+    combo: 'skylie', block: 'skylie', factory: 'skylie', car: 'skylie', soccer: 'skylie', tower: 'skylie',
+    dungeon: 'skylie'
+  };
+  var CREDIT = (function () {
+    var h = location.hostname;
+    if (h.slice(-DOMAIN.length - 1) !== '.' + DOMAIN) return '';
+    return CREDITS[h.split('.')[0]] || '';
+  })();
 
   var me = document.currentScript;
   var counting = !(me && me.getAttribute('data-count') === 'off');
@@ -67,10 +80,12 @@
     remainingMs: remaining,
     isOver: function () { return remaining() <= 0; },
     format: fmt,
+    credit: CREDIT,
     stats: { url: STATS_URL, key: STATS_KEY }   // 관리자 통계 화면이 같은 설정을 쓴다
   };
   if (reporting) setupStats();        // 설치 권유가 주소의 ?from=arcade를 지우기 전에 먼저 읽는다
   if (installing) setupInstall();
+  if (CREDIT) setupCredit();
   if (!counting) return;
 
   // ---------- 게임 쪽: 시간 세기 + 안내 ----------
@@ -95,7 +110,8 @@
       '<p style="margin:0 0 20px;font-size:17px;font-family:\'Gowun Dodum\',system-ui,sans-serif;line-height:1.6">' +
       '오늘 놀이 시간 ' + fmt(LIMIT_MS) + '을 다 썼어요.<br>내일 또 만나요!</p>' +
       '<a href="' + HUB + '" style="display:block;padding:14px;border-radius:16px;background:#3fb5ff;color:#241a3a;' +
-      'border:3px solid #fff4d6;text-decoration:none;font-size:20px">방과후 오락실로 가기</a></div>';
+      'border:3px solid #fff4d6;text-decoration:none;font-size:20px">방과후 오락실로 가기</a>' +
+      (CREDIT ? '<p style="margin:14px 0 0;font-size:13px;opacity:.7">만든 사람 · ' + CREDIT + '</p>' : '') + '</div>';
     (document.body || document.documentElement).appendChild(overlay);
     try { document.querySelectorAll('audio,video').forEach(function (m) { m.pause(); }); } catch (e) {}
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
@@ -144,6 +160,32 @@
   // 보내는 것: game(주소 첫 마디: run, match, games=오락실 …), event(open|install|play), source(arcade|app|direct),
   //            device(무작위 기기 번호, .nexalab.app 쿠키로 모든 게임이 같이 씀), minutes(play일 때 분)
   // 개인정보(이름·계정)는 없다. nexalab.app 주소에서만 보낸다(미리보기·로컬 시험 기록이 섞이지 않게).
+  // ---------- 크레딧 ----------
+  function setupCredit() {
+    try {
+      if (!document.querySelector('meta[name="author"]')) {
+        var m = document.createElement('meta'); m.name = 'author'; m.content = CREDIT;
+        (document.head || document.documentElement).appendChild(m);
+      }
+    } catch (e) {}
+    function show() {
+      if (!document.body || document.querySelector('[aria-label="오늘 놀이 시간 끝"]')) return;
+      var reduce = false;
+      try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      var c = document.createElement('div');
+      c.setAttribute('role', 'note');
+      c.textContent = '만든 사람 · ' + CREDIT;
+      c.style.cssText = 'position:fixed;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));' +
+        'z-index:2147483644;padding:5px 12px;border-radius:999px;background:rgba(36,26,58,.82);color:#fff4d6;' +
+        'font:14px/1.4 Jua,"Gowun Dodum",system-ui,sans-serif;pointer-events:none;opacity:0;' +
+        (reduce ? '' : 'transition:opacity .4s');
+      document.body.appendChild(c);
+      requestAnimationFrame(function () { c.style.opacity = '1'; });
+      setTimeout(function () { c.style.opacity = '0'; setTimeout(function () { c.remove(); }, 500); }, 4000);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  }
+
   function setupStats() {
     if (!STATS_URL || !STATS_KEY) return;
     var host = location.hostname;
