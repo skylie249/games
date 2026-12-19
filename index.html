@@ -1436,64 +1436,81 @@
     return wrapSvg(W, h, rows.map(r => `<g transform="translate(${(W - r.w) / 2} 0)">${r.svg}</g>`).join(''));
   }
 
+  // 낱말 뒤 이/가
+  const subj = w => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c < 11172 && c % 28 ? '이' : '가'); };
+
+  // 초등 고학년 수준: 두 단계 이상 생각해야 풀리는 문제 5가지
   function dailyQuiz(day) {
-    const r = seeded('momo-gate-shape-' + day);
+    const r = seeded('momo-gate-shape2-' + day);
     const pick = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
     const kinds = Object.keys(SH);
-    const k1 = kinds[pick(0, kinds.length - 1)];
-    let k2 = kinds[pick(0, kinds.length - 1)]; if (k2 === k1) k2 = kinds[(kinds.indexOf(k1) + 1) % kinds.length];
-    const N1 = SH[k1].name, N2 = SH[k2].name;
-    const type = pick(0, 3);
+    for (let i = kinds.length - 1; i > 0; i--) { const j = pick(0, i); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+    const [k1, k2, k3] = kinds;
+    const N1 = SH[k1].name, N2 = SH[k2].name, N3 = SH[k3].name;
+    const type = pick(0, 4);
 
-    if (type === 0) {               // 같은 도형 여러 개 + 수 = 수
-      const v = pick(2, 9), n = pick(2, 3), b = pick(1, 15), c = n * v + b;
-      const items = [...Array(n)].flatMap((_, i) => i ? ['+', k1] : [k1]).concat(['+', b, '=', c]);
-      return { answer: v, kind: k1, svg: centered([row(items, 44, 42)], 88),
+    if (type === 0) {               // 곱셈이 섞인 식
+      if (pick(0, 1) === 0) {       // ★ × m ± b = c
+        const v = pick(3, 15), m = pick(3, 6), b = pick(5, 30);
+        const minus = pick(0, 1) === 1 && m * v - b > 0;
+        const c = minus ? m * v - b : m * v + b;
+        return { answer: v, kind: k1, svg: centered([row([k1, '×', m, minus ? '−' : '+', b, '=', c], 44, 40)], 88),
+          ask: `${N1} 하나는 얼마일까요?`,
+          hint: minus ? `양쪽에 ${eul(b)} 더하면 ${N1} ${m}개가 ${ieyo(c + b)}. ${euro(m)} 나눠 봐요.`
+                      : `양쪽에서 ${eul(b)} 빼면 ${N1} ${m}개가 ${ieyo(c - b)}. ${euro(m)} 나눠 봐요.` };
+      }
+      const v = pick(2, 12), a = pick(2, 9), m = pick(3, 5), c = (v + a) * m;   // (★ + a) × m = c
+      return { answer: v, kind: k1, svg: centered([row(['(', k1, '+', a, ')', '×', m, '=', c], 44, 38)], 88),
         ask: `${N1} 하나는 얼마일까요?`,
-        hint: `양쪽에서 ${eul(b)} 빼면 ${N1} ${n}개가 ${ieyo(c - b)}. ${euro(n)} 나눠 봐요.` };
+        hint: `먼저 ${euro(m)} 나누면 괄호 안이 ${ieyo(c / m)}. 그다음 ${eul(a)} 빼 봐요.` };
     }
-    if (type === 1) {               // 양팔 저울
-      const v = pick(1, 9), n = pick(2, 4), b = pick(1, 9), c = n * v + b;
-      const box = (x, w, t) => `<rect x="${x}" y="62" width="${w}" height="38" rx="7" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>` + T(x + w / 2, 81, t, 26);
-      const itemsW = n * 40 + 46, lx = 85 - itemsW / 2;
-      const left = [...Array(n)].map((_, i) => shape(k1, lx + 20 + i * 40, 80, 18)).join('') + box(lx + n * 40 + 4, 42, b);
-      const svg = wrapSvg(320, 176,
-        T(160, 20, '양쪽 무게가 같아요', 20) +
-        `<path d="M160 112 v48" stroke="#241a3a" stroke-width="7"/><path d="M122 166 h76" stroke="#241a3a" stroke-width="9" stroke-linecap="round"/>` +
-        `<path d="M14 108 q71 16 142 0 z" fill="#d8cdee" stroke="#241a3a" stroke-width="3"/><path d="M164 108 q71 16 142 0 z" fill="#d8cdee" stroke="#241a3a" stroke-width="3"/>` +
-        `<path d="M20 108 h280" stroke="#241a3a" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="108" r="8" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>` +
-        left + box(205, 60, c));
-      return { answer: v, kind: k1, svg,
-        ask: `${N1} 하나의 무게는 얼마일까요?`,
-        hint: `양쪽에서 ${eul(b)} 덜어 내면 ${N1} ${n}개가 ${ieyo(c - b)}. ${euro(n)} 나눠 봐요.` };
+    if (type === 1) {               // 두 도형 두 줄(연립)
+      const v1 = pick(2, 12), v2 = pick(2, 12), askFirst = pick(0, 1) === 0;
+      const svg = centered([
+        row([k1, '+', k1, '+', k2, '=', 2 * v1 + v2], 36, 34),
+        row([k1, '+', k2, '=', v1 + v2], 96, 34)], 132);
+      return { answer: askFirst ? v1 : v2, kind: askFirst ? k1 : k2, svg,
+        ask: `${topic(askFirst ? N1 : N2)} 얼마일까요?`,
+        hint: askFirst ? `두 줄을 비교해 봐요. 첫 줄에만 ${subj(N1)} 하나 더 있어요. 두 수의 차이가 ${N1} 하나예요.`
+                       : `두 줄의 차이가 ${N1} 하나예요. 그걸 구해서 둘째 줄에 넣어 봐요.` };
     }
-    if (type === 2) {               // 도형 이어 풀기
-      const t = pick(1, 9), v = pick(1, 9);
-      const svg = centered([row([k2, '+', k2, '=', 2 * t], 36, 34), row([k2, '+', k1, '=', t + v], 96, 34)], 132);
+    if (type === 2) {               // 세 줄 이어 풀기
+      const a = pick(2, 9), b = pick(2, 9), v = pick(2, 12);
+      const svg = centered([
+        row([k2, '+', k2, '+', k2, '=', 3 * a], 32, 30),
+        row([k2, '×', k3, '=', a * b], 86, 30),
+        row([k3, '+', k1, '+', k1, '=', b + 2 * v], 140, 30)], 170);
       return { answer: v, kind: k1, svg,
         ask: `${topic(N1)} 얼마일까요?`,
-        hint: `먼저 첫 줄에서 ${N2} 하나가 얼마인지 구해요. 그다음 둘째 줄에 넣어 봐요.` };
+        hint: `위에서부터 차례로 풀어요. ${N2} → ${N3} → ${N1} 순서예요.` };
     }
-    // 둘레(정사각형 / 직사각형)
-    if (pick(0, 1) === 0) {
-      const v = pick(2, 12), P = 4 * v;
-      const svg = wrapSvg(360, 170,
-        `<rect x="110" y="30" width="110" height="110" rx="4" fill="#fff4d6" stroke="#241a3a" stroke-width="4"/>` +
-        shape(k1, 165, 18, 13) + shape(k1, 165, 152, 13) + shape(k1, 96, 85, 13) + shape(k1, 234, 85, 13) +
-        T(300, 70, '둘레', 22) + T(300, 104, P, 34));
+    if (type === 3) {               // 양쪽 접시에 모두 도형이 있는 저울
+      const v = pick(2, 12), n2 = pick(1, 2), n1 = n2 + pick(1, 2), b1 = pick(1, 9), b2 = b1 + (n1 - n2) * v;
+      const box = (x, w, t) => `<rect x="${x}" y="64" width="${w}" height="36" rx="7" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>` + T(x + w / 2, 82, t, 24);
+      const side = (cx, n, num) => {
+        const bw = String(num).length > 1 ? 50 : 40, w = n * 32 + 6 + bw, x0 = cx - w / 2;
+        return [...Array(n)].map((_, i) => shape(k1, x0 + 16 + i * 32, 82, 15)).join('') + box(x0 + n * 32 + 6, bw, num);
+      };
+      const svg = wrapSvg(360, 176,
+        T(180, 20, '양쪽 무게가 같아요', 20) +
+        `<path d="M180 112 v48" stroke="#241a3a" stroke-width="7"/><path d="M142 166 h76" stroke="#241a3a" stroke-width="9" stroke-linecap="round"/>` +
+        `<path d="M4 108 q86 16 172 0 z" fill="#d8cdee" stroke="#241a3a" stroke-width="3"/><path d="M184 108 q86 16 172 0 z" fill="#d8cdee" stroke="#241a3a" stroke-width="3"/>` +
+        `<path d="M8 108 h344" stroke="#241a3a" stroke-width="5" stroke-linecap="round"/><circle cx="180" cy="108" r="8" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>` +
+        side(90, n1, b1) + side(270, n2, b2));
       return { answer: v, kind: k1, svg,
-        ask: `${topic(N1)} 얼마일까요? (정사각형 한 변의 길이)`,
-        hint: `정사각형은 네 변이 모두 같아요. 둘레 ${eul(P)} 4로 나눠 봐요.` };
+        ask: `${N1} 하나의 무게는 얼마일까요?`,
+        hint: `양쪽에서 ${N1} ${n2}개와 ${eul(b1)} 똑같이 덜어 내 봐요. 그래도 무게는 같아요.` };
     }
-    const v = pick(2, 9), d = pick(1, 5), P = 4 * v + 2 * d;
-    const svg = wrapSvg(360, 170,
-      `<rect x="70" y="40" width="170" height="90" rx="4" fill="#fff4d6" stroke="#241a3a" stroke-width="4"/>` +
-      shape(k1, 132, 24, 13) + T(150, 24, '+ ' + d, 24, 'start') + shape(k1, 132, 148, 13) + T(150, 148, '+ ' + d, 24, 'start') +
-      shape(k1, 52, 85, 13) + shape(k1, 258, 85, 13) +
-      T(318, 70, '둘레', 22) + T(318, 104, P, 34));
+    // 직사각형 둘레: 가로 ★ + d, 세로 ★ × 2
+    const v = pick(2, 9), d = pick(1, 6), P = 6 * v + 2 * d;
+    const svg = wrapSvg(360, 210,
+      `<rect x="105" y="42" width="150" height="100" rx="4" fill="#fff4d6" stroke="#241a3a" stroke-width="4"/>` +
+      shape(k1, 152, 24, 13) + T(170, 24, '+ ' + d, 24, 'start') + shape(k1, 152, 160, 13) + T(170, 160, '+ ' + d, 24, 'start') +
+      shape(k1, 44, 92, 13) + T(60, 92, '× 2', 22, 'start') + shape(k1, 274, 92, 13) + T(290, 92, '× 2', 22, 'start') +
+      T(180, 194, '둘레 ' + P, 28));
     return { answer: v, kind: k1, svg,
-      ask: `${topic(N1)} 얼마일까요? (직사각형 짧은 변의 길이)`,
-      hint: `둘레는 ${N1} 4개와 ${d} 2개를 더한 거예요. ${eul(2 * d)} 빼고 4로 나눠 봐요.` };
+      ask: `${topic(N1)} 얼마일까요? (위아래는 가로, 양옆은 세로 길이)`,
+      hint: `둘레는 가로 2개와 세로 2개를 더한 거예요. 모으면 ${N1} 6개와 ${2 * d}${hasBatchim(2 * d) ? '이' : '가'} 돼요. 먼저 ${eul(2 * d)} 빼 봐요.` };
   }
   function setupGate() {
     if (!document.documentElement.classList.contains('locked')) return;
