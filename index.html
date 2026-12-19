@@ -660,6 +660,15 @@
       url: 'https://dungeon.nexalab.app',
       desc: '블록 인형 콩콩펫 친구가 던전 6곳을 탐험하며 귀여운 몬스터와 보스를 물리쳐요. 상자에서 나온 무기·투구·갑옷을 모아 강화하고 점점 강해져요!',
       tags: ['3D 탐험', '장비 모으기·강화', '컴퓨터 동료와 함께']
+    },
+    {
+      id: 'eqcrew',
+      updated: '2026-12-19',
+      title: '방정식 원정대',
+      genre: '수학',
+      url: 'https://eqcrew.nexalab.app',
+      desc: '조선 땅에 나타난 요괴를 일차·이차방정식을 풀어 물리치는 조선풍 수학 RPG예요. 상평통보(냥)를 모아 √·π·Σ 같은 수학 기호 영웅을 영입해요!',
+      tags: ['방정식 풀기', '수학 기호 영웅 모으기', '고학년·중학생']
     }
   ];
 
@@ -988,6 +997,46 @@
       <text x="140" y="166" font-family="Jua, sans-serif" font-size="20" fill="#ff8fb3" text-anchor="middle" dominant-baseline="central">2</text>
       <text x="160" y="166" font-family="Jua, sans-serif" font-size="18" fill="#fff4d6" text-anchor="middle" dominant-baseline="central">:</text>
       <text x="180" y="166" font-family="Jua, sans-serif" font-size="20" fill="#7fd0ff" text-anchor="middle" dominant-baseline="central">1</text>
+    </svg>`,
+    eqcrew: `<svg viewBox="0 0 320 200" aria-hidden="true">
+      <defs><linearGradient id="eqSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#ffe9c4"/></linearGradient></defs>
+      <rect width="320" height="200" fill="url(#eqSky)"/>
+      <circle cx="262" cy="46" r="22" fill="#ff8a5c" opacity=".85"/>
+      <!-- 먼 산 -->
+      <path d="M0 132 L50 92 L92 122 L140 80 L196 124 L240 96 L320 134 V200 H0Z" fill="#c9b6e4"/>
+      <!-- 기와 지붕 -->
+      <g transform="translate(16 92)">
+        <rect x="14" y="30" width="84" height="40" fill="#f3e3c3" stroke="#241a3a" stroke-width="3"/>
+        <rect x="46" y="44" width="20" height="26" fill="#a8693a" stroke="#241a3a" stroke-width="2.5"/>
+        <path d="M-4 32 Q56 6 116 32 L104 20 Q56 -4 8 20 Z" fill="#3d3a5c" stroke="#241a3a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-4 32 q-6 -4 -6 -10 M116 32 q6 -4 6 -10" stroke="#241a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <rect y="160" width="320" height="40" fill="#e8c98e"/>
+      <!-- 두루마리 문제 -->
+      <g transform="translate(160 30)">
+        <rect x="-70" y="0" width="140" height="40" rx="4" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>
+        <rect x="-78" y="-3" width="10" height="46" rx="5" fill="#c9852f" stroke="#241a3a" stroke-width="2.5"/>
+        <rect x="68" y="-3" width="10" height="46" rx="5" fill="#c9852f" stroke="#241a3a" stroke-width="2.5"/>
+        <text x="0" y="21" font-family="Jua, sans-serif" font-size="22" fill="#241a3a" text-anchor="middle" dominant-baseline="central">2x + 3 = 11</text>
+      </g>
+      <!-- 귀여운 요괴(도깨비) -->
+      <g transform="translate(238 140)"><g class="float">
+        <ellipse cx="0" cy="26" rx="22" ry="5" fill="#000" opacity=".15"/>
+        <path d="M-20 22 q0 -40 20 -40 q20 0 20 40 z" fill="#7fd0a8" stroke="#241a3a" stroke-width="3"/>
+        <path d="M-6 -16 l3 -10 l4 9 M6 -16 l2 -9" fill="#ffd23f" stroke="#241a3a" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="-7" cy="0" r="3" fill="#241a3a"/><circle cx="7" cy="0" r="3" fill="#241a3a"/>
+        <path d="M-5 9 q5 4 10 0" fill="none" stroke="#241a3a" stroke-width="2" stroke-linecap="round"/>
+        <rect x="-10" y="5" width="4" height="3" fill="#ff8fb3"/><rect x="6" y="5" width="4" height="3" fill="#ff8fb3"/>
+      </g></g>
+      <!-- 수학 기호 영웅들 -->
+      <g font-family="Jua, sans-serif" text-anchor="middle" dominant-baseline="central">
+        <g transform="translate(150 136)"><circle r="20" fill="#3fb5ff" stroke="#241a3a" stroke-width="3"/><text y="1" font-size="24" fill="#fff">√</text></g>
+        <g transform="translate(190 150)"><circle r="16" fill="#ff4f8b" stroke="#241a3a" stroke-width="3"/><text y="1" font-size="20" fill="#fff">π</text></g>
+        <g transform="translate(116 152)"><circle r="15" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/><text y="1" font-size="18" fill="#241a3a">Σ</text></g>
+      </g>
+      <!-- 상평통보 -->
+      <g transform="translate(286 176)"><circle r="11" fill="#e0b04a" stroke="#241a3a" stroke-width="2.5"/><rect x="-3.5" y="-3.5" width="7" height="7" fill="#e8c98e" stroke="#241a3a" stroke-width="2"/></g>
+      <g transform="translate(268 184)"><circle r="9" fill="#e0b04a" stroke="#241a3a" stroke-width="2.5"/><rect x="-3" y="-3" width="6" height="6" fill="#e8c98e" stroke="#241a3a" stroke-width="2"/></g>
     </svg>`,
     dungeon: `<svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#3b2f5c"/>
