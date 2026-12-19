@@ -650,6 +650,16 @@
       news: '친구 10명과 경주! 보석 모아 옷장 꾸미기',
       desc: '블록 인형이 된 콩콩펫 친구가 구름 위 10층 탑을 빙글빙글 뛰어올라요. 컴퓨터 친구 10명과 누가 먼저 꼭대기 별에 닿을까?',
       tags: ['3D 점프', '컴퓨터 친구 10명과 경주', '보석 모아 옷 꾸미기']
+    },
+    {
+      id: 'dungeon',
+      updated: '2026-12-19',
+      series: '콩콩펫',
+      title: '콩콩펫 던전',
+      genre: 'RPG',
+      url: 'https://dungeon.nexalab.app',
+      desc: '블록 인형 콩콩펫 친구가 던전 6곳을 탐험하며 귀여운 몬스터와 보스를 물리쳐요. 상자에서 나온 무기·투구·갑옷을 모아 강화하고 점점 강해져요!',
+      tags: ['3D 탐험', '장비 모으기·강화', '컴퓨터 동료와 함께']
     }
   ];
 
@@ -978,6 +988,48 @@
       <text x="140" y="166" font-family="Jua, sans-serif" font-size="20" fill="#ff8fb3" text-anchor="middle" dominant-baseline="central">2</text>
       <text x="160" y="166" font-family="Jua, sans-serif" font-size="18" fill="#fff4d6" text-anchor="middle" dominant-baseline="central">:</text>
       <text x="180" y="166" font-family="Jua, sans-serif" font-size="20" fill="#7fd0ff" text-anchor="middle" dominant-baseline="central">1</text>
+    </svg>`,
+    dungeon: `<svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#3b2f5c"/>
+      <!-- 돌벽 -->
+      <g fill="#4a3d70" stroke="#2a2045" stroke-width="2">
+        <rect x="0" y="0" width="64" height="30"/><rect x="64" y="0" width="64" height="30"/><rect x="128" y="0" width="64" height="30"/><rect x="192" y="0" width="64" height="30"/><rect x="256" y="0" width="64" height="30"/>
+        <rect x="-32" y="30" width="64" height="30"/><rect x="32" y="30" width="64" height="30"/><rect x="96" y="30" width="64" height="30"/><rect x="160" y="30" width="64" height="30"/><rect x="224" y="30" width="64" height="30"/><rect x="288" y="30" width="64" height="30"/>
+        <rect x="0" y="60" width="64" height="30"/><rect x="64" y="60" width="64" height="30"/><rect x="128" y="60" width="64" height="30"/><rect x="192" y="60" width="64" height="30"/><rect x="256" y="60" width="64" height="30"/>
+      </g>
+      <!-- 문 -->
+      <path d="M136 90 v-38 a24 24 0 0 1 48 0 v38 z" fill="#241a3a" stroke="#2a2045" stroke-width="3"/>
+      <!-- 바닥 -->
+      <rect y="90" width="320" height="110" fill="#6b5a92"/>
+      <g stroke="#5a4a80" stroke-width="2"><path d="M0 130 h320 M0 168 h320 M60 90 l-30 110 M160 90 v110 M260 90 l30 110"/></g>
+      <!-- 횃불 -->
+      <g transform="translate(24 72)"><rect x="-3" y="0" width="6" height="18" fill="#8a5a2b"/><g class="float"><path d="M0 -14 q9 8 0 14 q-9 -6 0 -14z" fill="#ffb03a"/><path d="M0 -8 q4 4 0 8 q-4 -3 0 -8z" fill="#ffd23f"/></g></g>
+      <g transform="translate(296 72)"><rect x="-3" y="0" width="6" height="18" fill="#8a5a2b"/><g class="float"><path d="M0 -14 q9 8 0 14 q-9 -6 0 -14z" fill="#ffb03a"/><path d="M0 -8 q4 4 0 8 q-4 -3 0 -8z" fill="#ffd23f"/></g></g>
+      <!-- 보물 상자 -->
+      <g transform="translate(250 150)"><ellipse cx="0" cy="20" rx="26" ry="5" fill="#000" opacity=".2"/>
+        <rect x="-22" y="-4" width="44" height="24" rx="3" fill="#c9852f" stroke="#241a3a" stroke-width="3"/>
+        <path d="M-22 -4 v-8 a22 12 0 0 1 44 0 v8 z" fill="#e0a14a" stroke="#241a3a" stroke-width="3"/>
+        <rect x="-4" y="-6" width="8" height="10" rx="2" fill="#ffd23f" stroke="#241a3a" stroke-width="2"/>
+        <g fill="#ffd23f"><circle cx="-14" cy="-22" r="2.5"/><circle cx="12" cy="-26" r="2"/></g></g>
+      <!-- 젤리 몬스터 -->
+      <g transform="translate(176 136)"><g class="float">
+        <ellipse cx="0" cy="18" rx="22" ry="5" fill="#000" opacity=".2"/>
+        <path d="M-20 16 q0 -30 20 -30 q20 0 20 30 z" fill="#7be0a8" stroke="#241a3a" stroke-width="3"/>
+        <circle cx="-7" cy="0" r="3" fill="#241a3a"/><circle cx="7" cy="0" r="3" fill="#241a3a"/>
+        <path d="M-4 7 q4 3 8 0" fill="none" stroke="#241a3a" stroke-width="2" stroke-linecap="round"/>
+      </g></g>
+      <!-- 블록 콩콩펫 기사 -->
+      <g transform="translate(96 148) scale(1.25)">
+        <ellipse cx="0" cy="24" rx="18" ry="4" fill="#000" opacity=".25"/>
+        <rect x="-9" y="10" width="7" height="13" fill="#5a4a80" stroke="#241a3a" stroke-width="2.5"/>
+        <rect x="2" y="10" width="7" height="13" fill="#5a4a80" stroke="#241a3a" stroke-width="2.5"/>
+        <rect x="-12" y="-8" width="24" height="20" rx="3" fill="#8fb8d8" stroke="#241a3a" stroke-width="3"/>
+        <rect x="-13" y="-32" width="26" height="24" rx="3" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
+        <path d="M-15 -26 v-6 a15 10 0 0 1 30 0 v6 z" fill="#b9c4d0" stroke="#241a3a" stroke-width="2.5"/>
+        <rect x="-7" y="-23" width="4" height="5" fill="#241a3a"/><rect x="3" y="-23" width="4" height="5" fill="#241a3a"/>
+        <rect x="-11" y="-16" width="4" height="3" fill="#ff8fb3"/><rect x="7" y="-16" width="4" height="3" fill="#ff8fb3"/>
+        <g transform="translate(16 -2) rotate(-35)"><rect x="-2.5" y="-30" width="5" height="28" rx="1" fill="#e8eef5" stroke="#241a3a" stroke-width="2"/><rect x="-8" y="-3" width="16" height="4" rx="1" fill="#ffd23f" stroke="#241a3a" stroke-width="2"/><rect x="-2" y="1" width="4" height="7" fill="#8a5a2b"/></g>
+      </g>
     </svg>`,
     tower: `<svg viewBox="0 0 320 200" aria-hidden="true">
       <defs><linearGradient id="twSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc6f2"/><stop offset="1" stop-color="#cdeeff"/></linearGradient></defs>
