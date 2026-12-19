@@ -30,11 +30,12 @@
   var STATS_URL = 'https://gqghggwmanllfdsqzdap.supabase.co';
   var STATS_KEY = 'sb_publishable_0W6QeUakAtNSzbRALY522Q_gNKqGE90';   // Publishable key(공개용, 쓰기만 허용된 표)
 
-  // ---- 크레딧: 주소 첫 마디 → 만든 사람. 여기 없는 게임(eqcrew 방정식 원정대 등)은 표시하지 않는다 ----
+  // ---- 크레딧: 주소 첫 마디 → 만든 사람. 여기 없는 게임은 표시하지 않는다 ----
   var CREDITS = {
     run: 'skylie', night: 'skylie', exorcist: 'skylie', match: 'skylie', spot: 'skylie', rhythm: 'skylie',
     combo: 'skylie', block: 'skylie', factory: 'skylie', car: 'skylie', soccer: 'skylie', tower: 'skylie',
-    dungeon: 'skylie'
+    dungeon: 'skylie',
+    eqcrew: 'JOY'
   };
   var CREDIT = (function () {
     var h = location.hostname;

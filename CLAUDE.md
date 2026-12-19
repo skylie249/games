@@ -129,7 +129,7 @@ const GAMES = [
 - **게임을 업데이트하면 `updated`를 그날 날짜로 바꾸고, 필요하면 `news`에 한 줄 소식을 적는다**
 - `url`이 `http(s)://`로 시작할 때만 "▶ 게임 시작" 버튼을 켠다
 - 카드 그림은 `ART[id]`에 인라인 SVG 문자열로 넣는다. 없으면 빈 화면으로 둔다
-- **새 게임 추가 절차**: ⓪ 게임을 `<이름>.nexalab.app`에 배포(게임에 playtime.js 한 줄을 넣는다, 7-4) → ① `GAMES`에 항목 추가 → ② `ART`에 같은 id로 SVG 추가 → ③ `admin.html`의 `NAMES`에 주소 첫 마디와 이름 추가(7-6) → ③-1 직접 만든 게임이면 `credit: 'skylie'`와 `playtime.js`의 `CREDITS`에 한 줄 추가(7-7) → ④ 간판 무대에 상징 캐릭터 추가(선택)
+- **새 게임 추가 절차**: ⓪ 게임을 `<이름>.nexalab.app`에 배포(게임에 playtime.js 한 줄을 넣는다, 7-4) → ① `GAMES`에 항목 추가 → ② `ART`에 같은 id로 SVG 추가 → ③ `admin.html`의 `NAMES`에 주소 첫 마디와 이름 추가(7-6) → ③-1 `credit`(직접 만든 게임은 'skylie', 다른 사람이 만든 게임은 그 사람 이름)과 `playtime.js`의 `CREDITS`에 한 줄 추가(7-7) → ④ 간판 무대에 상징 캐릭터 추가(선택)
 
 ## 7. 동작 규칙
 
@@ -143,11 +143,11 @@ const GAMES = [
 
 ## 7-7. 크레딧(만든 사람) 규칙
 
-- 직접 만든 게임에는 **"만든 사람 · skylie"**를 표시한다. **방정식 원정대(`eqcrew`)는 받은 게임이라 넣지 않는다**
+- 직접 만든 게임에는 **"만든 사람 · skylie"**를 표시한다. **방정식 원정대(`eqcrew`)는 "만든 사람 · JOY"**로 표시한다
 - 오락실 카드: `GAMES` 항목의 `credit`이 있으면 태그 아래, "마지막으로 한 날" 위에 작은 글씨로 보여 준다
 - 게임 화면: `playtime.js`의 `CREDITS`(주소 첫 마디 → 이름)에 있는 게임은
-  - 열릴 때 왼쪽 위에 "만든 사람 · skylie" 알약을 **4초** 보여 주고 사라진다(누르기 막지 않음 `pointer-events:none`, 노치 피함 `safe-area-inset`)
-  - `<meta name="author" content="skylie">`가 없으면 붙인다
+  - 열릴 때 왼쪽 위에 "만든 사람 · <이름>" 알약을 **4초** 보여 주고 사라진다(누르기 막지 않음 `pointer-events:none`, 노치 피함 `safe-area-inset`)
+  - `<meta name="author" content="<이름>">`가 없으면 붙인다
   - "오늘은 여기까지!" 화면 아래에도 작게 적는다
   - `NexaPlaytime.credit`으로 이름을 읽을 수 있다
 - 게임 저장소는 고치지 않고 `playtime.js` 한 곳에서 관리한다. 새 게임을 만들면 `CREDITS`에 한 줄 넣는다
