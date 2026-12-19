@@ -80,7 +80,36 @@ revoke all on function public.game_daily(text, int) from public;
 grant execute on function public.game_stats(text, int) to anon, authenticated;
 grant execute on function public.game_daily(text, int) to anon, authenticated;
 
--- 1년이 지난 기록 지우기(원할 때 직접 실행)
+-- 무료 한도(DB 500MB) 지키기: 너무 많은 기록은 받지 않고, 오래된 기록은 저절로 지워요.
+--  · 한 기기는 하루 300건까지(2시간을 다 놀아도 보통 50건 안팎)
+--  · 전체는 하루 20만 건까지(장난으로 마구 보내도 표가 터지지 않게)
+--  · 400일이 지난 기록은 가끔(새 기록 1천 건에 한 번꼴) 저절로 지워요
+--  막힌 기록은 그냥 버려지고, 게임은 아무 영향 없이 계속 돌아가요.
+create index if not exists game_events_day_device on public.game_events (day, device);
+
+create or replace function public.game_events_guard()
+returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.device is not null and
+     (select count(*) from public.game_events e where e.day = new.day and e.device = new.device) >= 300 then
+    raise exception 'too many events for this device today' using errcode = '54000';
+  end if;
+  if (select count(*) from public.game_events e where e.day = new.day) >= 200000 then
+    raise exception 'daily limit reached' using errcode = '54000';
+  end if;
+  if random() < 0.001 then
+    delete from public.game_events where day < new.day - 400;
+  end if;
+  return new;
+end $$;
+revoke all on function public.game_events_guard() from public;
+
+drop trigger if exists game_events_guard on public.game_events;
+create trigger game_events_guard before insert on public.game_events
+  for each row execute function public.game_events_guard();
+
+-- 400일보다 일찍 지우고 싶을 때(원할 때 직접 실행)
 -- delete from public.game_events where day < ((now() at time zone 'Asia/Seoul')::date) - 365;
 
 -- 통계 화면 열쇠 등록: 아래 문구를 바꿔서 실행하세요(열쇠를 바꾸려면 delete from public.stats_admin; 후 다시)

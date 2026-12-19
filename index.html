@@ -301,6 +301,13 @@
   .soon p { margin: 0; color: var(--soft); }
 
   footer { margin: 56px 0 32px; text-align: center; font-size: 15px; color: var(--soft); }
+  footer p { margin: 0 0 10px; }
+  .notice { display: inline-block; max-width: 640px; text-align: left; }
+  .notice summary { cursor: pointer; text-align: center; font-family: 'Jua', sans-serif; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: flex; align-items: center; justify-content: center; list-style: none; }
+  .notice summary::-webkit-details-marker { display: none; }
+  .notice ul { margin: 6px 0 0; padding: 14px 18px 14px 30px; background: var(--card); color: var(--ink); border: 3px solid var(--line); border-radius: 16px; line-height: 1.6; font-size: 14px; }
+  .notice li + li { margin-top: 4px; }
+  .notice ul, footer p { word-break: keep-all; overflow-wrap: anywhere; }
 
   @media (max-width: 600px) {
     .wrap { padding: 0 16px; }
@@ -504,7 +511,20 @@
       <div class="grid" id="grid"></div>
     </main>
 
-    <footer>방과후 오락실 · 폰, 태블릿, 컴퓨터 어디서든 바로 즐겨요</footer>
+    <footer>
+      <p>방과후 오락실 · 폰, 태블릿, 컴퓨터 어디서든 바로 즐겨요</p>
+      <details class="notice">
+        <summary>이용 안내 · 개인정보</summary>
+        <ul>
+          <li>개인이 비영리로 만들어 무료로 공개하는 게임이에요. <b>광고, 결제, 아이템 구매, 회원 가입이 없어요.</b></li>
+          <li>이름, 전화번호, 이메일 같은 개인정보는 받지 않아요. 게임끼리 글을 주고받는 채팅도 없어요.</li>
+          <li>게임 기록(점수, 모은 것)과 오늘의 놀이 시간은 <b>이 기기의 브라우저에만</b> 저장돼요. 브라우저 기록을 지우면 함께 지워져요.</li>
+          <li>어떤 게임을 얼마나 하는지 보려고 <b>무작위 기기 번호</b>(쿠키)와 게임 이름·플레이 시간만 익명 통계로 모아요. 누구인지 알 수 있는 정보는 없고, 400일이 지나면 지워져요.</li>
+          <li>하루 놀이 시간은 모든 게임을 합쳐 2시간이에요(방치형 게임 제외). 눈이 피곤하면 쉬었다 해요.</li>
+          <li>게임 그림과 캐릭터는 직접 만들었고, 글꼴은 Google Fonts(Jua, 고운돋움, 공개 글꼴)를 써요.</li>
+        </ul>
+      </details>
+    </footer>
   </div>
 
 <script src="playtime.js" data-count="off" data-install="off"></script>
