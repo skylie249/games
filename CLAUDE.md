@@ -25,7 +25,7 @@
 | `combo` | 콤비 펫 런 | 협동 | 콩콩펫 | https://combo.nexalab.app | skylie249/kongkong-combo |
 | `block` | 콩콩펫 블록 | 블록 | 콩콩펫 | https://block.nexalab.app | skylie249/kongkong-block |
 | `factory` | 말랑 젤리 공장 | 경영 | - | https://factory.nexalab.app | skylie249/jelly-factory |
-| `car` | 콩콩펫 붕붕카 | 자동차 | 콩콩펫 | https://car.nexalab.app | skylie249/kongkong-car |
+| `car` | 콩콩펫 붕붕카 | 3D 레이싱 | 콩콩펫 | https://car.nexalab.app | skylie249/kongkong-car |
 | `soccer` | 콩콩펫 미니 축구 | 2인용 | 콩콩펫 | https://soccer.nexalab.app | skylie249/kongkong-soccer |
 | `tower` | 콩콩펫 구름탑 | 3D 점프 | 콩콩펫 | https://tower.nexalab.app | skylie249/kongkong-tower |
 | `dungeon` | 콩콩펫 던전 | RPG | 콩콩펫 | https://dungeon.nexalab.app | skylie249/kongkong-dungeon |
