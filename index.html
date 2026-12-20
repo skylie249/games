@@ -369,6 +369,10 @@
   .gate-msg.no { color: #ffb3cb; }
   .hint { margin: 8px 0 0; font-size: 15px; opacity: .85; }
   .gate-foot { margin: 18px 0 0; font-size: 13px; opacity: .7; }
+  .gate-msg .left { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: #ff4f8b; color: #fff; font-size: 14px; }
+  .closed-box h1 { margin: 6px 0 8px; }
+  .closed-box p { margin: 6px 0 0; font-size: 16px; line-height: 1.6; word-break: keep-all; }
+  .closed-box .padlock { opacity: .8; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -414,7 +418,7 @@
       </div>
       <p class="gate-msg" id="gateMsg" role="status"></p>
       <p class="hint" id="gateHint" hidden></p>
-      <p class="gate-foot">문제는 매일 바뀌어요. 오늘 한 번 풀면 이 기기에서는 오늘 하루 그냥 열려요.</p>
+      <p class="gate-foot">문제는 매일 바뀌어요. 오늘 한 번 풀면 이 기기에서는 오늘 하루 그냥 열려요.<br><b>다섯 번 틀리면 오늘은 문이 닫혀요.</b></p>
     </form>
   </main>
   <div class="wrap">
@@ -1591,9 +1595,32 @@
     document.getElementById('gateAsk').textContent = q.ask;
     document.getElementById('gateX').innerHTML = icon(q.kind) + '<span>=</span>';
     document.getElementById('gateLabel').textContent = `${SH[q.kind].name}의 값`;
-    let tries = 0;
+    // 5번 틀리면 오늘은 닫는다. 새로고침해도 다시 열리지 않게 오늘 날짜와 틀린 횟수를 저장한다.
+    const MAX_TRIES = 5;
+    const FAIL_KEY = 'momo-gate-fail';
+    let tries = 0, closed = false;
+    try { const f = JSON.parse(localStorage.getItem(FAIL_KEY) || 'null'); if (f && f.day === day) tries = Number(f.n) || 0; } catch (err) {}
+    const saveTries = () => { try { localStorage.setItem(FAIL_KEY, JSON.stringify({ day, n: tries })); } catch (err) {} };
+    function closeGate(now) {
+      closed = true;
+      form.classList.add('closed-box');
+      form.innerHTML =
+        '<svg class="padlock" viewBox="0 0 140 140" aria-hidden="true">' +
+        '<path d="M44 66 V46 a26 26 0 0 1 52 0 V66" fill="none" stroke="#fff4d6" stroke-width="12" stroke-linecap="round"/>' +
+        '<rect x="26" y="62" width="88" height="66" rx="16" fill="#b9b2c9" stroke="#0f0a1c" stroke-width="4"/>' +
+        '<path d="M52 82 l36 30 M88 82 l-36 30" stroke="#241a3a" stroke-width="8" stroke-linecap="round"/></svg>' +
+        '<h1 id="gateTitle" tabindex="-1">오늘은 문이 닫혔어요</h1>' +
+        '<p>다섯 번 틀려서 오늘 방과후 오락실은 쉬어요.</p>' +
+        '<p>내일 새 문제로 다시 만나요!</p>' +
+        '<p class="gate-foot">이 창은 닫아도 돼요.</p>';
+      const t = document.getElementById('gateTitle'); if (t) t.focus({ preventScroll: true });
+      // 스크립트로 연 창·설치한 앱 등 닫을 수 있는 경우엔 창을 닫는다. 브라우저가 막으면 닫힘 화면이 그대로 남는다.
+      setTimeout(() => { try { window.close(); } catch (err) {} }, now ? 0 : 3000);
+    }
+    if (tries >= MAX_TRIES) { closeGate(true); return; }
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if (closed) return;
       const v = input.value.trim().replace(/[^0-9-]/g, '');
       if (v === '') { msg.className = 'gate-msg no'; msg.textContent = '숫자를 넣어 주세요.'; input.focus(); return; }
       if (Number(v) === q.answer) {
@@ -1609,8 +1636,12 @@
         return;
       }
       tries++;
+      saveTries();
+      if (tries >= MAX_TRIES) { closeGate(false); return; }
       msg.className = 'gate-msg no';
       msg.textContent = tries >= 2 ? '아깝다! 힌트를 보고 다시 해 봐요.' : '아깝다! 다시 해 볼까요?';
+      const left = document.createElement('span'); left.className = 'left'; left.textContent = `남은 기회 ${MAX_TRIES - tries}번`;
+      msg.appendChild(left);
       if (tries >= 2) { hint.hidden = false; hint.textContent = '힌트: ' + q.hint; }
       form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
       input.select();
