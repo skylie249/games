@@ -165,12 +165,12 @@
   // 오락실 주소 첫 마디 → 이름. 새 게임을 오락실에 추가하면 여기에도 한 줄 넣는다
   const NAMES = {
     run: '콩콩펫런', petcafe: '나만의 파충류샵(삭제됨)', night: '한밤의 학교', exorcist: '꼬마 퇴마사 키우기',
-    match: '콩콩펫 퍼즐', spot: '콩콩펫 틀린그림찾기', rhythm: '콩콩펫 리듬', combo: '콤비 펫 런',
+    match: '콩콩펫 퍼즐', spot: '콩콩펫 틀린그림찾기', rhythm: '콩콩펫 리듬', combo: '콤비 펫 런(삭제됨)',
     duel: '꼬마 퇴마사 대결(삭제됨)', block: '콩콩펫 블록', factory: '말랑 젤리 공장', car: '콩콩펫 붕붕카',
     soccer: '콩콩펫 미니 축구', tower: '콩콩펫 구름탑', dungeon: '콩콩펫 던전', eqcrew: '방정식 원정대', games: '오락실(첫 화면)'
   };
   // 오락실에서 뺀 게임: 예전 기록이 있으면 보여 주고, 없으면 줄을 만들지 않는다
-  const RETIRED = new Set(['petcafe', 'duel']);
+  const RETIRED = new Set(['petcafe', 'duel', 'combo']);
   const KEY_STORE = 'nx_stats_key';
   const cfg = (window.NexaPlaytime && window.NexaPlaytime.stats) || {};
   const $ = id => document.getElementById(id);

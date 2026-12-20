@@ -33,7 +33,7 @@
   // ---- 크레딧: 주소 첫 마디 → 만든 사람. 여기 없는 게임은 표시하지 않는다 ----
   var CREDITS = {
     run: 'skylie', night: 'skylie', exorcist: 'skylie', match: 'skylie', spot: 'skylie', rhythm: 'skylie',
-    combo: 'skylie', block: 'skylie', factory: 'skylie', car: 'skylie', soccer: 'skylie', tower: 'skylie',
+    block: 'skylie', factory: 'skylie', car: 'skylie', soccer: 'skylie', tower: 'skylie',
     dungeon: 'skylie',
     eqcrew: 'JOY'
   };
