@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>방과후 오락실</title>
-<meta name="description" content="학교 끝나면 들르는 우리 동네 미니게임 오락실, 방과후 오락실">
+<meta name="description" content="학교 끝나면 들르는 우리 동네 미니게임 오락실. 아빠와 딸이 함께 낸 아이디어로 만들어 가는 방과후 오락실">
 <meta name="theme-color" content="#241a3a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -80,6 +80,7 @@
     letter-spacing: 1px;
   }
   .sign p { margin: 12px 0 0; font-size: 17px; color: var(--cream); }
+  .sign p.made { margin-top: 8px; font-size: 15px; line-height: 1.6; opacity: .9; word-break: keep-all; }
   .bulbs { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
   .bulbs span {
     width: 14px; height: 14px; border-radius: 50%;
@@ -426,6 +427,7 @@
       <div class="sign-text">
         <h1>방과후 오락실</h1>
         <p>학교 끝나면 들르는 우리 동네 미니게임 오락실!</p>
+        <p class="made">아빠와 딸이 함께 낸 아이디어로 한 판씩 만들어 가는 오락실이에요. "이런 게임 있으면 좋겠다!" 하는 상상이 진짜 게임이 돼요.</p>
         <div class="bulbs" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
@@ -437,65 +439,99 @@
       <div class="sign-art">
         <svg class="stage" viewBox="0 0 400 240" aria-hidden="true">
           <rect width="400" height="240" fill="#2b1f4d"/>
-          <circle cx="340" cy="46" r="22" fill="#fff4d6"/>
-          <circle cx="331" cy="40" r="22" fill="#2b1f4d"/>
+          <circle cx="352" cy="40" r="20" fill="#fff4d6"/>
+          <circle cx="344" cy="35" r="20" fill="#2b1f4d"/>
           <g fill="#ffd23f">
-            <circle class="twinkle" cx="40" cy="30" r="2.5"/>
-            <circle cx="110" cy="58" r="2"/>
-            <circle class="twinkle" cx="190" cy="24" r="2.5" style="animation-delay:.9s"/>
-            <circle cx="260" cy="70" r="2"/>
-            <circle class="twinkle" cx="380" cy="110" r="2" style="animation-delay:.4s"/>
+            <circle class="twinkle" cx="34" cy="28" r="2.5"/>
+            <circle cx="96" cy="54" r="2"/>
+            <circle class="twinkle" cx="300" cy="22" r="2.5" style="animation-delay:.9s"/>
+            <circle cx="270" cy="70" r="2"/>
+            <circle class="twinkle" cx="386" cy="104" r="2" style="animation-delay:.4s"/>
           </g>
-          <rect y="190" width="400" height="50" fill="#3b2c66"/>
-          <rect y="188" width="400" height="6" fill="#ff4f8b"/>
+          <rect y="196" width="400" height="44" fill="#3b2c66"/>
+          <rect y="194" width="400" height="6" fill="#ff4f8b"/>
 
-          <!-- 달리는 강아지 -->
-          <g transform="translate(40 128)">
-            <g class="run-dog">
-              <g class="run-legs" transform="translate(0 0)">
-                <rect x="14" y="44" width="8" height="16" rx="4" fill="#c9852f"/>
-                <rect x="44" y="44" width="8" height="16" rx="4" fill="#c9852f"/>
-              </g>
-              <ellipse cx="34" cy="38" rx="30" ry="18" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
-              <path d="M4 32 q-10 -10 -4 -18" stroke="#241a3a" stroke-width="5" stroke-linecap="round" fill="none"/>
-              <circle cx="66" cy="22" r="18" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
-              <ellipse cx="56" cy="10" rx="7" ry="12" fill="#c9852f" stroke="#241a3a" stroke-width="3" transform="rotate(-20 56 10)"/>
-              <circle cx="72" cy="19" r="3" fill="#241a3a"/>
-              <circle cx="84" cy="26" r="3.5" fill="#241a3a"/>
-              <circle cx="66" cy="29" r="3" fill="#ff8fb3"/>
-            </g>
-          </g>
-
-          <!-- 사육장 속 게코 -->
-          <g transform="translate(166 104)">
-            <rect x="0" y="0" width="96" height="78" rx="8" fill="#e9f7ff" fill-opacity=".9" stroke="#241a3a" stroke-width="3"/>
-            <rect x="0" y="60" width="96" height="18" fill="#e8c48f"/>
-            <path d="M10 10 h28" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-            <path d="M12 60 q12 -14 26 0 z" fill="#9a8a7a" stroke="#241a3a" stroke-width="2.5"/>
-            <g class="float"><g transform="translate(58 48) scale(0.85)">
-          <path d="M-30 8 q-18 4 -26 -6" stroke="#241a3a" stroke-width="9" fill="none" stroke-linecap="round"/>
-          <path d="M-30 8 q-18 4 -26 -6" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <ellipse cx="-8" cy="6" rx="26" ry="12" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>
-          <g fill="#8a5632"><circle cx="-18" cy="2" r="2.6"/><circle cx="-6" cy="8" r="2.4"/><circle cx="4" cy="0" r="2.2"/></g>
-          <ellipse cx="22" cy="-2" rx="15" ry="12" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>
-          <circle cx="26" cy="-6" r="3.2" fill="#241a3a"/><circle cx="27" cy="-7" r="1" fill="#fff"/>
-          <path d="M28 2 q4 3 8 0" stroke="#241a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <g stroke="#241a3a" stroke-width="3" stroke-linecap="round"><path d="M-22 16 l-4 6"/><path d="M8 16 l4 6"/></g>
-        </g></g>
-            <ellipse cx="48" cy="82" rx="58" ry="6" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>
+          <!-- 오락기 한 대 -->
+          <g transform="translate(150 50)">
+            <path d="M6 0 h88 l6 20 v126 h-100 v-126 z" fill="#ff4f8b" stroke="#0f0a1c" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="10" y="4" width="80" height="16" rx="4" fill="#ffd23f" stroke="#0f0a1c" stroke-width="3"/>
+            <text x="50" y="13" font-family="Jua, sans-serif" font-size="11" fill="#241a3a" text-anchor="middle" dominant-baseline="central">방과후</text>
+            <rect x="12" y="28" width="76" height="56" rx="6" fill="#0f0a1c"/>
+            <rect x="16" y="32" width="68" height="48" rx="4" fill="#7fd0ff"/>
+            <!-- 화면 속: 3줄 길과 꼬마 친구 -->
+            <path d="M42 46 h16 l14 34 h-44 z" fill="#e8c98e"/>
+            <path d="M16 62 Q50 52 84 62 V80 H16Z" fill="#9bdc7a" opacity=".7"/>
+            <path d="M42 46 h16 l14 34 h-44 z" fill="#e8c98e"/>
+            <g transform="translate(50 70) scale(.42)"><g class="float"><rect x="-9" y="10" width="7" height="12" fill="#c9852f" stroke="#241a3a" stroke-width="2.5"/>
+                <rect x="2" y="10" width="7" height="12" fill="#c9852f" stroke="#241a3a" stroke-width="2.5"/>
+                <rect x="-11" y="-8" width="22" height="20" rx="3" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
+                <rect x="-13" y="-32" width="26" height="24" rx="3" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
+                <rect x="-7" y="-24" width="4" height="5" fill="#241a3a"/><rect x="3" y="-24" width="4" height="5" fill="#241a3a"/>
+                <rect x="-11" y="-17" width="4" height="3" fill="#ff8fb3"/><rect x="7" y="-17" width="4" height="3" fill="#ff8fb3"/></g></g>
+            <g fill="#ffd23f"><circle cx="24" cy="40" r="2"/><circle cx="76" cy="38" r="2"/></g>
+            <rect x="6" y="92" width="88" height="24" rx="4" fill="#ff7aa8" stroke="#0f0a1c" stroke-width="3"/>
+            <circle cx="30" cy="104" r="6" fill="#3fb5ff" stroke="#0f0a1c" stroke-width="2.5"/>
+            <rect x="28" y="92" width="4" height="12" fill="#0f0a1c"/>
+            <circle cx="62" cy="104" r="5" fill="#ffd23f" stroke="#0f0a1c" stroke-width="2.5"/>
+            <circle cx="76" cy="104" r="5" fill="#9be15d" stroke="#0f0a1c" stroke-width="2.5"/>
           </g>
 
-          <!-- 꼬마 유령 -->
-          <g transform="translate(290 96)">
+          <!-- 아빠와 딸(블록 인형), 손잡고 오락기 앞에 -->
+          <g transform="translate(66 196)">
+            <ellipse cx="0" cy="0" rx="22" ry="5" fill="#000" opacity=".25"/>
+            <rect x="-12" y="-38" width="10" height="38" fill="#3d5a8a" stroke="#0f0a1c" stroke-width="3"/>
+            <rect x="2" y="-38" width="10" height="38" fill="#3d5a8a" stroke="#0f0a1c" stroke-width="3"/>
+            <rect x="-16" y="-80" width="32" height="44" rx="4" fill="#3fb5ff" stroke="#0f0a1c" stroke-width="3"/>
+            <rect x="16" y="-76" width="9" height="30" rx="3" fill="#3fb5ff" stroke="#0f0a1c" stroke-width="3" transform="rotate(-24 20 -76)"/>
+            <rect x="-15" y="-112" width="30" height="30" rx="4" fill="#f6c9a0" stroke="#0f0a1c" stroke-width="3"/>
+            <rect x="-15" y="-114" width="30" height="10" rx="3" fill="#241a3a"/>
+            <rect x="-9" y="-100" width="5" height="5" fill="#241a3a"/><rect x="4" y="-100" width="5" height="5" fill="#241a3a"/>
+            <path d="M-5 -90 q5 4 10 0" stroke="#241a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(114 196)">
+            <ellipse cx="0" cy="0" rx="16" ry="4" fill="#000" opacity=".25"/>
+            <rect x="-9" y="-24" width="7" height="24" fill="#f6c9a0" stroke="#0f0a1c" stroke-width="2.5"/>
+            <rect x="2" y="-24" width="7" height="24" fill="#f6c9a0" stroke="#0f0a1c" stroke-width="2.5"/>
+            <path d="M-14 -24 l4 -28 h20 l4 28 z" fill="#ff8fb3" stroke="#0f0a1c" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="-24" y="-50" width="8" height="20" rx="3" fill="#ff8fb3" stroke="#0f0a1c" stroke-width="2.5" transform="rotate(30 -20 -50)"/>
+            <rect x="-12" y="-76" width="24" height="24" rx="4" fill="#f6c9a0" stroke="#0f0a1c" stroke-width="3"/>
+            <rect x="-12" y="-78" width="24" height="9" rx="3" fill="#5a3a22"/>
+            <path d="M12 -74 q12 4 8 18" stroke="#5a3a22" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="13" cy="-72" r="3.5" fill="#ffd23f" stroke="#0f0a1c" stroke-width="1.5"/>
+            <rect x="-7" y="-66" width="4" height="4" fill="#241a3a"/><rect x="3" y="-66" width="4" height="4" fill="#241a3a"/>
+            <rect x="-10" y="-60" width="4" height="3" fill="#ff8fb3"/><rect x="6" y="-60" width="4" height="3" fill="#ff8fb3"/>
+            <path d="M-4 -58 q4 4 8 0" stroke="#241a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- 머리 위 아이디어 전구 -->
+          <g transform="translate(92 60)"><g class="float">
+            <circle r="13" fill="#ffd23f" stroke="#0f0a1c" stroke-width="3"/>
+            <rect x="-6" y="11" width="12" height="8" rx="2" fill="#b9b2c9" stroke="#0f0a1c" stroke-width="2.5"/>
+            <g stroke="#ffd23f" stroke-width="3" stroke-linecap="round"><path d="M0 -20 v-6 M-16 -12 l-5 -4 M16 -12 l5 -4"/></g>
+          </g></g>
+
+          <!-- 오른쪽: 블록 콩콩펫과 꼬마 유령 -->
+          <g transform="translate(292 172)"><g class="run-dog"><rect x="-9" y="10" width="7" height="12" fill="#c9852f" stroke="#241a3a" stroke-width="2.5"/>
+                <rect x="2" y="10" width="7" height="12" fill="#c9852f" stroke="#241a3a" stroke-width="2.5"/>
+                <rect x="-11" y="-8" width="22" height="20" rx="3" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
+                <rect x="-13" y="-32" width="26" height="24" rx="3" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
+                <rect x="-12" y="-38" width="6" height="7" fill="#c9852f" stroke="#241a3a" stroke-width="2"/><rect x="6" y="-38" width="6" height="7" fill="#c9852f" stroke="#241a3a" stroke-width="2"/><rect x="-7" y="-24" width="4" height="5" fill="#241a3a"/><rect x="3" y="-24" width="4" height="5" fill="#241a3a"/>
+                <rect x="-11" y="-17" width="4" height="3" fill="#ff8fb3"/><rect x="7" y="-17" width="4" height="3" fill="#ff8fb3"/></g></g>
+          <g transform="translate(340 176) scale(.85)"><rect x="-9" y="10" width="7" height="12" fill="#bdbdbd" stroke="#241a3a" stroke-width="2.5"/>
+                <rect x="2" y="10" width="7" height="12" fill="#bdbdbd" stroke="#241a3a" stroke-width="2.5"/>
+                <rect x="-11" y="-8" width="22" height="20" rx="3" fill="#f2f2f2" stroke="#241a3a" stroke-width="3"/>
+                <rect x="-13" y="-32" width="26" height="24" rx="3" fill="#f2f2f2" stroke="#241a3a" stroke-width="3"/>
+                <path d="M-13 -32 l3 -8 l6 8 M13 -32 l-3 -8 l-6 8" fill="#f2f2f2" stroke="#241a3a" stroke-width="2" stroke-linejoin="round"/><rect x="-7" y="-24" width="4" height="5" fill="#241a3a"/><rect x="3" y="-24" width="4" height="5" fill="#241a3a"/>
+                <rect x="-11" y="-17" width="4" height="3" fill="#ff8fb3"/><rect x="7" y="-17" width="4" height="3" fill="#ff8fb3"/></g>
+          <g transform="translate(318 74)">
             <g class="float">
-              <path d="M0 40 a32 32 0 0 1 64 0 v40 l-10 -8 l-11 8 l-11 -8 l-11 8 l-11 -8 l-10 8 z" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>
-              <circle cx="22" cy="38" r="4" fill="#241a3a"/>
-              <circle cx="42" cy="38" r="4" fill="#241a3a"/>
-              <circle cx="14" cy="48" r="4" fill="#ffb3cb"/>
-              <circle cx="50" cy="48" r="4" fill="#ffb3cb"/>
-              <path d="M27 50 q5 5 10 0" stroke="#241a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M0 30 a24 24 0 0 1 48 0 v30 l-8 -6 l-8 6 l-8 -6 l-8 6 l-8 -6 l-8 6 z" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>
+              <circle cx="16" cy="28" r="3.2" fill="#241a3a"/><circle cx="32" cy="28" r="3.2" fill="#241a3a"/>
+              <circle cx="10" cy="36" r="3" fill="#ffb3cb"/><circle cx="38" cy="36" r="3" fill="#ffb3cb"/>
+              <path d="M20 38 q4 4 8 0" stroke="#241a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
             </g>
           </g>
+          <!-- 작은 하트 -->
+          <path d="M90 128 c-4 -6 -12 -2 -8 4 l8 8 l8 -8 c4 -6 -4 -10 -8 -4z" fill="#ff4f8b" class="twinkle" style="animation-delay:.6s"/>
         </svg>
       </div>
     </header>
@@ -522,7 +558,7 @@
       <details class="notice">
         <summary>이용 안내 · 개인정보</summary>
         <ul>
-          <li>개인이 비영리로 만들어 무료로 공개하는 게임이에요. <b>광고, 결제, 아이템 구매, 회원 가입이 없어요.</b></li>
+          <li>아빠와 딸이 함께 아이디어를 내서 만든 게임을 비영리로 무료 공개해요. <b>광고, 결제, 아이템 구매, 회원 가입이 없어요.</b></li>
           <li>이름, 전화번호, 이메일 같은 개인정보는 받지 않아요. 게임끼리 글을 주고받는 채팅도 없어요.</li>
           <li>게임 기록(점수, 모은 것)과 오늘의 놀이 시간은 <b>이 기기의 브라우저에만</b> 저장돼요. 브라우저 기록을 지우면 함께 지워져요.</li>
           <li>어떤 게임을 얼마나 하는지 보려고 <b>무작위 기기 번호</b>(쿠키)와 게임 이름·플레이 시간만 익명 통계로 모아요. 누구인지 알 수 있는 정보는 없고, 400일이 지나면 지워져요.</li>
