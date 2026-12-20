@@ -539,24 +539,26 @@
   const GAMES = [
     {
       id: 'run',
-      updated: '2026-12-11',
+      updated: '2026-12-20',
+      news: '3D 3줄 달리기로 새로 태어났어요!',
       series: '콩콩펫',
       credit: 'skylie',
       title: '콩콩펫런',
-      genre: '런',
+      genre: '3D 런',
       url: 'https://run.nexalab.app',
-      desc: '콩콩 뛰는 강아지와 함께 장애물을 넘고 간식을 모아요. 얼마나 멀리 달릴 수 있을까요?',
-      tags: ['한 손 터치', '짧은 판']
+      desc: '게코·고양이·강아지·꼬마 뱀 친구 뒤를 따라 봄·여름·가을·겨울 3줄 길을 달려요. 옆으로 밀어 줄을 바꾸고, 위로 점프, 아래로 숙여 장애물을 피해요!',
+      tags: ['밀어서 줄 바꾸기·점프', '귀뚜라미 모아 꾸미기', '친구 레벨업']
     },
     {
       id: 'horror',
-      updated: '2026-12-11',
+      updated: '2026-12-20',
+      news: '3D로 걸어 다니는 밤의 학교!',
       credit: 'skylie',
       title: '한밤의 학교',
       genre: '공포',
       url: 'https://night.nexalab.app',
-      desc: '불 꺼진 밤의 학교를 손전등 하나로 탐험해요. 수줍은 꼬마 유령들이 숨어 있대요!',
-      tags: ['살짝 오싹', '탐험']
+      desc: '손전등을 들고 3D로 밤의 학교 복도를 걸어요. 어깨 뒤·1인칭 시점으로 유령들의 잃어버린 이름표를 찾아 주고 친구가 돼요. 순한맛·보통맛 중에 골라요!',
+      tags: ['3D 탐험', '순한맛·보통맛', '잡혀도 게임오버 없음']
     },
     {
       id: 'exorcist',
@@ -638,14 +640,15 @@
     },
     {
       id: 'soccer',
-      updated: '2026-12-14',
+      updated: '2026-12-20',
+      news: '3D 경기장과 진짜 같은 공!',
       series: '콩콩펫',
       credit: 'skylie',
       title: '콩콩펫 미니 축구',
-      genre: '2인용',
+      genre: '3D 축구',
       url: 'https://soccer.nexalab.app',
-      desc: '폰이나 태블릿 하나를 양쪽에서 잡고 1:1로 공을 차요. 게이지가 차면 무지개 슈퍼 슛! 컴퓨터와도 할 수 있어요.',
-      tags: ['한 기기 2인용', '컴퓨터와 대결', '새 공 모으기']
+      desc: '관중석이 있는 3D 경기장에서 폰 하나를 양쪽에서 잡고 1:1로 공을 차요. 공이 튀고 구르고 휘어져요. 감아 차기·헤딩에 무지개 슈퍼 슛까지!',
+      tags: ['한 기기 2인용', '컴퓨터와 대결', '운동장 4곳·새 공 모으기']
     },
     {
       id: 'tower',
@@ -685,61 +688,70 @@
   // ---------- 카드 화면 그림 (id별 인라인 SVG) ----------
   const ART = {
     run: `<svg viewBox="0 0 320 200" aria-hidden="true">
-      <rect width="320" height="200" fill="#8fd8ff"/>
-      <circle cx="270" cy="40" r="20" fill="#ffd23f"/>
-      <ellipse cx="70" cy="44" rx="30" ry="12" fill="#fff"/>
-      <ellipse cx="170" cy="30" rx="24" ry="10" fill="#fff"/>
-      <rect y="150" width="320" height="50" fill="#5cc46a"/>
-      <rect y="150" width="320" height="6" fill="#3e9e4c"/>
-      <g fill="#ffd23f" stroke="#241a3a" stroke-width="2.5">
-        <circle cx="190" cy="92" r="8"/><circle cx="220" cy="82" r="8"/><circle cx="250" cy="92" r="8"/>
-      </g>
-      <g transform="translate(262 118)">
-        <rect width="16" height="32" rx="3" fill="#ff4f8b" stroke="#241a3a" stroke-width="3"/>
-        <rect x="-6" y="-6" width="28" height="10" rx="3" fill="#ff4f8b" stroke="#241a3a" stroke-width="3"/>
-      </g>
-      <g transform="translate(60 90)">
-        <g class="run-dog">
-          <ellipse cx="34" cy="38" rx="30" ry="18" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
-          <rect x="14" y="48" width="8" height="12" rx="4" fill="#c9852f" stroke="#241a3a" stroke-width="2"/>
-          <rect x="44" y="48" width="8" height="12" rx="4" fill="#c9852f" stroke="#241a3a" stroke-width="2"/>
-          <path d="M4 32 q-10 -10 -4 -18" stroke="#241a3a" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <circle cx="66" cy="22" r="18" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
-          <ellipse cx="56" cy="10" rx="7" ry="12" fill="#c9852f" stroke="#241a3a" stroke-width="3" transform="rotate(-20 56 10)"/>
-          <circle cx="72" cy="19" r="3" fill="#241a3a"/>
-          <circle cx="84" cy="26" r="3.5" fill="#241a3a"/>
-          <circle cx="66" cy="29" r="3" fill="#ff8fb3"/>
-        </g>
-      </g>
+      <defs><linearGradient id="rnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#d8f1ff"/></linearGradient></defs>
+      <rect width="320" height="200" fill="url(#rnSky)"/>
+      <g fill="#fff"><ellipse cx="60" cy="34" rx="24" ry="8"/><ellipse cx="250" cy="26" rx="20" ry="7"/></g>
+      <path d="M0 86 Q60 66 120 80 T240 74 T320 82 V200 H0Z" fill="#9bdc7a"/>
+      <!-- 나무(봄 벚꽃) -->
+      <g><rect x="26" y="70" width="6" height="22" fill="#8a5a2b"/><circle cx="29" cy="64" r="14" fill="#ffb3cf" stroke="#241a3a" stroke-width="2.5"/>
+         <rect x="286" y="66" width="6" height="22" fill="#8a5a2b"/><circle cx="289" cy="60" r="13" fill="#ffb3cf" stroke="#241a3a" stroke-width="2.5"/></g>
+      <!-- 3줄 길(원근) -->
+      <path d="M140 84 L180 84 L300 200 L20 200 Z" fill="#e8c98e" stroke="#241a3a" stroke-width="3" stroke-linejoin="round"/>
+      <g stroke="#fff4d6" stroke-width="3" stroke-dasharray="10 9"><path d="M153 86 L113 198"/><path d="M167 86 L207 198"/></g>
+      <!-- 장애물 상자와 귀뚜라미 -->
+      <g transform="translate(192 96)"><rect x="-9" y="-10" width="18" height="14" rx="2" fill="#ff9a3c" stroke="#241a3a" stroke-width="2.5"/></g>
+      <g transform="translate(144 118)"><g class="float"><ellipse cx="0" cy="0" rx="6" ry="4" fill="#7bbf3a" stroke="#241a3a" stroke-width="2"/><path d="M-4 -3 l-6 -6 M4 -3 l6 -6" stroke="#241a3a" stroke-width="1.5"/></g></g>
+      <g transform="translate(118 142)"><rect x="-14" y="-6" width="28" height="10" rx="3" fill="#b07ad8" stroke="#241a3a" stroke-width="2.5"/></g>
+      <!-- 뒷모습으로 달리는 친구 -->
+      <g transform="translate(160 160) scale(1.35)"><g class="float">
+        <ellipse cx="0" cy="24" rx="16" ry="4" fill="#000" opacity=".2"/>
+        <rect x="-9" y="8" width="7" height="13" fill="#c9852f" stroke="#241a3a" stroke-width="2.5"/>
+        <rect x="2" y="12" width="7" height="11" fill="#c9852f" stroke="#241a3a" stroke-width="2.5"/>
+        <rect x="-11" y="-8" width="22" height="20" rx="3" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
+        <path d="M0 10 q8 6 4 14" fill="none" stroke="#241a3a" stroke-width="3" stroke-linecap="round"/>
+        <rect x="-13" y="-32" width="26" height="24" rx="3" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
+        <rect x="-12" y="-38" width="6" height="7" fill="#c9852f" stroke="#241a3a" stroke-width="2"/>
+        <rect x="6" y="-38" width="6" height="7" fill="#c9852f" stroke="#241a3a" stroke-width="2"/>
+        <rect x="-6" y="-26" width="12" height="4" rx="2" fill="#ff4f8b"/>
+      </g></g>
+      <!-- 줄 바꾸기 화살표 -->
+      <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="M110 170 l-14 0 m5 -6 l-5 6 l5 6"/><path d="M210 170 l14 0 m-5 -6 l5 6 l-5 6"/></g>
     </svg>`,
     horror: `<svg viewBox="0 0 320 200" aria-hidden="true">
-      <rect width="320" height="200" fill="#2b1f4d"/>
-      <circle cx="270" cy="38" r="20" fill="#fff4d6"/>
-      <circle cx="262" cy="33" r="20" fill="#2b1f4d"/>
-      <g fill="#ffd23f"><circle cx="40" cy="24" r="2"/><circle cx="120" cy="40" r="2"/><circle cx="200" cy="18" r="2"/></g>
-      <rect y="168" width="320" height="32" fill="#3b2c66"/>
-      <!-- 학교 건물 -->
-      <g stroke="#241a3a" stroke-width="3">
-        <rect x="30" y="80" width="170" height="90" fill="#5a4b8a"/>
-        <rect x="95" y="50" width="40" height="34" fill="#5a4b8a"/>
-        <circle cx="115" cy="66" r="10" fill="#fff4d6"/>
-        <rect x="45" y="96" width="24" height="22" fill="#1b1430"/>
-        <rect x="80" y="96" width="24" height="22" fill="#ffd23f"/>
-        <rect x="126" y="96" width="24" height="22" fill="#1b1430"/>
-        <rect x="161" y="96" width="24" height="22" fill="#1b1430"/>
-        <rect x="100" y="134" width="30" height="36" fill="#1b1430"/>
-      </g>
-      <path d="M115 66 v-6 M115 66 h5" stroke="#241a3a" stroke-width="2"/>
+      <defs>
+        <radialGradient id="hsLight" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4c2" stop-opacity=".9"/><stop offset="1" stop-color="#fff4c2" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="320" height="200" fill="#1d1830"/>
+      <!-- 복도 원근: 천장·바닥·양쪽 벽 -->
+      <path d="M0 0 H320 L196 70 H124 Z" fill="#2a2345"/>
+      <path d="M0 200 H320 L196 120 H124 Z" fill="#3b3157"/>
+      <path d="M0 0 L124 70 V120 L0 200 Z" fill="#332a52"/>
+      <path d="M320 0 L196 70 V120 L320 200 Z" fill="#2e2649"/>
+      <rect x="124" y="70" width="72" height="50" fill="#171326"/>
+      <!-- 바닥 줄 -->
+      <g stroke="#4a3f6e" stroke-width="2"><path d="M140 120 L60 200 M160 120 V200 M180 120 L260 200 M0 170 H320" opacity=".7"/></g>
+      <!-- 사물함(왼쪽 벽) -->
+      <g fill="#4d6a9a" stroke="#241a3a" stroke-width="2.5"><path d="M20 40 L60 54 V150 L20 172 Z"/><path d="M68 58 L98 66 V132 L68 144 Z"/></g>
+      <g fill="#241a3a"><rect x="40" y="70" width="10" height="3"/><rect x="80" y="76" width="8" height="3"/></g>
+      <!-- 교실 문 + 창(오른쪽 벽) -->
+      <path d="M232 56 L280 34 V170 L232 146 Z" fill="#8a5a2b" stroke="#241a3a" stroke-width="2.5"/>
+      <path d="M244 62 L270 50 V84 L244 94 Z" fill="#5b7fb0" opacity=".6"/>
       <!-- 손전등 빛 -->
-      <path d="M232 170 L300 104 L320 150 Z" fill="#fff4d6" opacity=".18"/>
-      <!-- 꼬마 유령 -->
-      <g transform="translate(232 86)">
-        <g class="float">
-          <path d="M0 30 a24 24 0 0 1 48 0 v30 l-8 -6 l-8 6 l-8 -6 l-8 6 l-8 -6 l-8 6 z" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>
-          <circle cx="16" cy="28" r="3.5" fill="#241a3a"/><circle cx="32" cy="28" r="3.5" fill="#241a3a"/>
-          <circle cx="10" cy="36" r="3" fill="#ffb3cb"/><circle cx="38" cy="36" r="3" fill="#ffb3cb"/>
-          <ellipse cx="24" cy="38" rx="3" ry="3.5" fill="#241a3a"/>
-        </g>
+      <path d="M150 210 L90 70 Q160 40 230 70 Z" fill="url(#hsLight)" opacity=".55"/>
+      <ellipse cx="160" cy="104" rx="64" ry="40" fill="url(#hsLight)"/>
+      <!-- 귀여운 꼬마 유령 -->
+      <g transform="translate(172 100)"><g class="float">
+        <path d="M-18 16 V-4 a18 18 0 0 1 36 0 V16 l-6 -5 l-6 5 l-6 -5 l-6 5 l-6 -5 z" fill="#fffaf0" stroke="#241a3a" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="-6" cy="-2" r="2.8" fill="#241a3a"/><circle cx="6" cy="-2" r="2.8" fill="#241a3a"/>
+        <ellipse cx="-11" cy="5" rx="3" ry="2" fill="#ffb3cb"/><ellipse cx="11" cy="5" rx="3" ry="2" fill="#ffb3cb"/>
+        <path d="M-3 5 q3 3 6 0" fill="none" stroke="#241a3a" stroke-width="2" stroke-linecap="round"/>
+        <rect x="-8" y="8" width="16" height="7" rx="2" fill="#ffd23f" stroke="#241a3a" stroke-width="1.5"/>
+      </g></g>
+      <!-- 어깨 뒤 시점: 손전등 든 손 -->
+      <g transform="translate(118 176) rotate(-28)">
+        <rect x="-10" y="-8" width="40" height="16" rx="6" fill="#ffd23f" stroke="#241a3a" stroke-width="3"/>
+        <rect x="28" y="-10" width="10" height="20" rx="3" fill="#fff4c2" stroke="#241a3a" stroke-width="3"/>
+        <circle cx="-14" cy="0" r="11" fill="#f6c9a0" stroke="#241a3a" stroke-width="3"/>
       </g>
     </svg>`,
     exorcist: `<svg viewBox="0 0 320 200" aria-hidden="true">
@@ -962,36 +974,39 @@
       <g transform="translate(64 170) rotate(-28)"><path d="M0 0 l-22 -6 l8 6 l-8 6z" fill="#ff9a3c"/><path d="M0 0 l-12 -3 l4 3 l-4 3z" fill="#ffd23f"/></g>
     </svg>`,
     soccer: `<svg viewBox="0 0 320 200" aria-hidden="true">
-      <rect width="160" height="200" fill="#8fd97a"/><rect x="160" width="160" height="200" fill="#7ccf6a"/>
-      <g stroke="#fffaf0" stroke-width="4" fill="none">
-        <rect x="14" y="20" width="292" height="164" rx="6"/>
-        <path d="M160 20 v164"/><circle cx="160" cy="102" r="28"/>
-      </g>
+      <rect width="320" height="200" fill="#3d3a5c"/>
+      <!-- 관중석 -->
+      <rect y="0" width="320" height="56" fill="#5a4a80"/>
+      <g fill="#ffd23f" opacity=".9"><circle cx="20" cy="18" r="5"/><circle cx="52" cy="30" r="5"/><circle cx="90" cy="16" r="5"/><circle cx="130" cy="32" r="5"/><circle cx="170" cy="18" r="5"/><circle cx="210" cy="30" r="5"/><circle cx="250" cy="16" r="5"/><circle cx="292" cy="28" r="5"/></g>
+      <g fill="#ff8fb3"><circle cx="36" cy="38" r="5"/><circle cx="110" cy="40" r="5"/><circle cx="190" cy="40" r="5"/><circle cx="270" cy="42" r="5"/></g>
+      <g fill="#7fd0ff"><circle cx="70" cy="44" r="5"/><circle cx="150" cy="46" r="5"/><circle cx="232" cy="46" r="5"/></g>
+      <!-- 비스듬한 경기장 -->
+      <path d="M40 56 L280 56 L320 200 L0 200 Z" fill="#5cc46a"/>
+      <g fill="#52b660"><path d="M64 56 h32 L80 200 H40 Z"/><path d="M128 56 h32 L160 200 H120 Z" opacity="0"/><path d="M160 56 h32 L200 200 H160 Z"/><path d="M224 56 h32 L280 200 H240 Z"/></g>
+      <g fill="none" stroke="#fff" stroke-width="3" opacity=".9"><path d="M40 56 L280 56 L320 200 L0 200 Z"/><path d="M160 56 V200"/><ellipse cx="160" cy="124" rx="44" ry="20"/></g>
       <!-- 골대 -->
-      <rect x="2" y="70" width="24" height="64" fill="#fffaf0" fill-opacity=".6" stroke="#241a3a" stroke-width="3"/>
-      <rect x="294" y="70" width="24" height="64" fill="#fffaf0" fill-opacity=".6" stroke="#241a3a" stroke-width="3"/>
-      <g stroke="#241a3a" stroke-width="1" opacity=".35"><path d="M8 70 v64 M14 70 v64 M20 70 v64 M300 70 v64 M306 70 v64 M312 70 v64"/></g>
-      <!-- 선수 -->
-      <g transform="translate(96 112)"><ellipse cx="0" cy="26" rx="16" ry="4" fill="#000" opacity=".15"/><rect x="-14" y="2" width="28" height="22" rx="10" fill="#ff8fb3" stroke="#241a3a" stroke-width="3"/><g transform="translate(0 -8) scale(1 1)">
-        <circle cx="0" cy="0" r="13" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
-        <ellipse cx="-8" cy="-9" rx="4" ry="7" fill="#c9852f" stroke="#241a3a" stroke-width="2"/>
-        <circle cx="4" cy="-2" r="2.4" fill="#241a3a"/><circle cx="11" cy="2" r="2.6" fill="#241a3a"/>
-      </g></g>
-      <g transform="translate(226 104)"><ellipse cx="0" cy="26" rx="16" ry="4" fill="#000" opacity=".15"/><rect x="-14" y="2" width="28" height="22" rx="10" fill="#3fb5ff" stroke="#241a3a" stroke-width="3"/><g transform="translate(0 -8) scale(-1 1)">
-        <circle cx="0" cy="0" r="13" fill="#f2f2f2" stroke="#241a3a" stroke-width="3"/>
-        <ellipse cx="-8" cy="-9" rx="4" ry="7" fill="#b9b0c9" stroke="#241a3a" stroke-width="2"/>
-        <circle cx="4" cy="-2" r="2.4" fill="#241a3a"/><circle cx="11" cy="2" r="2.6" fill="#241a3a"/>
-      </g></g>
-      <!-- 공 -->
-      <g transform="translate(160 112)"><g class="float">
-        <circle r="11" fill="#fffaf0" stroke="#241a3a" stroke-width="3"/>
-        <path d="M0 -5 l5 3.5 l-2 6 h-6 l-2 -6 z" fill="#241a3a"/>
-      </g></g>
-      <!-- 점수판 -->
-      <rect x="118" y="150" width="84" height="30" rx="10" fill="#241a3a"/>
-      <text x="140" y="166" font-family="Jua, sans-serif" font-size="20" fill="#ff8fb3" text-anchor="middle" dominant-baseline="central">2</text>
-      <text x="160" y="166" font-family="Jua, sans-serif" font-size="18" fill="#fff4d6" text-anchor="middle" dominant-baseline="central">:</text>
-      <text x="180" y="166" font-family="Jua, sans-serif" font-size="20" fill="#7fd0ff" text-anchor="middle" dominant-baseline="central">1</text>
+      <g transform="translate(160 58)"><path d="M-30 0 V-20 H30 V0" fill="none" stroke="#fff" stroke-width="4"/><path d="M-30 -20 L-22 -10 H22 L30 -20" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><g stroke="#fff" stroke-width="1" opacity=".5"><path d="M-20 -20 v20 M-10 -20 v20 M0 -20 v20 M10 -20 v20 M20 -20 v20"/></g></g>
+      <!-- 선수 둘 -->
+      <g transform="translate(96 150) scale(1.1)">
+        <ellipse cx="0" cy="24" rx="16" ry="4" fill="#000" opacity=".2"/>
+        <rect x="-9" y="10" width="7" height="12" fill="#c9852f" stroke="#241a3a" stroke-width="2.5"/><rect x="2" y="6" width="7" height="12" fill="#c9852f" stroke="#241a3a" stroke-width="2.5"/>
+        <rect x="-11" y="-8" width="22" height="20" rx="3" fill="#ff4f8b" stroke="#241a3a" stroke-width="3"/>
+        <rect x="-13" y="-32" width="26" height="24" rx="3" fill="#f0a94b" stroke="#241a3a" stroke-width="3"/>
+        <rect x="-12" y="-38" width="6" height="7" fill="#c9852f" stroke="#241a3a" stroke-width="2"/><rect x="6" y="-38" width="6" height="7" fill="#c9852f" stroke="#241a3a" stroke-width="2"/>
+        <rect x="-7" y="-24" width="4" height="5" fill="#241a3a"/><rect x="3" y="-24" width="4" height="5" fill="#241a3a"/>
+      </g>
+      <g transform="translate(228 118) scale(.9)">
+        <ellipse cx="0" cy="24" rx="16" ry="4" fill="#000" opacity=".2"/>
+        <rect x="-9" y="10" width="7" height="12" fill="#bdbdbd" stroke="#241a3a" stroke-width="2.5"/><rect x="2" y="10" width="7" height="12" fill="#bdbdbd" stroke="#241a3a" stroke-width="2.5"/>
+        <rect x="-11" y="-8" width="22" height="20" rx="3" fill="#3fb5ff" stroke="#241a3a" stroke-width="3"/>
+        <rect x="-13" y="-32" width="26" height="24" rx="3" fill="#f2f2f2" stroke="#241a3a" stroke-width="3"/>
+        <path d="M-13 -32 l3 -8 l6 8 M13 -32 l-3 -8 l-6 8" fill="#f2f2f2" stroke="#241a3a" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="-7" y="-24" width="4" height="5" fill="#241a3a"/><rect x="3" y="-24" width="4" height="5" fill="#241a3a"/>
+      </g>
+      <!-- 휘어 날아가는 공 -->
+      <path d="M118 150 Q150 96 160 86" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 6" opacity=".9"/>
+      <g transform="translate(158 92)"><g class="float"><circle r="10" fill="#fff" stroke="#241a3a" stroke-width="2.5"/><path d="M0 -4 l4 3 l-1.5 4.5 h-5 l-1.5 -4.5z" fill="#241a3a"/></g></g>
+      <ellipse cx="150" cy="150" rx="8" ry="3" fill="#000" opacity=".18"/>
     </svg>`,
     eqcrew: `<svg viewBox="0 0 320 200" aria-hidden="true">
       <defs><linearGradient id="eqSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#ffe9c4"/></linearGradient></defs>

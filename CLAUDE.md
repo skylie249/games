@@ -16,7 +16,7 @@
 
 | id | 제목 | 장르 | 시리즈 | 주소 | 저장소 |
 |---|---|---|---|---|---|
-| `run` | 콩콩펫런 | 런 | 콩콩펫 | https://run.nexalab.app | skylie249/gecko-run |
+| `run` | 콩콩펫런 | 3D 런 | 콩콩펫 | https://run.nexalab.app | skylie249/gecko-run |
 | `horror` | 한밤의 학교 | 공포 | - | https://night.nexalab.app | skylie249/night-school |
 | `exorcist` | 꼬마 퇴마사 키우기 | 육성 | 꼬마 퇴마사 | https://exorcist.nexalab.app | skylie249/exorcist-grow |
 | `match` | 콩콩펫 퍼즐 | 퍼즐 | 콩콩펫 | https://match.nexalab.app | skylie249/kongkong-match |
@@ -25,7 +25,7 @@
 | `block` | 콩콩펫 블록 | 블록 | 콩콩펫 | https://block.nexalab.app | skylie249/kongkong-block |
 | `factory` | 말랑 젤리 공장 | 경영 | - | https://factory.nexalab.app | skylie249/jelly-factory |
 | `car` | 콩콩펫 붕붕카 | 3D 레이싱 | 콩콩펫 | https://car.nexalab.app | skylie249/kongkong-car |
-| `soccer` | 콩콩펫 미니 축구 | 2인용 | 콩콩펫 | https://soccer.nexalab.app | skylie249/kongkong-soccer |
+| `soccer` | 콩콩펫 미니 축구 | 3D 축구 | 콩콩펫 | https://soccer.nexalab.app | skylie249/kongkong-soccer |
 | `tower` | 콩콩펫 구름탑 | 3D 점프 | 콩콩펫 | https://tower.nexalab.app | skylie249/kongkong-tower |
 | `dungeon` | 콩콩펫 던전 | RPG | 콩콩펫 | https://dungeon.nexalab.app | skylie249/kongkong-dungeon |
 | `eqcrew` | 방정식 원정대 | 수학 | - | https://eqcrew.nexalab.app | skylie249/equation-expedition |
