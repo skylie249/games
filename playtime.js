@@ -37,7 +37,7 @@
     dungeon: 'skylie',
     eqcrew: 'JOY',
     station: 'honeyb79',
-    mine: 'skylie'
+    mine: 'JOY'
   };
   var CREDIT = (function () {
     var h = location.hostname;
