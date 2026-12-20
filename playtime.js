@@ -35,7 +35,8 @@
     run: 'skylie', night: 'skylie', exorcist: 'skylie', match: 'skylie', spot: 'skylie', rhythm: 'skylie',
     block: 'skylie', factory: 'skylie', car: 'skylie', soccer: 'skylie', tower: 'skylie',
     dungeon: 'skylie',
-    eqcrew: 'JOY'
+    eqcrew: 'JOY',
+    station: 'honeyb79'
   };
   var CREDIT = (function () {
     var h = location.hostname;

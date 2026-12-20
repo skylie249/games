@@ -29,6 +29,7 @@
 | `soccer` | 콩콩펫 미니 축구 | 3D 축구 | 콩콩펫 | https://soccer.nexalab.app | skylie249/kongkong-soccer |
 | `tower` | 콩콩펫 구름탑 | 3D 점프 | 콩콩펫 | https://tower.nexalab.app | skylie249/kongkong-tower |
 | `dungeon` | 콩콩펫 던전 | RPG | 콩콩펫 | https://dungeon.nexalab.app | skylie249/kongkong-dungeon |
+| `station` | 콩콩 우주정거장 구조대 | 3D 학습 | 콩콩펫 | https://station.nexalab.app | skylie249/kongkong-station |
 | `eqcrew` | 방정식 원정대 | 수학 | - | https://eqcrew.nexalab.app | skylie249/equation-expedition |
 
 - 콩콩펫런 캐릭터가 나오는 게임은 `series: '콩콩펫'`으로 묶는다
@@ -144,7 +145,7 @@ const GAMES = [
 
 ## 7-7. 크레딧(만든 사람) 규칙
 
-- 직접 만든 게임에는 **"만든 사람 · skylie"**를 표시한다. **방정식 원정대(`eqcrew`)는 "만든 사람 · JOY"**로 표시한다
+- 직접 만든 게임에는 **"만든 사람 · skylie"**를 표시한다. **방정식 원정대(`eqcrew`)는 "만든 사람 · JOY"**, **콩콩 우주정거장 구조대(`station`)는 "만든 사람 · honeyb79"**로 표시한다
 - 오락실 카드: `GAMES` 항목의 `credit`이 있으면 태그 아래, "마지막으로 한 날" 위에 작은 글씨로 보여 준다
 - 게임 화면: `playtime.js`의 `CREDITS`(주소 첫 마디 → 이름)에 있는 게임은
   - 열릴 때 왼쪽 위에 "만든 사람 · <이름>" 알약을 **4초** 보여 주고 사라진다(누르기 막지 않음 `pointer-events:none`, 노치 피함 `safe-area-inset`)
@@ -186,7 +187,7 @@ const GAMES = [
   - 안내를 보여 줄 때 **안드로이드면 "브라우저에서 열기" 버튼**(같은 주소를 intent로 다시 열기)을 함께 둔다. 간이 창·카톡 등에서 열려 설치 메뉴가 없을 때 쓴다
   - 삼성 인터넷 안내: 주소창 설치 아이콘(아래 화살표) → 없으면 ≡ → 페이지 추가 → 홈 화면. 아이폰 안내: 공유 → 홈 화면에 추가, 공유 버튼이 없으면 나침반(사파리로 열기) 먼저
 - 설치 창 버튼 모양은 게임 CSS에 흔들리지 않게 인라인 `!important`로 고정한다. 인라인 `style="..."` 안에는 큰따옴표를 쓰지 않는다
-- **설치되려면 각 게임에 `manifest.webmanifest`, `icons/`, `sw.js`가 있어야 한다**(지금 13개 게임 모두 있음). 새 게임도 같은 구성을 갖춘다
+- **설치되려면 각 게임에 `manifest.webmanifest`, `icons/`, `sw.js`가 있어야 한다**(지금 14개 게임 모두 있음). 새 게임도 같은 구성을 갖춘다
 - 오락실 자체는 `data-install="off"`로 불러 설치 권유 창을 띄우지 않는다(오락실 설치는 7-1)
 
 ## 7-4. 하루 놀이 시간 제한 규칙
@@ -290,7 +291,7 @@ const GAMES = [
 - **개인정보를 받지 않는다**: 회원 가입, 이름·전화·이메일 입력, 사진·위치·마이크 요청, 위치 추적을 넣지 않는다. 통계는 무작위 기기 번호만 쓴다(7-6). 만 14세 미만 아이 개인정보는 법정대리인 동의가 필요해지므로 특히 피한다
 - **모르는 사람과 글·그림을 주고받는 기능(채팅, 닉네임 공개 랭킹, 게시판)을 넣지 않는다.**
 - **남의 저작물·상표를 쓰지 않는다**: 다른 게임·만화 캐릭터, 이름(테트리스, 포켓몬, 마인크래프트 등), 로고, 음악, 효과음 파일을 가져오지 않는다. 그림은 코드로 직접 그리고 소리는 코드로 만든다. 리듬 게임은 사용자가 자기 기기의 음악 파일을 고르고, 파일은 기기 밖으로 나가지 않는다
-- **오픈소스 라이선스 표시를 지킨다**: Three.js(구름탑·던전), Tailwind CSS(방정식 원정대)는 MIT라 저작권 문구를 빌드 결과에 남긴다(esbuild는 `@license` 주석을 남김). 글꼴은 Google Fonts(OFL)만 쓴다
+- **오픈소스 라이선스 표시를 지킨다**: Three.js(구름탑·던전·우주정거장 등 3D 게임), Tailwind CSS(방정식 원정대)는 MIT라 저작권 문구를 빌드 결과에 남긴다(esbuild는 `@license` 주석을 남김). 글꼴은 Google Fonts(OFL)만 쓴다
 - **무료 서비스 한도**
   - Supabase 무료: DB 500MB, **1주 동안 이용이 없으면 일시정지**(정지 1주 전 이메일이 옴 → 대시보드에서 Restore). 정지돼도 통계만 안 쌓이고 게임은 그대로 돈다
   - `stats/supabase.sql`의 `game_events_guard`: 한 기기 하루 300건, 전체 하루 20만 건까지만 받고, 400일 지난 기록은 저절로 지운다. SQL을 고치면 Supabase SQL Editor에서 다시 실행한다
