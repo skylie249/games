@@ -36,7 +36,8 @@
     block: 'skylie', factory: 'skylie', car: 'skylie', soccer: 'skylie', tower: 'skylie',
     dungeon: 'skylie',
     eqcrew: 'JOY',
-    station: 'honeyb79'
+    station: 'honeyb79',
+    mine: 'skylie'
   };
   var CREDIT = (function () {
     var h = location.hostname;

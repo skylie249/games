@@ -3,7 +3,7 @@
 // - 아이콘·manifest 등 같은 출처 파일: 캐시 우선
 // - Google Fonts: 캐시를 먼저 쓰고 뒤에서 새로 받아 둔다
 // 파일 구성이 바뀌면 VERSION을 올린다
-const VERSION = 'momo-v4';
+const VERSION = 'momo-v5';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -27,8 +27,12 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
-        .catch(() => caches.match('./index.html'))
+        .then(res => {
+          // 페이지마다 자기 주소로 저장한다(admin.html이 오락실 첫 화면 캐시를 덮어쓰지 않게)
+          if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(url.pathname === '/' ? './index.html' : req, copy)); }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html')))
     );
     return;
   }

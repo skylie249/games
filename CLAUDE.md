@@ -29,6 +29,7 @@
 | `soccer` | 콩콩펫 미니 축구 | 3D 축구 | 콩콩펫 | https://soccer.nexalab.app | skylie249/kongkong-soccer |
 | `tower` | 콩콩펫 구름탑 | 3D 점프 | 콩콩펫 | https://tower.nexalab.app | skylie249/kongkong-tower |
 | `dungeon` | 콩콩펫 던전 | RPG | 콩콩펫 | https://dungeon.nexalab.app | skylie249/kongkong-dungeon |
+| `mine` | 콩콩펫 보석 광산 | 방치형 | 콩콩펫 | https://mine.nexalab.app | skylie249/kongkong-mine |
 | `station` | 콩콩 우주정거장 구조대 | 3D 학습 | 콩콩펫 | https://station.nexalab.app | skylie249/kongkong-station |
 | `eqcrew` | 방정식 원정대 | 수학 | - | https://eqcrew.nexalab.app | skylie249/equation-expedition |
 
@@ -187,7 +188,7 @@ const GAMES = [
   - 안내를 보여 줄 때 **안드로이드면 "브라우저에서 열기" 버튼**(같은 주소를 intent로 다시 열기)을 함께 둔다. 간이 창·카톡 등에서 열려 설치 메뉴가 없을 때 쓴다
   - 삼성 인터넷 안내: 주소창 설치 아이콘(아래 화살표) → 없으면 ≡ → 페이지 추가 → 홈 화면. 아이폰 안내: 공유 → 홈 화면에 추가, 공유 버튼이 없으면 나침반(사파리로 열기) 먼저
 - 설치 창 버튼 모양은 게임 CSS에 흔들리지 않게 인라인 `!important`로 고정한다. 인라인 `style="..."` 안에는 큰따옴표를 쓰지 않는다
-- **설치되려면 각 게임에 `manifest.webmanifest`, `icons/`, `sw.js`가 있어야 한다**(지금 14개 게임 모두 있음). 새 게임도 같은 구성을 갖춘다
+- **설치되려면 각 게임에 `manifest.webmanifest`, `icons/`, `sw.js`가 있어야 한다**(지금 15개 게임 모두 있음). 새 게임도 같은 구성을 갖춘다
 - 오락실 자체는 `data-install="off"`로 불러 설치 권유 창을 띄우지 않는다(오락실 설치는 7-1)
 
 ## 7-4. 하루 놀이 시간 제한 규칙
@@ -259,7 +260,7 @@ const GAMES = [
   - 안내 끝에 "이미 설치했다면 바탕화면·시작 메뉴·홈 화면에서 아이콘을 찾아 열기"를 덧붙인다
   - 이미 설치한 앱(standalone)으로 열었거나 설치가 끝나면(`appinstalled`) 버튼을 숨긴다
 - `sw.js` 캐시 전략
-  - 페이지 이동(index.html): **네트워크 우선**. 새 게임·NEW 표시가 바로 반영되어야 한다. 오프라인일 때만 캐시로 연다
+  - 페이지 이동(index.html·admin.html): **네트워크 우선**. 새 게임·NEW 표시·통계 이름이 바로 반영되어야 한다. 오프라인일 때만 캐시로 연다. **캐시는 페이지마다 자기 주소로 저장한다**(`/`만 index.html로). admin.html을 index.html 자리에 저장하면 오프라인 첫 화면이 통계 화면이 된다
   - 아이콘·manifest 등 같은 출처 파일: 캐시 우선
   - Google Fonts: 캐시를 먼저 쓰고 뒤에서 갱신
   - 각 게임 사이트(다른 서브도메인)는 가로채지 않는다
