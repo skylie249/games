@@ -1404,22 +1404,12 @@
   // 오락실에서 시작했다는 표시(?from=arcade). 게임 쪽 공통 스크립트가 보고 설치를 권한다
   // 안드로이드에서 오락실을 앱으로 열었으면, 게임을 간이 창(맞춤 탭) 대신 폰의 기본 브라우저나
   // 이미 설치된 게임 앱으로 연다(intent 주소). 간이 창에서는 '앱 설치' 메뉴가 없어서 게임을 설치할 수 없다
-  const IS_ANDROID = /android/i.test(navigator.userAgent);
-  const inAppMode = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+  // 게임 주소에 ?from=arcade를 붙인다(게임 쪽 설치 권유가 이 꼬리표를 보고 뜬다).
+  // 예전엔 안드로이드 앱 모드에서 intent 링크를 썼지만, 새 탭이면 "페이지를 열 수 없음"이 잠깐 뜨고
+  // 같은 창이면 아무 반응이 없는 폰이 있어서 항상 일반 https 링크 + 새 탭으로 연다.
+  // 간이 창에서 열려 설치 메뉴가 없으면 게임 쪽 설치 안내의 "브라우저에서 열기" 버튼으로 본 브라우저로 옮긴다(7-5).
   function launchUrl(u) {
-    let href = u;
-    try { const x = new URL(u); x.searchParams.set('from', 'arcade'); href = x.href; } catch (e) { return u; }
-    if (IS_ANDROID && inAppMode()) {
-      const x = new URL(href);
-      return `intent://${x.host}${x.pathname}${x.search}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(href)};end`;
-    }
-    return href;
-  }
-
-  // intent:// 링크는 새 탭으로 열면 빈 창이 먼저 떠서 "페이지를 열 수 없음"이 잠깐 보인다.
-  // 같은 창에서 누르면 안드로이드가 바로 게임 앱(또는 브라우저)으로 넘겨 주고 오락실은 그대로 남는다.
-  function newTab(u) {
-    return launchUrl(u).startsWith('intent:') ? '' : ' target="_blank" rel="noopener"';
+    try { const x = new URL(u); x.searchParams.set('from', 'arcade'); return x.href; } catch (e) { return u; }
   }
 
   function cardHTML(g, plays) {
@@ -1429,7 +1419,7 @@
       ? `<span class="btn" role="link" aria-disabled="true">곧 열려요</span>`
       : tired
         ? `<span class="btn" role="link" aria-disabled="true">내일 또 만나요</span>`
-        : `<a class="btn" href="${esc(launchUrl(g.url))}"${newTab(g.url)} data-id="${esc(g.id)}">▶ 게임 시작</a>`;
+        : `<a class="btn" href="${esc(launchUrl(g.url))}" target="_blank" rel="noopener" data-id="${esc(g.id)}">▶ 게임 시작</a>`;
     const tags = (g.tags || []).map(t => `<li>${esc(t)}</li>`).join('');
     const series = inSeries(g) ? `<span class="series-tag">${esc(g.series)} 시리즈</span>` : '';
     return `<article class="card" data-id="${esc(g.id)}" data-group="${esc(groupKey(g))}" aria-labelledby="t-${esc(g.id)}">
