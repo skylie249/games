@@ -164,13 +164,13 @@
 {
   // 오락실 주소 첫 마디 → 이름. 새 게임을 오락실에 추가하면 여기에도 한 줄 넣는다
   const NAMES = {
-    run: '콩콩펫런', night: '한밤의 학교', exorcist: '꼬마 퇴마사 키우기',
+    run: '콩콩펫런', night: '한밤의 학교',
     match: '콩콩펫 퍼즐', spot: '콩콩펫 틀린그림찾기', factory: '말랑 젤리 공장', car: '콩콩펫 붕붕카',
     soccer: '콩콩펫 미니 축구', tower: '콩콩펫 구름탑', dungeon: '콩콩펫 던전', station: '콩콩 우주정거장 구조대',
     mine: '콩콩펫 보석 광산', eqcrew: '방정식 원정대', games: '오락실(첫 화면)'
   };
   // 오락실에서 지운 게임: 통계 화면에서 아예 보이지 않는다(요약 숫자에도 넣지 않는다). 기록은 표에 남아 있다
-  const HIDDEN = new Set(['petcafe', 'duel', 'combo', 'block', 'rhythm']);
+  const HIDDEN = new Set(['petcafe', 'duel', 'combo', 'block', 'rhythm', 'exorcist']);
   const KEY_STORE = 'nx_stats_key';
   const cfg = (window.NexaPlaytime && window.NexaPlaytime.stats) || {};
   const $ = id => document.getElementById(id);
