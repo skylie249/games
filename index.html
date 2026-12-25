@@ -1416,6 +1416,12 @@
     return href;
   }
 
+  // intent:// 링크는 새 탭으로 열면 빈 창이 먼저 떠서 "페이지를 열 수 없음"이 잠깐 보인다.
+  // 같은 창에서 누르면 안드로이드가 바로 게임 앱(또는 브라우저)으로 넘겨 주고 오락실은 그대로 남는다.
+  function newTab(u) {
+    return launchUrl(u).startsWith('intent:') ? '' : ' target="_blank" rel="noopener"';
+  }
+
   function cardHTML(g, plays) {
     const playable = isPlayable(g.url);
     const tired = playable && limited(g) && timeOver();
@@ -1423,7 +1429,7 @@
       ? `<span class="btn" role="link" aria-disabled="true">곧 열려요</span>`
       : tired
         ? `<span class="btn" role="link" aria-disabled="true">내일 또 만나요</span>`
-        : `<a class="btn" href="${esc(launchUrl(g.url))}" target="_blank" rel="noopener" data-id="${esc(g.id)}">▶ 게임 시작</a>`;
+        : `<a class="btn" href="${esc(launchUrl(g.url))}"${newTab(g.url)} data-id="${esc(g.id)}">▶ 게임 시작</a>`;
     const tags = (g.tags || []).map(t => `<li>${esc(t)}</li>`).join('');
     const series = inSeries(g) ? `<span class="series-tag">${esc(g.series)} 시리즈</span>` : '';
     return `<article class="card" data-id="${esc(g.id)}" data-group="${esc(groupKey(g))}" aria-labelledby="t-${esc(g.id)}">
