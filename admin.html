@@ -164,13 +164,13 @@
 {
   // 오락실 주소 첫 마디 → 이름. 새 게임을 오락실에 추가하면 여기에도 한 줄 넣는다
   const NAMES = {
-    run: '콩콩펫런', petcafe: '나만의 파충류샵(삭제됨)', night: '한밤의 학교', exorcist: '꼬마 퇴마사 키우기',
-    match: '콩콩펫 퍼즐', spot: '콩콩펫 틀린그림찾기', rhythm: '콩콩펫 리듬', combo: '콤비 펫 런(삭제됨)',
-    duel: '꼬마 퇴마사 대결(삭제됨)', block: '콩콩펫 블록', factory: '말랑 젤리 공장', car: '콩콩펫 붕붕카',
-    soccer: '콩콩펫 미니 축구', tower: '콩콩펫 구름탑', dungeon: '콩콩펫 던전', station: '콩콩 우주정거장 구조대', mine: '콩콩펫 보석 광산', eqcrew: '방정식 원정대', games: '오락실(첫 화면)'
+    run: '콩콩펫런', night: '한밤의 학교', exorcist: '꼬마 퇴마사 키우기',
+    match: '콩콩펫 퍼즐', spot: '콩콩펫 틀린그림찾기', factory: '말랑 젤리 공장', car: '콩콩펫 붕붕카',
+    soccer: '콩콩펫 미니 축구', tower: '콩콩펫 구름탑', dungeon: '콩콩펫 던전', station: '콩콩 우주정거장 구조대',
+    mine: '콩콩펫 보석 광산', eqcrew: '방정식 원정대', games: '오락실(첫 화면)'
   };
-  // 오락실에서 뺀 게임: 예전 기록이 있으면 보여 주고, 없으면 줄을 만들지 않는다
-  const RETIRED = new Set(['petcafe', 'duel', 'combo']);
+  // 오락실에서 지운 게임: 통계 화면에서 아예 보이지 않는다(요약 숫자에도 넣지 않는다). 기록은 표에 남아 있다
+  const HIDDEN = new Set(['petcafe', 'duel', 'combo', 'block', 'rhythm']);
   const KEY_STORE = 'nx_stats_key';
   const cfg = (window.NexaPlaytime && window.NexaPlaytime.stats) || {};
   const $ = id => document.getElementById(id);
@@ -213,7 +213,7 @@
       const byGame = {};
       for (const r of daily) { (byGame[r.game] ||= {})[r.day] = Number(r.devices) || 0; }
       const seen = new Set(sum.map(r => r.game));
-      rows = sum.map(r => ({
+      rows = sum.filter(r => !HIDDEN.has(r.game)).map(r => ({
         game: r.game, title: NAMES[r.game] || r.game,
         devices: +r.devices, opens: +r.opens, minutes: +r.play_minutes, installs: +r.installs,
         perDev: +r.devices ? Math.round(+r.play_minutes / +r.devices) : 0,
@@ -221,7 +221,7 @@
         last: r.last_day, series: axis.map(d => (byGame[r.game] || {})[d] || 0)
       }));
       // 기록이 하나도 없는 게임도 줄에 넣는다(= 이 기간에 아무도 안 함)
-      for (const g of Object.keys(NAMES)) if (!seen.has(g) && !RETIRED.has(g)) rows.push({ game: g, title: NAMES[g], devices: 0, opens: 0, minutes: 0, installs: 0, perDev: 0, arcadePct: 0, last: null, series: axis.map(() => 0) });
+      for (const g of Object.keys(NAMES)) if (!seen.has(g)) rows.push({ game: g, title: NAMES[g], devices: 0, opens: 0, minutes: 0, installs: 0, perDev: 0, arcadePct: 0, last: null, series: axis.map(() => 0) });
       $('report').hidden = false;
       $('msg').textContent = '';
       try { if ($('remember').checked) localStorage.setItem(KEY_STORE, key); else localStorage.removeItem(KEY_STORE); } catch (e) {}
